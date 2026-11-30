@@ -202,4 +202,18 @@ private func watching(_ title: Title, newEpisode: String? = nil) -> ContinueItem
         #expect(EpisodeOrder.real(Array(1...10), 4) == 4)
         #expect(EpisodeOrder.real([], 4) == 4)
     }
+
+    // The anime map's rows (public/anime-map.json): Frieren's TMDB season 1
+    // holds three AniList entries; One Piece's entry runs the series' numbers.
+    @Test func animeEpisodeMatching() {
+        let frieren = [[1, 3, 38], [1, 2, 28], [1, 154587, 0]]
+        #expect(AnimeMap.episode(frieren, kind: .tvShow, season: 1, episode: 1) == AnimeMap.Ref(id: 154587, episode: 1))
+        #expect(AnimeMap.episode(frieren, kind: .tvShow, season: 1, episode: 30) == AnimeMap.Ref(id: 2, episode: 2))
+        #expect(AnimeMap.episode(frieren, kind: .tvShow, season: 1, episode: 39) == AnimeMap.Ref(id: 3, episode: 1))
+        #expect(AnimeMap.episode(frieren, kind: .tvShow, season: 2, episode: 1) == nil)
+        let onePiece = [[-1, 21, 0]]
+        #expect(AnimeMap.episode(onePiece, kind: .tvShow, season: 22, episode: 1128) == AnimeMap.Ref(id: 21, episode: 1128))
+        #expect(AnimeMap.episode(onePiece, kind: .tvShow, season: 2, episode: 3) == nil)
+        #expect(AnimeMap.episode([[-1, 99, 0]], kind: .movie, season: 1, episode: 1) == AnimeMap.Ref(id: 99, episode: 1))
+    }
 }

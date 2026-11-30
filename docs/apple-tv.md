@@ -108,6 +108,9 @@ Native SwiftUI tvOS app with no dependencies. The project is a hand-written `Bin
 ## Other features
 
 - **Player options** are a right-hand sidebar (`PlayerPanel`, `Pane`, `SideRow`, as on Fire TV).
+- **Anime (2026-11-30).** `Data/AnimeMap.swift` reads the site's `/anime-map.json`; a title in it gets **AniXo** (`StreamServer.anixo`) first in `ServerPlan.servers`, added after the speed/quality/audio sorting. The race gives it up to 5s when another server plays first (`animeWaitFrom`), and the Best-quality upgrade never replaces it. "Sub or dub" in the options (`Pane.version`) is remembered per show and profile (`AnimeTrack`); the default is the profile's `settings.animeTrack`. Subtitles for the sub version are binge.'s own OpenSubtitles file, as for any Japanese title.
+- **Captions per series (2026-11-30).** `TitleCaptions` keeps the last caption choice per profile and title ("off", a language, or `server:<code>`), and every episode of that show starts with it.
+- **Video without sound.** A native stream with no audio track after 3s (Fire TV met video-only files from VidRift) fails back to the server's page, which has the sound (`NativeEngine.poll`). Checked on AniXo, VidRift, CineSrc and Vidy: none tripped it.
 - **Also on the Apple TV:**
   - **Shared with the site:** the server switches (`ServerSwitches`), 1–5★ ratings (uniform criteria), audio/subtitle prefs (`ServerPlan` uses `stream_report_summary`), outside ratings/AI picks, heatmap, franchises, Previously on, and History/Calendar/Wrapped.
   - **Sports:** followed teams + in-app close-game alerts (`TeamCenter`), and a corner PiP + alert banner in a second, non-interactive UIWindow (`Player/Overlay.swift`).

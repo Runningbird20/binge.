@@ -53,6 +53,21 @@ struct StreamServer: Identifiable, Hashable {
         },
     ]
 
+    // The anime server (the website's 'anixo', utils/embedServers.js): AniXo's
+    // player by AniList id, anixo.buzz/embed/ani/{id}/{episode}/{sub|dub}, for
+    // titles in the anime map. It played here in the tvOS simulator
+    // (-BingeProbe, Frieren 1, 2026-11-30): sub at 1080p in 5s, dub in 3s, and
+    // `t=` starts it at a second. Sub or dub is read when each link is built,
+    // so a change in the player applies to the next load.
+    static func anixo(_ title: Title, rows: [[Int]]) -> StreamServer {
+        StreamServer(id: "anixo", name: "AniXo") { _, kind, s, e in
+            guard let ref = AnimeMap.episode(rows, kind: kind, season: s, episode: e) else { return URL(string: "about:blank")! }
+            var c = URLComponents(string: "https://anixo.buzz/embed/ani/\(ref.id)/\(ref.episode)/\(AnimeTrack.get(title))")!
+            c.queryItems = [URLQueryItem(name: "parentHost", value: Config.siteHost)]
+            return c.url!
+        }
+    }
+
     // Servers that had none of a language's titles when measured (the
     // website's LANGUAGE_COVERAGE, 2026-11-19: Vidy had none of 10 Malayalam
     // films). They go to the back for a title in that language.

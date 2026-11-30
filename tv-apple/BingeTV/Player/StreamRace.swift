@@ -61,6 +61,7 @@ final class StreamRace {
     // few seconds; a clearly sharper one takes over. The fastest stream
     // isn't always the best-looking one.
     private var upgradeUntil: Date?
+    private var animeWaitFrom: Date?
     private var heights: [String: Int] = [:]
     private var times: [String: Double] = [:]
     private var playingHeights: [String: Int] = [:]
@@ -218,6 +219,13 @@ final class StreamRace {
                     }
                 }
                 guard state.t > 0.4, !state.paused else { return }
+                // Anime the anime server has: it plays the version picked (sub
+                // or dub), so another server playing first waits up to 5s for it.
+                if candidate.server.id != "anixo", self.candidates.contains(where: { $0.server.id == "anixo" }) {
+                    let since = self.animeWaitFrom ?? Date()
+                    self.animeWaitFrom = since
+                    if Date().timeIntervalSince(since) < 5 { return }
+                }
                 guard shopping else { self.crown(candidate); return }
                 let now = Date()
                 self.playingHeights[candidate.server.id] = state.height
@@ -279,7 +287,9 @@ final class StreamRace {
                 if !state.paused, state.t > 0.4 { self.playingAt[other.server.id] = Date() }
                 let current = self.heights[winner.server.id] ?? 0
                 let sharperKnown = QualityMemory.quality(other.server) > QualityMemory.quality(winner.server)
-                guard QualityPreference.current == .best || !self.request.isLive, !self.userPaused, !state.paused, state.t > 0.4,
+                // The anime server plays the version picked (sub or dub); a
+                // sharper general server isn't that.
+                guard winner.server.id != "anixo", QualityPreference.current == .best || !self.request.isLive, !self.userPaused, !state.paused, state.t > 0.4,
                       sharperKnown || (current > 0 && state.height >= Int(Double(current) * 1.3)) else { return }
                 // Promote the sharper stream.
                 #if DEBUG

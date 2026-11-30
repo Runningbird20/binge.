@@ -23,8 +23,7 @@ Checked against the code on 2026-11-05. **When a feature ships on only some apps
 
 | Feature | Computer | Phone | Apple TV | Fire TV | Notes |
 |---|:-:|:-:|:-:|:-:|---|
-| Anime: AniXo with sub or dub | ✓ | ✓ | — | ✓ | `utils/animeMap.js`, `player/useAnimeMatch.js`; Fire TV `data/AnimeMap.kt`, the "Sub or dub" options row. Apple TV untested: it only plays servers that fall back to native HLS. |
-| Captions remembered per series (per profile) | — | — | — | ✓ | Fire TV `TitleCaptions` (`data/Prefs.kt`): a caption choice made in the player (off, a language, the server's track) starts every later episode of that show the same way. The website's captions are mostly inside the servers' own players. |
+| Captions remembered per series (per profile) | — | — | ✓ | ✓ | `TitleCaptions` (Fire TV `data/Prefs.kt`, Apple TV `Data/AnimeMap.swift`): a caption choice made in the player (off, a language, the server's track) starts every later episode of that show the same way. The website's captions are mostly inside the servers' own players. |
 | Where to watch (legal streaming services row) | ✓ | ✓ | — | — | `WhereToWatch.js`, TMDB `watch/providers`. |
 | Cast & crew photo row | ✓ | ✓ | ✓ | ✓ | Both TV apps: the Cast row (`CastRow`), each photo opening the person's page. |
 | Actor / director pages (`/person/:id`) | ✓ | ✓ | ✓ | ✓ | `pages/Person.js`, `utils/people.js`; Apple TV `PersonView`, Fire TV `PersonScreen` (`data/People.kt`), same rules. |
@@ -104,7 +103,7 @@ Checked against the code on 2026-11-05. **When a feature ships on only some apps
 
 | Feature | Computer | Phone | Apple TV | Fire TV | Notes |
 |---|:-:|:-:|:-:|:-:|---|
-| TimStreams feed, and college games on TV channels | ✓ | ✓ | — | ✓ | Added 2026-11-09 (`sportsFeeds.js`): every college game on a TV network TimStreams carries gets that channel as a server. Fire TV since 2026-11-20 (`fetchTimStreams`, `fetchTvChannelGames` in `data/Sports.kt`). |
+| TimStreams feed, and college games on TV channels | ✓ | ✓ | — | ✓ | Added 2026-11-09 (`sportsFeeds.js`): every college game on a TV network TimStreams carries gets that channel as a server. Fire TV since 2026-11-20 (`fetchTimStreams`, `fetchTvChannelGames` in `data/Sports.kt`). Not on Apple TV: TimStreams' player is hls.js on MediaSource with no native HLS fallback, and tvOS has no MediaSource (its ESPN and TNT channels showed no video in the simulator, 2026-11-30). |
 | Multiview | ✓ | — | ✓ | ✓ | *By decision* not on phones (too small). Apple TV: up to 4 games (2 on an Apple TV HD). Fire TV: up to 4, and it learns the device's limit. |
 | Multiview layout (one big + others) | — | — | ✓ | ✓ | The website uses an equal grid. |
 | Followed teams & game alerts | ✓ | ✓ | ◐ | ◐ | Website: push alerts. Apple TV: in-app banners only, with a "Your teams" row. Fire TV: the same (`data/Teams.kt`); follow by holding OK on a score card. |

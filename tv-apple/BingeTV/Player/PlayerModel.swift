@@ -76,7 +76,19 @@ final class PlayerModel: ObservableObject {
     var servers: [StreamServer] {
         if request.isLive { return request.liveStreams }
         let enabled = StreamServer.all.filter { !switchedOff.contains($0.id) }
-        return enabled.isEmpty ? StreamServer.all : enabled
+        return (animeServer.map { [$0] } ?? []) + (enabled.isEmpty ? StreamServer.all : enabled)
+    }
+    // The anime server, when this title is anime it has (set by the race plan).
+    @Published private(set) var animeServer: StreamServer?
+    var animeTrack: String { AnimeTrack.get(request.title) }
+
+    // Sub or dub, from the player: remembered for this show, and the episode
+    // reloads in the other version from where it was.
+    func chooseAnimeTrack(_ track: String) {
+        guard let anime = animeServer, track != animeTrack else { return }
+        AnimeTrack.set(request.title, track)
+        objectWillChange.send()
+        choose(anime)
     }
     private var switchedOff: Set<String> = []
     let surface = UIView()
@@ -124,6 +136,12 @@ final class PlayerModel: ObservableObject {
     init(request: PlayRequest, app: AppModel) {
         self.request = request
         self.app = app
+        // Captions as last chosen for this movie or series (every episode),
+        // for this profile; else the profile's subtitle language.
+        if !request.isLive, let remembered = TitleCaptions.get(request.title) {
+            _useExternal = Published(initialValue: !remembered.hasPrefix("server:"))
+            _subtitleLanguage = Published(initialValue: remembered.hasPrefix("server:") ? String(remembered.dropFirst(7)) : remembered)
+        }
         surface.backgroundColor = .black
         // Not during this init: SwiftUI builds the model mid view update, and
         // publishing then is undefined behaviour. (The main queue keeps the
@@ -199,6 +217,7 @@ final class PlayerModel: ObservableObject {
                 }
             }
             let servers = await ServerPlan.servers(for: planned.title, originalLanguage: planned.title.originalLanguage)
+            self.animeServer = servers.first { $0.id == "anixo" }
             self.switchedOff = await off
             guard expectedKey == StreamRace.key(for: self.request) else { return }
             self.startRace(servers.isEmpty ? StreamServer.all : servers)
@@ -446,6 +465,11 @@ final class PlayerModel: ObservableObject {
     func selectSubtitles(_ track: MediaTrack?) {
         useExternal = false
         if track == nil { subtitleLanguage = "off" }
+        if let track {
+            let code = PlaybackPrefs.baseLanguage(track.language)
+            if !code.isEmpty { subtitleLanguage = code }
+        }
+        rememberCaptions(track == nil ? "off" : "server:\(subtitleLanguage)")
         web?.send(.textTrack(track?.index ?? -1))
         showHUD()
     }
@@ -490,9 +514,14 @@ final class PlayerModel: ObservableObject {
         rewindCaptionsUntil = nil
         subtitleLanguage = code
         useExternal = code != "off"
+        rememberCaptions(code)
         if code == "off" { web?.send(.textTrack(-1)) }
         loadExternalSubtitles(force: true)
         showHUD()
+    }
+
+    private func rememberCaptions(_ choice: String) {
+        if !request.isLive { TitleCaptions.set(request.title, choice) }
     }
 
     func nudgeSubtitles(by seconds: Double) {

@@ -122,6 +122,21 @@ enum ServerPlan {
     // The three lookups run at once, each given 1.5s (a slow network call
     // used to hold every page back before the race even started).
     static func servers(for title: Title, originalLanguage: String?) async -> [StreamServer] {
+        async let anime = AnimeMap.rows(for: title)
+        let list = await plain(for: title, originalLanguage: originalLanguage)
+        // Anime the anime server has: it leads (sub or dub by choice), unless
+        // another server is the one that last worked for this title. Added
+        // after the speed/quality/audio sorting, which know nothing about it.
+        guard let rows = await anime, !(await ServerSwitches.shared.disabledServers()).contains("anixo") else { return list }
+        #if DEBUG
+        if let only = UserDefaults.standard.string(forKey: "BingeServer"), only != "anixo" { return list }
+        #endif
+        let server = StreamServer.anixo(title, rows: rows)
+        let last = StreamServer.lastWorking(for: title)
+        return last != nil && last != "anixo" && list.first?.id == last ? Array(list.prefix(1)) + [server] + list.dropFirst() : [server] + list
+    }
+
+    private static func plain(for title: Title, originalLanguage: String?) async -> [StreamServer] {
         async let off = within(1.5, Set<String>()) { await ServerSwitches.shared.disabledServers() }
         async let language = within(1.5, originalLanguage) {
             if let originalLanguage { return originalLanguage }
@@ -356,6 +371,8 @@ extension AppModel {
     func applyPrefs() {
         PlaybackPrefs.audio = profile?.audioPref ?? "original"
         PlaybackPrefs.subtitle = profile?.subtitlePref ?? "en"
+        AnimeTrack.profileDefault = profile?.settings?.animeTrack ?? "sub"
+        AnimeTrack.profileId = profile?.id ?? "none"
     }
 
     func savePrefs(audio: String? = nil, subtitle: String? = nil) async {
