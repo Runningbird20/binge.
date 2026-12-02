@@ -156,7 +156,7 @@ export function PlaybackOptionsPanel({
       )}
 
       {onClose && (
-        <button type="button" className="st-btn st-btn--secondary st-pb-done" onClick={onClose}>Done</button>
+        <button type="button" className="st-btn st-btn--ghost st-pb-done" onClick={onClose}>Done</button>
       )}
     </div>
   );

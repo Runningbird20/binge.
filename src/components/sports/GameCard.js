@@ -37,14 +37,21 @@ function deepen(hex, keep = 0.68) {
   return `#${rgb.map((value) => value.toString(16).padStart(2, '0')).join('')}`;
 }
 
+// A color fading out on the site's one gradient curve (CLAUDE.md, Design
+// rules): from the clear end, 54% of the way in at 26% of the length, 82% at 63%.
+function fadeOut(hex) {
+  const [r, g, b] = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
+  return `${hex} 0%, rgba(${r}, ${g}, ${b}, 0.82) 37%, rgba(${r}, ${g}, ${b}, 0.54) 74%, rgba(${r}, ${g}, ${b}, 0) 100%`;
+}
+
 // PPV's thumbnail look: each team's color glows in from its own side and fades
 // into a dark middle, under a soft shade at the top and bottom.
 export function artBackground(colors) {
   const [left, right] = (colors?.length >= 2 && HEX.test(colors[0]) && HEX.test(colors[1]) ? colors : NO_COLORS).map((color) => deepen(color));
   return [
-    'linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, transparent 30%, transparent 70%, rgba(0, 0, 0, 0.32) 100%)',
-    `radial-gradient(ellipse 70% 140% at 0% 50%, ${left} 0%, transparent 100%)`,
-    `radial-gradient(ellipse 70% 140% at 100% 50%, ${right} 0%, transparent 100%)`,
+    'linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.18) 11.1%, rgba(0, 0, 0, 0.119) 22.2%, transparent 30%, transparent 70%, rgba(0, 0, 0, 0.173) 77.8%, rgba(0, 0, 0, 0.262) 88.9%, rgba(0, 0, 0, 0.32) 100%)',
+    `radial-gradient(ellipse 70% 140% at 0% 50%, ${fadeOut(left)})`,
+    `radial-gradient(ellipse 70% 140% at 100% 50%, ${fadeOut(right)})`,
     '#10141d',
   ].join(', ');
 }

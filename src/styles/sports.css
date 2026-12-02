@@ -24,7 +24,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(11, 13, 18, 0.92) 0%, rgba(11, 13, 18, 0.5) 50%, rgba(11, 13, 18, 0.1) 100%);
+  background: linear-gradient(90deg, rgba(11, 13, 18, 0.92) 0%, rgba(11, 13, 18, 0.772) 37%, rgba(11, 13, 18, 0.543) 74%, rgba(11, 13, 18, 0.1) 100%);
 }
 
 .st-sp-feature-content {
@@ -235,16 +235,16 @@
   gap: 0.5rem;
   min-height: 40px;
   padding: 0.35rem 0.85rem 0.35rem 0.4rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--exp-text);
+  border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
 }
 
-.st-server:hover { background: rgba(255, 255, 255, 0.09); }
+.st-server:hover { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); }
 
 .st-server-no {
   display: inline-flex;
@@ -295,9 +295,9 @@
   margin: auto;
   width: 46px;
   height: 46px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #0b0d12;
+  border-radius: var(--btn-icon-radius);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -416,7 +416,7 @@
 @media (max-width: 768px) {
   /* Sports spotlight: readable title over busy team art. */
   .st-sp-feature-scrim {
-    background: linear-gradient(0deg, rgba(11, 13, 18, 0.95) 0%, rgba(11, 13, 18, 0.75) 45%, rgba(11, 13, 18, 0.35) 100%);
+    background: linear-gradient(0deg, rgba(11, 13, 18, 0.95) 0%, rgba(11, 13, 18, 0.842) 37%, rgba(11, 13, 18, 0.674) 74%, rgba(11, 13, 18, 0.35) 100%);
   }
   .st-sp-feature { min-height: 320px; }
   .st-sp-feature .st-hero-title { font-size: 1.6rem; }
@@ -436,10 +436,10 @@
   gap: 0.3rem;
   min-height: 30px;
   padding: 0 0.6rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
+  border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font: 700 0.75rem/1 inherit;
   font-family: inherit;
   cursor: pointer;
@@ -451,7 +451,7 @@
 .st-game-wrap:focus-within .st-game-multi,
 .st-game-multi.on { opacity: 1; }
 
-.st-game-multi.on { background: #fff; color: #0b0d12; border-color: #fff; }
+.st-game-multi.on { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
 
 .st-game-multi:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -490,25 +490,19 @@
 }
 
 .st-mv-chip button {
-  flex: none; width: 22px; height: 22px; border-radius: 50%; border: 0;
+  flex: none; width: 22px; height: 22px; border-radius: var(--btn-icon-radius); border: 0;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(255, 255, 255, 0.15); color: #fff; cursor: pointer;
+  background: transparent; color: var(--btn-quiet-text); cursor: pointer;
 }
+
+.st-mv-chip button:hover { background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
 
 .st-mv-tray-note { font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
 
 .st-mv-tray-actions { display: flex; gap: 0.5rem; margin-left: auto; }
 
-.st-mv-tray-actions .st-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-.st-mv-layouts { display: inline-flex; margin-left: auto; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.2); }
-
-.st-mv-layouts button {
-  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 38px; padding: 0 0.85rem;
-  border: 0; background: transparent; color: rgba(255, 255, 255, 0.75); font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
-}
-
-.st-mv-layouts button.active { background: #fff; color: #0b0d12; }
+/* Focus / Grid: a SlidingTabs toggle (st-tabs--sm). */
+.st-mv-layouts { margin-left: auto; }
 
 .st-mv-hint { margin: 0 0 0.9rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); max-width: 760px; }
 
@@ -547,15 +541,15 @@
 .st-mv-server { position: relative; flex: none; }
 
 .st-mv-server-btn {
-  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; padding: 0 0.6rem 0 0.25rem; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.5); color: #fff; font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; padding: 0 0.6rem 0 0.25rem; border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color); background: var(--btn-bg); color: var(--btn-text); font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
 }
 
 .st-mv-server-btn .st-server-no { width: 22px; height: 22px; font-size: 0.7rem; }
 
-.st-mv-server-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.st-mv-server-btn:hover { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); }
 
-.st-mv-server-btn:disabled { opacity: 0.5; cursor: default; }
+.st-mv-server-btn:disabled { opacity: var(--btn-disabled-opacity); cursor: default; }
 
 .st-mv-server-list {
   position: absolute; right: 0; bottom: calc(100% + 0.4rem); z-index: 5; display: flex; flex-direction: column; gap: 0.35rem;
@@ -566,12 +560,12 @@
 .st-mv-server-list .st-server { justify-content: flex-start; width: 100%; min-height: 36px; font-size: 0.8rem; }
 
 .st-mv-btn {
-  flex: none; width: 32px; height: 32px; border-radius: 6px; border: 0;
+  flex: none; width: 32px; height: 32px; border-radius: var(--btn-icon-radius); border: 0;
   display: flex; align-items: center; justify-content: center;
-  background: transparent; color: rgba(255, 255, 255, 0.8); cursor: pointer;
+  background: transparent; color: var(--btn-quiet-text); cursor: pointer;
 }
 
-.st-mv-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.st-mv-btn:hover { background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
 
 .st-mv-btn:focus-visible, .st-mv-server-btn:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
@@ -624,16 +618,10 @@
 
 .st-ls-status.live { color: #fff; }
 
-.st-ls-tabs { display: flex; gap: 0.25rem; padding: 0.5rem 0.75rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+/* Box score / plays / fantasy: the standard pill tabs, stretched across the panel. */
+.st-ls-tabs.st-ls-tabs { display: flex; margin: 0.6rem 0.75rem 0; }
 
-.st-ls-tabs button {
-  flex: 1; min-height: 38px; border: 0; border-bottom: 2px solid transparent; background: none;
-  color: rgba(255, 255, 255, 0.6); font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
-}
-
-.st-ls-tabs button.active { color: #fff; border-bottom-color: #fff; }
-
-.st-ls-tabs button:focus-visible { outline: none; box-shadow: var(--st-focus); }
+.st-ls-tabs .st-tab { flex: 1; justify-content: center; }
 
 .st-ls-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0.75rem 1rem; overscroll-behavior: contain; }
 
@@ -693,9 +681,9 @@
 
 .st-fr-total { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 
-.st-fr-edit { border: 0; background: none; color: rgba(255, 255, 255, 0.6); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; padding: 0.25rem 0.4rem; border-radius: 6px; }
+.st-fr-edit { border: 0; background: none; color: var(--btn-quiet-text); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; padding: 0.25rem 0.55rem; border-radius: var(--btn-radius); }
 
-.st-fr-edit:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.st-fr-edit:hover { color: var(--btn-text-hover); background: var(--btn-quiet-bg-hover); }
 
 .st-fr-edit:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
@@ -735,9 +723,11 @@
 /* ── Teams ────────────────────────────────────────────────────── */
 
 .st-ls-follow {
-  display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 0.2rem; min-height: 26px; padding: 0 0.55rem; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2); background: transparent; color: rgba(255, 255, 255, 0.75); font: inherit; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 0.2rem; min-height: 26px; padding: 0 0.55rem; border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color); background: var(--btn-bg); color: var(--btn-text); font: inherit; font-size: 0.7rem; font-weight: 700; cursor: pointer;
 }
+
+.st-ls-follow:hover:not(.on) { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); }
 
 .st-ls-follow.on { background: #f5c451; border-color: #f5c451; color: #1a1300; }
 

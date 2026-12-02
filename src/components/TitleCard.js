@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Play } from '@phosphor-icons/react';
 import { formatReleaseDay } from '../utils/releaseWindow';
-import { languageName } from '../utils/tmdb';
 import { posterSrc, posterSrcSet } from '../utils/imageQuality';
 import HoverPreview from './HoverPreview';
 import { useCachedImdb } from './OutsideRatings';
@@ -33,7 +32,6 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
   const posterSet = posterSrcSet(rawPoster);
   const year = item.year || (item.release_date ? String(item.release_date).slice(0, 4) : '');
   const genre = primaryGenre(item);
-  const language = item.original_language && item.original_language !== 'en' ? languageName(item.original_language) : '';
   const comingSoon = Boolean(item._comingSoon);
   const imdb = useCachedImdb(item);
 
@@ -110,13 +108,12 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
         ) : null}
         {playNow && <span className="st-card-playnow" aria-hidden="true"><Play size={22} weight="fill" /></span>}
         <div className="st-card-hover" aria-hidden="true">
+          {/* Just the match score, then the year and genre as one unit, so they
+              never split across lines (they wrap under the score together). */}
           <div className="st-card-hover-meta">
             {showMatch && item._match && <span className="st-match">{item._match}% match</span>}
-            {year && <span>{year}</span>}
-            {genre && <span>{genre}</span>}
-            {language && <span>{language}</span>}
+            {(year || genre) && <span className="st-card-hover-facts">{[year, genre].filter(Boolean).join(' · ')}</span>}
           </div>
-          {item._reason && <p className="st-card-reason">{item._reason}</p>}
         </div>
         {item._progress != null && (
           <div className="st-card-progress" aria-hidden="true"><span style={{ width: `${Math.round(item._progress * 100)}%` }} /></div>

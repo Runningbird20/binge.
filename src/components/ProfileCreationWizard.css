@@ -59,19 +59,10 @@
 .profile-wizard-switch[aria-checked="true"] .profile-wizard-switch-track { background: #f4f6f8; }
 .profile-wizard-switch[aria-checked="true"] .profile-wizard-switch-thumb { transform: translateX(18px); background: #161616; }
 .profile-wizard .onboarding-actions { gap: 12px; }
-.profile-wizard .onboarding-actions button {
-  min-height: 44px;
-  padding: 12px 24px;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.profile-wizard .onboarding-actions .btn-primary { background: #f4f6f8; color: #111; border: 1px solid #f4f6f8; }
-.profile-wizard .onboarding-actions .btn-primary:hover { background: #fff; }
-.profile-wizard .onboarding-actions .btn-ghost { background: transparent; color: #bbb; border: 1px solid #383838; }
-.profile-wizard .onboarding-actions .btn-ghost:hover { background: #242424; color: #fff; }
+/* The actions are the standard .btn-primary / .btn-ghost (streaming.css). */
+.profile-wizard .onboarding-actions button { min-height: 44px; padding: 0 24px; }
 .profile-wizard button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.profile-wizard button:disabled { opacity: 0.5; cursor: default; }
+.profile-wizard button:disabled { opacity: var(--btn-disabled-opacity); cursor: default; }
 @media (max-width: 480px) {
   .profile-wizard .profile-wizard-permission { padding: 16px; gap: 12px; }
 }

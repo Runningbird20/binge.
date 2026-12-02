@@ -27,38 +27,8 @@ body {
   text-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
 }
 
-/* Buttons */
-.btn-primary {
-  background-color: #f4f6f8;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  display: inline-block;
-}
-.btn-primary:hover { background-color: #ffffff; }
-
-.btn-ghost {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 0.9rem;
-  padding: 0.4rem 0.8rem;
-  transition: color 0.2s, background-color 0.2s;
-}
-.btn-ghost:hover { background-color: #1e1e1e; }
-
-.btn-danger {
-  background-color: #c0392b;
-  padding: 0.6rem 1.4rem;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  display: inline-block;
-}
-.btn-danger:hover { background-color: #e74c3c; }
-
-.btn-sm { padding: 0.3rem 0.75rem; font-size: 0.8rem; }
+/* Buttons (.btn-primary, .btn-ghost, .btn-danger, .btn-sm) are styled with
+   the .st-btn ones at the top of streaming.css. */
 
 /* ══════════════════════════════════════════════════════════════
    PROFILE PICKER ("Who's watching?")
@@ -75,9 +45,6 @@ body {
 .profile-picker-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(11, 13, 18, 0.35) 0%, rgba(11, 13, 18, 0.55) 60%, rgba(11, 13, 18, 0.96) 100%),
-    linear-gradient(90deg, rgba(11, 13, 18, 0.55) 0%, rgba(11, 13, 18, 0.15) 45%, rgba(11, 13, 18, 0.55) 100%);
 }
 
 .profile-picker-content {
@@ -336,7 +303,7 @@ body {
   padding: 0.7rem 0.9rem;
   margin-bottom: 1.5rem;
 }
-.btn-block { width: 100%; text-align: center; padding: 0.8rem; font-size: 1rem; }
+.btn-block { width: 100%; }
 
 /* ─── Landing page nav ──────────────────────────────────────────────────── */
 
@@ -409,7 +376,7 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #2b1e09 0%, #7d5f20 100%);
+  background: linear-gradient(135deg, #2b1e09 0%, #3a2a0d 37%, #513c14 74%, #7d5f20 100%);
   color: #fff7e3;
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
@@ -604,9 +571,11 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.65rem 1rem;
-  border-radius: 6px;
-  background-color: #141414;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 600;
@@ -614,7 +583,9 @@ body {
 }
 
 .avatar-upload-trigger:hover {
-  background-color: #1a1a1a;
+  border-color: var(--btn-border-color-hover);
+  background: var(--btn-bg-hover);
+  color: var(--btn-text-hover);
 }
 
 .avatar-upload-input {
@@ -794,12 +765,21 @@ body {
 .avatar-file-label {
   display: inline-block;
   cursor: pointer;
-  border-radius: 8px;
-  padding: 0.45rem 1rem;
+  border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  padding: 0.45rem 1.1rem;
   font-size: 0.9rem;
   font-weight: 500;
   transition: background 0.15s, border-color 0.15s;
   user-select: none;
+}
+
+.avatar-file-label:hover {
+  border-color: var(--btn-border-color-hover);
+  background: var(--btn-bg-hover);
+  color: var(--btn-text-hover);
 }
 
 .avatar-file-input {
@@ -878,10 +858,10 @@ body {
 .rating-btn {
   width: 26px;
   height: 26px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255,255,255,0.18);
-  background: transparent;
-  color: rgba(255,255,255,0.45);
+  border-radius: var(--btn-icon-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-quiet-text);
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
@@ -893,23 +873,15 @@ body {
 }
 
 .rating-btn:hover {
-  border-color: rgba(255,255,255,0.55);
-  color: rgba(255,255,255,0.9);
-  background: rgba(255,255,255,0.07);
+  border-color: var(--btn-border-color-hover);
+  background: var(--btn-bg-hover);
+  color: var(--btn-text-hover);
 }
 
-.rating-btn-active {
-  border-color: #f4f6f8;
-  background: rgba(255,255,255,0.15);
-  color: #f4f6f8;
-}
-
-/* TV show active color */
-.tv_show .rating-btn-active,
-[data-media-type="tv_show"] .rating-btn-active {
-  border-color: #a07de8;
-  background: rgba(160,125,232,0.15);
-  color: #a07de8;
+.rating-btn.rating-btn-active {
+  border-color: var(--btn-primary-bg);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
 }
 
 .rating-input-max {
@@ -1000,9 +972,6 @@ body {
 .landing-hero-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(11, 13, 18, 0.3) 0%, rgba(11, 13, 18, 0.3) 75%, rgba(11, 13, 18, 0.92) 100%),
-    linear-gradient(90deg, rgba(11, 13, 18, 0.55) 0%, rgba(11, 13, 18, 0.15) 45%, rgba(11, 13, 18, 0.55) 100%);
 }
 
 .landing-hero-content {
@@ -1331,9 +1300,9 @@ select {
     calc(100% - 2.1rem) 50%;
   background-size: 5px 5px, 5px 5px, 1px 1.55rem;
   background-repeat: no-repeat;
-  border: 1px solid rgba(255,255,255,0.28);
-  border-radius: 12px;
-  color: #f3f0e8;
+  border: var(--btn-outline-width) solid var(--btn-outline-color);
+  border-radius: var(--btn-radius);
+  color: var(--btn-text);
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 8px 20px rgba(0,0,0,0.16);
   transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s, color 0.2s;
@@ -1345,7 +1314,7 @@ select:not([multiple]) {
 
 select:hover:not(:disabled) {
   background-color: #151515;
-  border-color: rgba(255,255,255,0.55);
+  border-color: var(--btn-outline-color-hover);
 }
 
 select:focus,
@@ -1422,28 +1391,29 @@ select.filter-input {
 
 .themed-select-control {
   width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.65rem 2.4rem 0.65rem 1rem;
-  border: 1px solid rgba(255,255,255,0.28);
-  border-radius: 12px;
-  background: #101010;
-  color: #f3f0e8;
+  padding: 0 2.5rem 0 1rem;
+  border: var(--btn-outline-width) solid var(--btn-outline-color);
+  border-radius: var(--btn-radius);
+  background: var(--btn-outline-bg);
+  color: var(--btn-text-hover);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 8px 20px rgba(0,0,0,0.16);
   cursor: pointer;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
   text-align: left;
   transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 .themed-select-control:hover:not(:disabled),
 .themed-select--open .themed-select-control {
-  background: #151515;
-  border-color: rgba(255,255,255,0.62);
+  background: var(--btn-outline-bg-hover);
+  border-color: var(--btn-outline-color-hover);
 }
 
 .themed-select-control:focus-visible,
@@ -1465,7 +1435,7 @@ select.filter-input {
   height: 0;
   border-left: 5px solid transparent;
   border-right: 5px solid transparent;
-  border-top: 6px solid #f4f6f8;
+  border-top: 6px solid var(--btn-text);
   transition: transform 0.18s;
 }
 
@@ -1599,15 +1569,6 @@ select.filter-input {
 
   /* ── Media row (horizontal scroll) ───────────────────────── */
 
-  /* ── General touch targets ────────────────────────────────── */
-  .btn-primary,
-  .btn-ghost:not(.btn-sm) {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
   /* Tabs */
   .tabs a,
   .tabs button {
@@ -1646,6 +1607,62 @@ select.filter-input {
   --exp-radius-lg: 16px;
   --exp-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
   --exp-ring: 0 0 0 2.5px rgba(249, 249, 249, 0.75);
+
+  /* ── Buttons ──────────────────────────────────────────────────────
+     Every button on the site takes its shape and colours from these, so a
+     change here changes every button of that kind. The kinds (CLAUDE.md,
+     Design rules › Buttons, lists which classes belong to each):
+       default  dark fill, thin light border: .st-btn, .genre-chip, pills,
+                round icon buttons, scroll arrows
+       outline  dark fill, thick bright border: dropdowns, .td-mark-season,
+                .td-round-btn, .td-resume-control
+       ring     round Play / More info / Add over artwork; white on hover
+       primary  white: .st-btn--primary, and the selected chip, tab or toggle
+       danger   delete, log out
+       quiet    icon buttons in rows and menus: nothing at rest, a fill on hover */
+
+  /* Shape */
+  --btn-radius: 999px;      /* buttons with text: pills */
+  --btn-icon-radius: 50%;   /* icon-only buttons: circles */
+
+  /* Default */
+  --btn-bg: rgba(15, 18, 25, 0.76);
+  --btn-bg-hover: rgba(30, 34, 43, 0.88);
+  --btn-border-width: 1px;
+  --btn-border-color: rgba(255, 255, 255, 0.24);
+  --btn-border-color-hover: rgba(255, 255, 255, 0.45);
+  --btn-text: #f4f6f8;
+  --btn-text-hover: #fff;
+
+  /* Outline */
+  --btn-outline-width: 2px;
+  --btn-outline-color: rgba(255, 255, 255, 0.55);
+  --btn-outline-color-hover: #fff;
+  --btn-outline-bg: rgba(30, 33, 42, 0.6);
+  --btn-outline-bg-hover: rgba(255, 255, 255, 0.12);
+
+  /* Ring */
+  --btn-ring-width: 2px;
+  --btn-ring-color: rgba(255, 255, 255, 0.85);
+  --btn-ring-bg: rgba(11, 13, 18, 0.55);
+
+  /* Primary (and selected) */
+  --btn-primary-bg: #fff;
+  --btn-primary-bg-hover: rgba(255, 255, 255, 0.85);
+  --btn-primary-text: #0b0d12;
+
+  /* Danger */
+  --btn-danger-bg: rgba(220, 60, 60, 0.16);
+  --btn-danger-bg-hover: rgba(220, 60, 60, 0.28);
+  --btn-danger-border-color: rgba(220, 60, 60, 0.45);
+  --btn-danger-text: #f08080;
+  --btn-danger-text-hover: #ff9494;
+
+  /* Quiet */
+  --btn-quiet-text: var(--exp-text-dim);
+  --btn-quiet-bg-hover: rgba(255, 255, 255, 0.1);
+
+  --btn-disabled-opacity: 0.5;
 }
 
 /* ── Canvas ─────────────────────────────────────────────────── */
@@ -1657,8 +1674,8 @@ body {
 .App,
 .app-layout {
   background:
-    radial-gradient(120% 60% at 50% -10%, #1c2333 0%, rgba(28, 35, 51, 0) 60%),
-    linear-gradient(180deg, #11141d 0%, var(--exp-bg-0) 900px);
+    radial-gradient(120% 60% at 50% -10%, #1c2333 0%, rgba(28, 35, 51, 0.82) 22.2%, rgba(28, 35, 51, 0.54) 44.4%, rgba(28, 35, 51, 0) 60%),
+    linear-gradient(180deg, #11141d 0px, #0e1017 234px, #0c0e14 567px, var(--exp-bg-0) 900px);
   color: var(--exp-text);
 }
 
@@ -1677,28 +1694,10 @@ body {
   color: var(--exp-text);
 }
 
-/* ── Buttons ────────────────────────────────────────────────── */
-
-.btn-primary {
-  background: #f4f6f8;
-  color: #0c0e13;
-  border-radius: 8px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 0.82rem;
-  padding: 0.65rem 1.5rem;
-  transition: background 0.15s, transform 0.15s;
-}
-.btn-primary:hover { background: #ffffff; transform: translateY(-1px); }
-
-.btn-ghost { border-radius: 8px; color: var(--exp-text-dim); }
-.btn-ghost:hover { background: rgba(255, 255, 255, 0.08); color: var(--exp-text); }
-
 /* ── Top navigation ─────────────────────────────────────────── */
 
 .navbar {
-  background: linear-gradient(180deg, rgba(9, 11, 16, 0.92) 0%, rgba(9, 11, 16, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(9, 11, 16, 0.92) 0%, rgba(9, 11, 16, 0.895) 37%, rgba(9, 11, 16, 0.856) 74%, rgba(9, 11, 16, 0.78) 100%);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -1767,7 +1766,7 @@ body {
 
 /* Admin chip stays subtle */
 .navbar-role-btns .navbar-role-btn {
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   font-size: 0.75rem;
 }
 
@@ -1826,19 +1825,23 @@ body {
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0,
-    rgba(0, 0, 0, 0.35) calc(var(--fade-l) * 0.4),
+    rgba(0, 0, 0, 0.54) calc(var(--fade-l) * 0.26),
+    rgba(0, 0, 0, 0.82) calc(var(--fade-l) * 0.63),
     #000 var(--fade-l),
     #000 calc(100% - var(--fade-r)),
-    rgba(0, 0, 0, 0.35) calc(100% - var(--fade-r) * 0.4),
+    rgba(0, 0, 0, 0.82) calc(100% - var(--fade-r) * 0.63),
+    rgba(0, 0, 0, 0.54) calc(100% - var(--fade-r) * 0.26),
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0,
-    rgba(0, 0, 0, 0.35) calc(var(--fade-l) * 0.4),
+    rgba(0, 0, 0, 0.54) calc(var(--fade-l) * 0.26),
+    rgba(0, 0, 0, 0.82) calc(var(--fade-l) * 0.63),
     #000 var(--fade-l),
     #000 calc(100% - var(--fade-r)),
-    rgba(0, 0, 0, 0.35) calc(100% - var(--fade-r) * 0.4),
+    rgba(0, 0, 0, 0.82) calc(100% - var(--fade-r) * 0.63),
+    rgba(0, 0, 0, 0.54) calc(100% - var(--fade-r) * 0.26),
     transparent 100%
   );
   -webkit-mask-repeat: no-repeat;
@@ -1912,7 +1915,8 @@ body {
   pointer-events: auto;
 }
 .genre-scroll-btn:hover {
-  background: rgba(24, 27, 34, 0.95);
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-color-hover);
 }
 .genre-scroll-btn:disabled {
   opacity: 0 !important;
@@ -1963,11 +1967,11 @@ body {
 .watchlist-status-add {
   width: 26px;
   height: 26px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(8, 10, 14, 0.82);
+  border-radius: var(--btn-icon-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
   backdrop-filter: blur(6px);
-  color: #fff;
+  color: var(--btn-text);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1;
@@ -1977,19 +1981,24 @@ body {
   justify-content: center;
   transition: background 0.15s, border-color 0.15s;
 }
-.watchlist-status-add:hover { background: rgba(20, 22, 28, 0.92); border-color: rgba(255, 255, 255, 0.4); }
-.watchlist-status-add:disabled { opacity: 0.6; cursor: default; }
+.watchlist-status-add:hover { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); }
+.watchlist-status-add:disabled { opacity: var(--btn-disabled-opacity); cursor: default; }
 
 .watchlist-status-select.themed-select .themed-select-control {
   padding: 0.25rem 1.5rem 0.25rem 0.55rem;
   min-height: unset;
   font-size: 0.68rem;
   font-weight: 700;
-  border-radius: 999px;
-  background: rgba(8, 10, 14, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  color: var(--btn-text);
   backdrop-filter: blur(6px);
+}
+.watchlist-status-select.themed-select .themed-select-control:hover:not(:disabled),
+.watchlist-status-select.themed-select--open .themed-select-control {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-color-hover);
 }
 .watchlist-status-select.themed-select .themed-select-value {
   white-space: nowrap;
@@ -2037,7 +2046,7 @@ body {
    ══════════════════════════════════════════════════════════════ */
 
 .nav {
-  background: linear-gradient(180deg, rgba(9, 11, 16, 0.92) 0%, rgba(9, 11, 16, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(9, 11, 16, 0.92) 0%, rgba(9, 11, 16, 0.895) 37%, rgba(9, 11, 16, 0.856) 74%, rgba(9, 11, 16, 0.78) 100%);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -2049,8 +2058,8 @@ body {
 
 .auth-page {
   background:
-    radial-gradient(120% 60% at 50% -10%, #1c2333 0%, rgba(28, 35, 51, 0) 60%),
-    linear-gradient(180deg, #11141d 0%, var(--exp-bg-0) 900px);
+    radial-gradient(120% 60% at 50% -10%, #1c2333 0%, rgba(28, 35, 51, 0.82) 22.2%, rgba(28, 35, 51, 0.54) 44.4%, rgba(28, 35, 51, 0) 60%),
+    linear-gradient(180deg, #11141d 0px, #0e1017 234px, #0c0e14 567px, var(--exp-bg-0) 900px);
 }
 
 .auth-card h1 { color: var(--exp-text); }
@@ -2088,16 +2097,6 @@ body {
 
 .avatar-field-actions { border-top: 1px solid var(--exp-border); }
 
-.avatar-upload-trigger {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--exp-border);
-  color: var(--exp-text);
-}
-.avatar-upload-trigger:hover {
-  border-color: var(--exp-border-strong);
-  background: rgba(255, 255, 255, 0.1);
-}
-
 .avatar-upload-note,
 .avatar-upload-status { color: var(--exp-text-faint); }
 
@@ -2114,20 +2113,6 @@ body {
 /* ══════════════════════════════════════════════════════════════
    GLOBAL SEARCH — reskinned to match the streaming theme
    ══════════════════════════════════════════════════════════════ */
-
-.global-search-bar {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--exp-border);
-  backdrop-filter: blur(6px);
-  box-shadow: none;
-  transition: width 0.3s, background 0.15s, border-color 0.15s;
-}
-.global-search-bar:hover,
-.global-search-bar.is-expanded {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--exp-border-strong);
-  box-shadow: var(--exp-shadow);
-}
 
 .global-search-bar-input { color: var(--exp-text); }
 .global-search-bar-input::placeholder { color: var(--exp-text-faint); }
@@ -2176,16 +2161,6 @@ body {
   color: #9be0a3;
 }
 
-.avatar-file-label {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--exp-border);
-  color: var(--exp-text);
-}
-.avatar-file-label:hover {
-  border-color: var(--exp-border-strong);
-  background: rgba(255, 255, 255, 0.1);
-}
-
 .avatar-preview-badge {
   background: #f4f6f8;
   color: #0c0e13;
@@ -2193,17 +2168,6 @@ body {
 
 .avatar-upload-hint { color: var(--exp-text-faint); }
 .avatar-remove-btn { color: var(--exp-text-dim); }
-
-.btn-danger {
-  background: rgba(220, 60, 60, 0.16);
-  border: 1px solid rgba(220, 60, 60, 0.4);
-  color: #f08080;
-  border-radius: 8px;
-}
-.btn-danger:hover {
-  background: rgba(220, 60, 60, 0.28);
-  color: #ff8080;
-}
 
 /* ── Profile hover drawer — swap the old warm gold gradient for the
    same cool glass-panel look as .global-search-dropdown ─────────── */
@@ -2222,16 +2186,15 @@ body {
 .profile-hover-link.active { background: rgba(255, 255, 255, 0.1); color: var(--exp-text); }
 
 .profile-hover-logout {
-  background: rgba(220, 60, 60, 0.16);
-  border: 1px solid rgba(220, 60, 60, 0.4);
-  border-radius: 999px; /* a pill, like Delete profile on Edit Profile */
+  background: var(--btn-danger-bg);
+  border: var(--btn-border-width) solid var(--btn-danger-border-color);
+  border-radius: var(--btn-radius); /* a pill, like Delete profile on Edit Profile */
   min-height: 44px;
-  color: #f08080;
+  color: var(--btn-danger-text);
 }
 .profile-hover-logout:hover {
-  background: rgba(220, 60, 60, 0.28);
-  border-color: rgba(220, 60, 60, 0.55);
-  color: #ff8080;
+  background: var(--btn-danger-bg-hover);
+  color: var(--btn-danger-text-hover);
 }
 
 /* ── Rate & Review panel ───────────────────────────────────────── */
@@ -2260,24 +2223,6 @@ body {
   cursor: pointer;
 }
 .rate-review-detail-toggle:hover { color: var(--exp-text); }
-
-/* Collapse the old per-media-type saturated accent colors down to the
-   theme's monochrome accent so the detail rubric doesn't look like it
-   belongs to a different app. */
-.rating-input-row .rating-btn {
-  background: var(--exp-surface);
-  border: 1px solid var(--exp-border);
-  color: var(--exp-text-dim);
-}
-.rating-input-row .rating-btn:hover {
-  border-color: var(--exp-border-strong);
-  color: var(--exp-text);
-}
-.rating-input-row .rating-btn-active {
-  background: var(--exp-text);
-  border-color: var(--exp-text);
-  color: #0b0d12;
-}
 
 /* ── Profile page ──────────────────────────────────────────────── */
 

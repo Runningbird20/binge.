@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowsOut, CaretUp, CornersOut, GridFour, X } from '@phosphor-icons/react';
+import SlidingTabs from '../SlidingTabs';
 import TitleRow from '../TitleRow';
 import { providerLabel } from '../../utils/sportsProviders';
 import { MULTIVIEW_MAX, getStatus } from './gameInfo';
@@ -132,14 +133,14 @@ export function Multiview({ games, nowMs, onBack, onRemove, onAdd, addable }) {
           <h1>Multiview</h1>
           <span className="st-sp-player-league">{games.length} games</span>
         </div>
-        <div className="st-mv-layouts" role="radiogroup" aria-label="Layout">
-          <button type="button" role="radio" aria-checked={layout === 'focus'} className={layout === 'focus' ? 'active' : ''} onClick={() => setLayout('focus')}>
+        <SlidingTabs className="st-tabs st-tabs--sm st-mv-layouts" role="radiogroup" aria-label="Layout">
+          <button type="button" role="radio" aria-checked={layout === 'focus'} className={`st-tab${layout === 'focus' ? ' active' : ''}`} onClick={() => setLayout('focus')}>
             <CornersOut size={16} weight="bold" /> Focus
           </button>
-          <button type="button" role="radio" aria-checked={layout === 'grid'} className={layout === 'grid' ? 'active' : ''} onClick={() => setLayout('grid')}>
+          <button type="button" role="radio" aria-checked={layout === 'grid'} className={`st-tab${layout === 'grid' ? ' active' : ''}`} onClick={() => setLayout('grid')}>
             <GridFour size={16} weight="bold" /> Grid
           </button>
-        </div>
+        </SlidingTabs>
       </div>
 
       <p className="st-mv-hint">

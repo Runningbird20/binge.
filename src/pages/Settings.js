@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BellSimple, Keyboard, Star, Trash } from '@phosphor-icons/react';
 import Navbar from '../components/Navbar';
+import DownloadDataButton from '../components/DownloadDataButton';
 import { useAuth } from '../contexts/AuthContext';
 import { AUDIO_CHOICES, SUBTITLE_CHOICES, getPlaybackPrefs, savePlaybackPrefs } from '../utils/streamPreferences';
 import { getSettings, saveSettings } from '../utils/profileSettings';
@@ -139,7 +140,7 @@ function TeamsSettings() {
 // One place for everything a profile can tune. Saved per profile and
 // synced, so it follows the profile to other devices.
 export default function Settings() {
-  const { activeProfile, refreshProfiles } = useAuth();
+  const { user, activeProfile, refreshProfiles } = useAuth();
   const [prefs, setPrefs] = useState(() => getPlaybackPrefs());
   const [settings, setSettings] = useState(() => getSettings());
   const [alerts, setAlerts] = useState(null);
@@ -353,6 +354,7 @@ export default function Settings() {
             </div>
             <Link to="/import" className="st-btn st-btn--ghost">Import</Link>
           </div>
+          <DownloadDataButton profileName={activeProfile?.name || user?.username} />
         </section>
 
         <p className="set-footer">
