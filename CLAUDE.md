@@ -267,6 +267,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
   - **Logo headline.** The headline is the title's logo art (`fetchTitleLogo`, using the popup's own cached TMDB request, for the slide on screen and the next one). The text title shows if there's no logo or it takes over 0.9s.
   - **States and motion.** `items={null}` means loading (a placeholder, no empty-headline flash). It rotates every 35s, even during trailers, and swipes on phones.
   - **Home's spotlight** mixes picks with trending titles on every visit.
+  - **Its bottom melts into the page.** The art, trailer and scrim sit in `.st-hero-media`, which a mask fades out at the bottom, so whatever is behind the spotlight shows through. Never give the spotlight a solid background or a bottom scrim to a fixed colour: the page's background glows (lighter in the middle), so that left a dark band where the spotlight ended.
 - **Trailers** (`src/utils/trailers.js`): hover previews (`HoverPreview.js`: 900ms hover, fine pointers only, no reduced-motion/saveData) and the spotlight billboard use muted YouTube embeds with `pointer-events: none`. They're revealed only after the YouTube JS API reports "playing" + ~2s (`whenTrailerPlaying`); otherwise YouTube's start-up chrome shows.
 
 ### Collections
@@ -403,7 +404,7 @@ The logos are TMDB's app tiles with the tile removed in a canvas (`utils/provide
   - **Reloads.** Pages leave out items whose removal is still pending (`isRemovalPending`).
   - History removes for the profile it was removed from.
 - **History** (`/history`): remove from history (deletes continue_watching + episode_progress), and hide from recommendations (`recommendation_hidden`, honored by `personalization.js`).
-- **Download my data** (Profile page, bottom right of the hero: `DownloadDataButton` → `src/utils/dataExport.js`):
+- **Download my data** (Settings › Your history, under Import: `DownloadDataButton` → `src/utils/dataExport.js`):
   - **Contents.** The active profile's ratings (stars + categories), My List, watch history and episode progress, as a zip.
   - **Files.** `binge-data.json` (`format: "binge-export"`) plus `letterboxd/{ratings,watched,watchlist}.csv`: films only, Letterboxd's columns + `tmdbID`, half stars, also importable into Letterboxd.
   - **Reading.** Reads page through Supabase's 1000-row limit and enrich titles in batches of 400.
@@ -661,8 +662,17 @@ All UI follows [impeccable](https://github.com/pbakaus/impeccable) (`skill/refer
 - **Gold only marks actions, selection or state** (never taglines, section icons or captions).
 - **No purple/blue gradients or frosted glass as decoration.**
 - **Text fields are pills, like the search box.** What goes in them is the placeholder, plus a matching `aria-label` (no label above). One global rule near the end of `src/styles/streaming.css` styles every text-type input/textarea; inputs inside their own pill wrapper opt out with `.field-bare`. Checkboxes are one global custom style there too (white fill + dark tick when checked); never restyle them per page.
+- **Every gradient eases on one curve,** from its clear (or lighter) end: 54% of the way to its other end at 26% of its length, 82% at 63%. So a fade from clear to black is `rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.54) 26%, rgba(0, 0, 0, 0.82) 63%, #000 100%`. Keep each gradient's own colours, end strengths, direction and span (a scrim that ends at 38% keeps ending there, with the stops scaled into it), and write the in-between stops out, since stops can't be shared through a variable. The sports cards' team glows do it in JS (`fadeOut` in `sports/GameCard.js`). The native `select` caret's hard-stop gradients are shapes, not fades.
+- **Buttons share one set of tokens:** the `--btn-*` custom properties in the `:root` of `src/styles/App.css`. Change a button's shape or colour there and every button of that kind follows. Never hard-code a button's radius, fill, border or text colour; use the tokens (state colours, like gold for a followed team or green for watched, are the exception). The kinds:
+  - **default** (`--btn-bg`, `--btn-border-*`): dark fill, thin border. `.st-btn`, genre chips, the closed search, the player's pills, sports server buttons, round arrows (`st-hero-nav`, `st-row-arrow`, `genre-scroll-btn`, `hs-arrow`).
+  - **outline** (`--btn-outline-*`): 2px bright border. Dropdowns (`themed-select-control`, native `select`) and the title popup's controls (`td-round-btn`, `td-status`, `td-mark-season`, `td-resume-control`).
+  - **ring** (`--btn-ring-*`): round actions over artwork (`st-hero-play`, `st-preview-icon`, `st-card-playnow`, `st-skip-intro`), white on hover.
+  - **primary** (`--btn-primary-*`): white. `.st-btn--primary`, and anything selected: the active chip, tab or toggle.
+  - **danger** (`--btn-danger-*`): red-tinted, `.st-btn--danger`.
+  - **quiet** (`--btn-quiet-*`): icon buttons in rows and menus (`pf-icon-btn`, remove/close ×), no chrome until hovered.
+  - Shape: `--btn-radius` (pills) and `--btn-icon-radius` (round icon buttons). `.btn-primary` / `.btn-ghost` / `.btn-danger` / `.btn-sm` are aliases of the `.st-btn` variants (same rules in `streaming.css`); there's no `.st-btn--secondary`, use `--ghost`.
 - **Reuse the existing control styles:**
-  - two-way toggles are `SlidingTabs` (`st-tabs st-tabs--sm` for small ones);
+  - two-way toggles and tab bars are `SlidingTabs` with `st-tab` buttons (`st-tabs st-tabs--sm` for small ones): Profile, the episode heatmap's IMDb / TMDB, Multiview's Focus / Grid, the live score panel;
   - filter chips are `GenreScrollBar` + `genre-chip` (`role="group"` + `aria-pressed`, not tablists);
   - small pill actions are `td-mark-season`;
   - secondary play-style buttons are `st-btn td-resume-control td-play--compact`.

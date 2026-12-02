@@ -5,6 +5,7 @@ import { followTeam, listFollowedTeams, TEAMS_EVENT, unfollowTeam } from '../uti
 import { haptic } from '../utils/haptics';
 import { findEspnEvent, fetchGameSummary, periodLabel } from '../utils/liveScores';
 import FantasyRoster from './FantasyRoster';
+import SlidingTabs from './SlidingTabs';
 import { fantasyGameFor } from '../utils/fantasy';
 
 const LIVE_POLL_MS = 20_000;
@@ -149,13 +150,13 @@ export default function LiveScorePanel({ stream, hideScores = false }) {
       </div>
 
       {available.length > 1 && (
-        <div className="st-ls-tabs" role="tablist" aria-label="Game details">
+        <SlidingTabs className="st-tabs st-tabs--sm st-ls-tabs" role="tablist" aria-label="Game details">
           {available.map((entry) => (
-            <button key={entry.id} type="button" role="tab" aria-selected={current === entry.id} className={current === entry.id ? 'active' : ''} onClick={() => setTab(entry.id)}>
+            <button key={entry.id} type="button" role="tab" aria-selected={current === entry.id} className={`st-tab${current === entry.id ? ' active' : ''}`} onClick={() => setTab(entry.id)}>
               {entry.label}
             </button>
           ))}
-        </div>
+        </SlidingTabs>
       )}
 
       <div className="st-ls-body" role="tabpanel">

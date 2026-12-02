@@ -212,7 +212,7 @@
 
 .adm-avatar {
   flex: none; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #3b4a7a, #2a3350); color: #fff; font-weight: 800; font-size: 0.9rem;
+  background: linear-gradient(135deg, #3b4a7a 0%, #323e63 26%, #2d3758 63%, #2a3350 100%); color: #fff; font-weight: 800; font-size: 0.9rem;
 }
 
 .adm-user-text { display: flex; flex-direction: column; min-width: 0; }

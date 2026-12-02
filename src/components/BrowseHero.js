@@ -130,7 +130,9 @@ function BrowseHeroInner({ items = [], kicker, emptyTitle = 'What will you binge
   if (!slides.length) {
     return (
       <section className="st-hero st-hero--empty" aria-label="Featured titles">
-        <div className="st-hero-scrim" aria-hidden="true" />
+        <div className="st-hero-media" aria-hidden="true">
+          <div className="st-hero-scrim" />
+        </div>
         <div className="st-hero-content">
           <h1 className="st-hero-title">{emptyTitle}</h1>
           {kicker && <p className="st-hero-overview">{kicker}</p>}
@@ -180,36 +182,38 @@ function BrowseHeroInner({ items = [], kicker, emptyTitle = 'What will you binge
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      {slides.map((slide, slideIndex) => (
-        <img
-          key={`${slide.media_type}:${slide.id}`}
-          className={`st-hero-backdrop${slideIndex === index ? ' active' : ''}${slide.backdrop_url ? '' : ' st-hero-backdrop--poster'}`}
-          src={slide.backdrop_url ? backdropSrc(slide.backdrop_url, 'w1280') : posterSrc(backdropOf(slide))}
-          srcSet={slide.backdrop_url ? backdropSrcSet(slide.backdrop_url) : undefined}
-          sizes="100vw"
-          alt=""
-          aria-hidden="true"
-          loading={slideIndex === 0 ? 'eager' : 'lazy'}
-          fetchPriority={slideIndex === 0 ? 'high' : 'auto'}
-          referrerPolicy="no-referrer"
-        />
-      ))}
-      {trailer && trailer.slideKey === activeKey && (
-        <div className={`st-hero-trailer${trailer.ready ? ' ready' : ''}`} aria-hidden="true">
-          <iframe
-            ref={trailerRef}
-            src={trailerEmbedUrl(trailer.key, { start: 6 })}
-            title={`${activeSlide?.title || 'Featured'} trailer`}
-            tabIndex={-1}
-            allow="autoplay; encrypted-media"
-            onLoad={() => {
-              stopWaitingRef.current?.();
-              stopWaitingRef.current = whenTrailerPlaying(trailerRef.current, () => setTrailer((current) => (current ? { ...current, ready: true } : current)));
-            }}
+      <div className="st-hero-media" aria-hidden="true">
+        {slides.map((slide, slideIndex) => (
+          <img
+            key={`${slide.media_type}:${slide.id}`}
+            className={`st-hero-backdrop${slideIndex === index ? ' active' : ''}${slide.backdrop_url ? '' : ' st-hero-backdrop--poster'}`}
+            src={slide.backdrop_url ? backdropSrc(slide.backdrop_url, 'w1280') : posterSrc(backdropOf(slide))}
+            srcSet={slide.backdrop_url ? backdropSrcSet(slide.backdrop_url) : undefined}
+            sizes="100vw"
+            alt=""
+            aria-hidden="true"
+            loading={slideIndex === 0 ? 'eager' : 'lazy'}
+            fetchPriority={slideIndex === 0 ? 'high' : 'auto'}
+            referrerPolicy="no-referrer"
           />
-        </div>
-      )}
-      <div className="st-hero-scrim" aria-hidden="true" />
+        ))}
+        {trailer && trailer.slideKey === activeKey && (
+          <div className={`st-hero-trailer${trailer.ready ? ' ready' : ''}`} aria-hidden="true">
+            <iframe
+              ref={trailerRef}
+              src={trailerEmbedUrl(trailer.key, { start: 6 })}
+              title={`${activeSlide?.title || 'Featured'} trailer`}
+              tabIndex={-1}
+              allow="autoplay; encrypted-media"
+              onLoad={() => {
+                stopWaitingRef.current?.();
+                stopWaitingRef.current = whenTrailerPlaying(trailerRef.current, () => setTrailer((current) => (current ? { ...current, ready: true } : current)));
+              }}
+            />
+          </div>
+        )}
+        <div className="st-hero-scrim" />
+      </div>
 
       {!item.backdrop_url && backdropOf(item) && (
         <img className="st-hero-poster-card" src={posterSrc(backdropOf(item))} alt="" aria-hidden="true" referrerPolicy="no-referrer" />

@@ -429,7 +429,7 @@ export default function MediaDetailsModal({
               </div>
             )}
             {showTrailer && (
-              <button type="button" className="st-btn st-btn--secondary td-trailer-close" onClick={() => setShowTrailer(false)}>
+              <button type="button" className="st-btn st-btn--ghost td-trailer-close" onClick={() => setShowTrailer(false)}>
                 Back to details
               </button>
             )}
@@ -509,14 +509,6 @@ export default function MediaDetailsModal({
 
           {isTV && ratingSection}
 
-          {onWatchlist && !saved && allowActions && (
-            <div className="td-footer-cta">
-              <button type="button" className="st-btn st-btn--ghost" onClick={() => onWatchlist(item)} disabled={isAddingWatchlist}>
-                <Plus size={16} weight="bold" />
-                {isAddingWatchlist ? 'Saving…' : 'Add to Library'}
-              </button>
-            </div>
-          )}
           </div>
         </div>
       </div>
