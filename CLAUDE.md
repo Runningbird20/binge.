@@ -661,7 +661,7 @@ All UI follows [impeccable](https://github.com/pbakaus/impeccable) (`skill/refer
   - small pill actions are `td-mark-season`;
   - secondary play-style buttons are `st-btn td-resume-control td-play--compact`.
 - **Every control has its states.** Loading uses `LoadingBar` in place, not page-centered spinners. Empty states explain what to do next.
-- **Dropdowns open with `dropdown-in`** (`streaming.css`): `animation: dropdown-in var(--exp-dropdown-time) var(--exp-dropdown-ease)` plus a `transform-origin` at the corner it hangs from. A menu that opens upward also sets `--dropdown-from: 6px`. It moves with the `translate`/`scale` properties, so a menu's own `transform` stays. Opening only: menus unmount on close.
+- **Dropdowns unroll with `dropdown-in`** (`streaming.css`): `animation: dropdown-in var(--exp-dropdown-time) var(--exp-dropdown-ease)`, a clip opening from the edge the menu hangs from plus a 10px slide. A menu that opens upward also sets `--dropdown-from: 10px; --dropdown-clip: inset(100% 0 0 0); --dropdown-clip-open: inset(0 -72px -72px -72px)`. It moves with the `translate` property, so a menu's own `transform` stays. Opening only: menus unmount on close. The always-mounted profile drawer does the same as a transition.
 - **Verify in one batched screenshot round:** desktop plus a phone on the web, the simulator on tvOS.
 
 ## Environment variables
