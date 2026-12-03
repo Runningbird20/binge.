@@ -87,7 +87,7 @@ struct AccountProfile: Decodable, Identifiable, Hashable {
     let isDefault: Bool
     var audioPref: String?
     var subtitlePref: String?
-    // account_profiles.settings (jsonb): only the maturity level is read here.
+    // account_profiles.settings (jsonb): only the maturity level and the anime track are read here.
     var settings: ProfileSettings? = nil
 
     // The profile's maturity level, as on the website (Edit Profile).
@@ -206,14 +206,17 @@ enum ReleaseWindow {
 // of an unexpected shape must never stop the profiles from loading.
 struct ProfileSettings: Decodable, Hashable {
     var maturity: String?
+    // Sub or dub on the anime server by default (Settings › Anime on the website).
+    var animeTrack: String?
 
-    init(maturity: String? = nil) { self.maturity = maturity }
+    init(maturity: String? = nil, animeTrack: String? = nil) { self.maturity = maturity; self.animeTrack = animeTrack }
 
-    private enum CodingKeys: String, CodingKey { case maturity }
+    private enum CodingKeys: String, CodingKey { case maturity, animeTrack }
 
     init(from decoder: Decoder) throws {
         let container = try? decoder.container(keyedBy: CodingKeys.self)
         maturity = (try? container?.decodeIfPresent(String.self, forKey: .maturity)) ?? nil
+        animeTrack = (try? container?.decodeIfPresent(String.self, forKey: .animeTrack)) ?? nil
     }
 }
 

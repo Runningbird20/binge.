@@ -18,6 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -85,6 +89,7 @@ sealed class Screen {
     object Library : Screen()
     object Notifications : Screen()
     data class Person(val id: Int, val name: String) : Screen()
+    data class Collection(val set: com.binge.tv.data.CollectionSet) : Screen()
 }
 
 // A simple stack over the tabs: title pages, the player, Me's pages.
@@ -145,6 +150,36 @@ fun BingeApp() {
             Phase.READY -> Shell()
         }
         AmbientHost()
+        // Followed teams: checked every minute while a profile is open; the
+        // alert shows over everything, the player included (TeamCenter).
+        LaunchedEffect(AppModel.phase, AppModel.profile?.id) {
+            if (AppModel.phase == Phase.READY && AppModel.isSignedIn) com.binge.tv.data.TeamCenter.start() else com.binge.tv.data.TeamCenter.stop()
+        }
+        com.binge.tv.data.TeamCenter.banner?.let { alert -> GameAlertBanner(alert, Modifier.align(Alignment.TopEnd)) }
+    }
+}
+
+// A game alert for a followed team (Apple TV's banner): top right, 15 seconds.
+@Composable
+private fun GameAlertBanner(alert: com.binge.tv.data.GameAlert, modifier: Modifier) {
+    Column(modifier.padding(top = 24.dp, end = 30.dp).then(Modifier.width(360.dp))
+        .background(Palette.surface.copy(alpha = 0.96f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+        .then(Modifier.border(1.dp, Palette.gold, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)))
+        .padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(alert.headline, style = Type.callout.copy(fontWeight = FontWeight.Bold), maxLines = 2)
+        if (alert.detail.isNotEmpty()) Text(alert.detail, style = Type.caption, color = Palette.muted, maxLines = 2)
+        Text("Your team · in Sports", style = Type.caption, color = Palette.gold)
+    }
+}
+
+// The profile in the tab bar: a small round avatar (photo, else its colour
+// and initial), like the profile picker's.
+@Composable
+private fun TabAvatar(profile: AccountProfile?) {
+    val color = profile?.avatarColor?.removePrefix("#")?.toLongOrNull(16)?.let { Color(0xFF000000 or it) } ?: Color(0xFF3B4A7A)
+    Box(Modifier.size(26.dp).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
+        Text((profile?.name ?: "Me").take(1).uppercase(), style = Type.caption.copy(fontWeight = FontWeight.Bold, fontSize = 12.sp), color = Color.White)
+        profile?.avatarImageUrl?.let { coil.compose.AsyncImage(model = it, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
     }
 }
 
@@ -160,7 +195,7 @@ private data class TabSpec(val id: String, val label: String)
 @Composable
 private fun Shell() {
     val tabs = buildList {
-        add(TabSpec("home", "Home")); add(TabSpec("movies", "Movies")); add(TabSpec("series", "Series"))
+        add(TabSpec("home", "Home")); add(TabSpec("movies", "Movies")); add(TabSpec("series", "Series")); add(TabSpec("collections", "Collections"))
         if (!AppModel.isKids) add(TabSpec("sports", "Sports"))
         add(TabSpec("search", "Search")); add(TabSpec("me", AppModel.profile?.name ?: "Me"))
     }
@@ -206,6 +241,7 @@ private fun Shell() {
                 "home" -> HomeScreen()
                 "movies" -> BrowseScreen(com.binge.tv.data.MediaKind.MOVIE)
                 "series" -> BrowseScreen(com.binge.tv.data.MediaKind.TV)
+                "collections" -> CollectionsScreen()
                 "sports" -> SportsScreen()
                 "search" -> SearchScreen()
                 "me" -> MeScreen()
@@ -239,7 +275,7 @@ private fun Shell() {
             ) {
                 tabs.forEachIndexed { index, tab ->
                     Tab(
-                        modifier = Modifier.focusRequester(tabRequesters[index]),
+                        modifier = (if (tab.id == "search") Modifier.padding(start = 28.dp) else Modifier).focusRequester(tabRequesters[index]),
                         selected = index == selected,
                         onFocus = { selected = index },
                         onClick = { runCatching { contentFocus.requestFocus() } },
@@ -248,12 +284,23 @@ private fun Shell() {
                             focusedContentColor = Color.Black, focusedSelectedContentColor = Color.Black,
                         ),
                     ) {
-                        Row(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(tab.label, style = Type.callout.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp))
-                            // Unread notifications, like the dot on the website's bell.
-                            if (tab.id == "me" && com.binge.tv.data.Inbox.unreadIds.isNotEmpty()) {
-                                Box(Modifier.padding(start = 6.dp).size(6.dp).background(Palette.gold, CircleShape))
+                        // The places you browse are words; Search and your profile are
+                        // icons, so the bar reads as five tabs plus two tools.
+                        when (tab.id) {
+                            "search" -> Box(Modifier.padding(horizontal = 12.dp, vertical = 6.dp).semantics { contentDescription = "Search" }) {
+                                androidx.tv.material3.Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(20.dp))
                             }
+                            "me" -> Box(Modifier.padding(horizontal = 8.dp, vertical = 3.dp).semantics {
+                                contentDescription = (AppModel.profile?.name ?: "Me") + if (com.binge.tv.data.Inbox.unreadIds.isNotEmpty()) ", new notifications" else ""
+                            }) {
+                                TabAvatar(AppModel.profile)
+                                // Unread notifications, like the dot on the website's bell.
+                                if (com.binge.tv.data.Inbox.unreadIds.isNotEmpty()) {
+                                    Box(Modifier.align(Alignment.TopEnd).size(8.dp).background(Palette.gold, CircleShape).border(1.dp, Palette.background, CircleShape))
+                                }
+                            }
+                            else -> Text(tab.label, style = Type.callout.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
                         }
                     }
                 }
@@ -335,6 +382,7 @@ private fun ScreenFor(screen: Screen, active: Boolean) {
         Screen.Library -> LibraryScreen()
         Screen.Notifications -> NotificationsScreen()
         is Screen.Person -> PersonScreen(screen.id, screen.name)
+        is Screen.Collection -> CollectionScreen(screen.set)
     }
 }
 

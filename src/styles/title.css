@@ -68,8 +68,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, #12151d 0%, rgba(18, 21, 29, 0.55) 30%, rgba(18, 21, 29, 0) 60%),
-    linear-gradient(90deg, rgba(18, 21, 29, 0.75) 0%, rgba(18, 21, 29, 0) 55%);
+    linear-gradient(0deg, #12151d 0%, rgba(18, 21, 29, 0.82) 22.2%, rgba(18, 21, 29, 0.54) 44.4%, rgba(18, 21, 29, 0) 60%),
+    linear-gradient(90deg, rgba(18, 21, 29, 0.75) 0%, rgba(18, 21, 29, 0.615) 20.35%, rgba(18, 21, 29, 0.405) 40.7%, rgba(18, 21, 29, 0) 55%);
 }
 
 .td-trailer { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -115,10 +115,10 @@
 .td-round-btn {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  background: rgba(30, 33, 42, 0.6);
-  color: #fff;
+  border-radius: var(--btn-icon-radius);
+  border: var(--btn-outline-width) solid var(--btn-outline-color);
+  background: var(--btn-outline-bg);
+  color: var(--btn-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -126,7 +126,7 @@
   transition: border-color 0.15s, background 0.15s, transform 0.15s;
 }
 
-.td-round-btn:hover { border-color: #fff; background: rgba(255, 255, 255, 0.12); transform: scale(1.05); }
+.td-round-btn:hover { border-color: var(--btn-outline-color-hover); background: var(--btn-outline-bg-hover); transform: scale(1.05); }
 
 .td-round-btn:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
@@ -147,16 +147,16 @@
   82% { transform: rotate(1deg); }
 }
 
-.td-round-btn:disabled { opacity: 0.5; cursor: default; }
+.td-round-btn:disabled { opacity: var(--btn-disabled-opacity); cursor: default; }
 
 .td-status {
   display: inline-flex;
   align-items: center;
   padding-left: 0.85rem;
   height: 44px;
-  border-radius: 22px;
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  background: rgba(30, 33, 42, 0.6);
+  border-radius: var(--btn-radius);
+  border: var(--btn-outline-width) solid var(--btn-outline-color);
+  background: var(--btn-outline-bg);
 }
 
 .td-status .themed-select,
@@ -285,10 +285,10 @@
   gap: 0.45rem;
   min-height: 44px;
   padding: 0 1rem;
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
-  background: rgba(30, 33, 42, 0.6);
-  color: #fff;
+  border: var(--btn-outline-width) solid var(--btn-outline-color);
+  border-radius: var(--btn-radius);
+  background: var(--btn-outline-bg);
+  color: var(--btn-text);
   font: inherit;
   font-size: 0.95rem;
   font-weight: 700;
@@ -297,11 +297,11 @@
   transition: border-color 0.15s, background-color 0.15s;
 }
 
-.td-mark-season:hover:not(:disabled) { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
+.td-mark-season:hover:not(:disabled) { border-color: var(--btn-outline-color-hover); background: var(--btn-outline-bg-hover); }
 
 .td-mark-season.on svg { color: var(--st-match); }
 
-.td-mark-season:disabled { cursor: default; opacity: 0.6; }
+.td-mark-season:disabled { cursor: default; opacity: var(--btn-disabled-opacity); }
 
 .td-mark-status { margin: 0; font-size: 0.9rem; color: var(--exp-text-dim); }
 
@@ -332,14 +332,14 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--btn-icon-radius);
   background: none;
-  color: var(--exp-text-dim);
+  color: var(--btn-quiet-text);
   cursor: pointer;
   transition: color 0.15s, background-color 0.15s;
 }
 
-.td-episode-mark:hover:not(:disabled) { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.td-episode-mark:hover:not(:disabled) { color: var(--btn-text-hover); background: var(--btn-quiet-bg-hover); }
 
 .td-episode-mark.on { color: var(--st-match); }
 
@@ -388,7 +388,7 @@
 
 .td-episode-still img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter 0.5s ease, transform 0.5s ease, opacity 0.2s; }
 
-.td-episode-still-empty { display: block; width: 100%; height: 100%; background: linear-gradient(135deg, #1f2533, #141823); }
+.td-episode-still-empty { display: block; width: 100%; height: 100%; background: linear-gradient(135deg, #1f2533 0%, #191e2a 26%, #161a26 63%, #141823 100%); }
 
 .td-episode-play {
   position: absolute;
@@ -396,10 +396,10 @@
   margin: auto;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
+  border-radius: var(--btn-icon-radius);
+  border: var(--btn-ring-width) solid var(--btn-ring-color);
+  background: var(--btn-ring-bg);
+  color: var(--btn-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -527,8 +527,6 @@
 
 .td-status-msg { margin: 0.8rem 0 0; color: var(--exp-text-dim); font-size: 0.9rem; }
 
-.td-footer-cta { padding: 0 clamp(20px, 4vw, 48px) 1.75rem; }
-
 /* Phones: full-screen sheet */
 
 @media (max-width: 768px) {
@@ -574,7 +572,7 @@
 
 .td-status .themed-select { min-width: 0; background: none; border: none; }
 
-.td-status:hover { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
+.td-status:hover { border-color: var(--btn-outline-color-hover); background: var(--btn-outline-bg-hover); }
 
 /* Installed app (iOS black-translucent status bar): keep fixed controls in
    full-screen sheets clear of the notch / home indicator. */
@@ -666,7 +664,7 @@
     right: 0;
     bottom: 100%;
     height: 24px;
-    background: linear-gradient(0deg, #12151d, rgba(18, 21, 29, 0));
+    background: linear-gradient(0deg, #12151d 0%, rgba(18, 21, 29, 0.82) 37%, rgba(18, 21, 29, 0.54) 74%, rgba(18, 21, 29, 0) 100%);
     pointer-events: none;
   }
   .td-mobile-bar .st-btn { flex: 1; min-height: 48px; font-size: 1.02rem; }
@@ -698,7 +696,7 @@
    The alerts bell (AlertsBell) is white while on. Send to profile
    (SendToProfileButton) opens a small menu above its button. */
 
-.td-round-btn.active { background: #fff; color: #0b0d12; }
+.td-round-btn.active { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-text); }
 
 .td-remind { position: relative; }
 
@@ -744,12 +742,6 @@
 .or-mc--bad { background: #ff6874; color: #2a0005; }
 
 /* ── Episode heatmap ──────────────────────────────────────────── */
-
-.hm-source { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.18); }
-
-.hm-source button { min-height: 34px; padding: 0 0.8rem; border: 0; background: transparent; color: rgba(255, 255, 255, 0.7); font: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-
-.hm-source button.active { background: #fff; color: #0b0d12; }
 
 .hm-summary { margin: -0.25rem 0 0.9rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.75); }
 
@@ -823,7 +815,7 @@
 
 /* "All watched" is a state, not a button. */
 
-.fr-mark-all.on, .fr-mark-all.on:hover { cursor: default; border-color: rgba(255, 255, 255, 0.55); background: rgba(30, 33, 42, 0.6); }
+.fr-mark-all.on, .fr-mark-all.on:hover { cursor: default; border-color: var(--btn-outline-color); background: var(--btn-outline-bg); }
 
 .fr-note { margin: 0; font-size: 0.88rem; color: var(--exp-text-dim); }
 
@@ -898,17 +890,17 @@
 /* Shared pill styling for playback and profile actions. */
 
 .st-btn.td-resume-control {
-  border-radius: 999px;
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  background: rgba(30, 33, 42, 0.6);
-  color: #fff;
+  border-radius: var(--btn-radius);
+  border: var(--btn-outline-width) solid var(--btn-outline-color);
+  background: var(--btn-outline-bg);
+  color: var(--btn-text);
   font-size: 0.95rem;
   font-weight: 700;
 }
 
-.st-btn.td-resume-control:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.12);
+.st-btn.td-resume-control:hover:not(:disabled) {
+  border-color: var(--btn-outline-color-hover);
+  background: var(--btn-outline-bg-hover);
 }
 
 .st-btn.td-resume-control.td-play--compact {

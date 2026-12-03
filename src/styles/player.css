@@ -53,10 +53,10 @@
   gap: 0.45rem;
   min-height: 40px;
   padding: 0 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--exp-border-strong);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -66,11 +66,11 @@
 }
 
 .player-pill:hover:not(:disabled),
-.player-pill[aria-expanded="true"] { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.4); }
+.player-pill[aria-expanded="true"] { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
 
 .player-pill:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
-.player-pill:disabled { cursor: default; opacity: 0.5; }
+.player-pill:disabled { cursor: default; opacity: var(--btn-disabled-opacity); }
 
 .player-pill--on svg { color: var(--st-match); }
 
@@ -80,18 +80,18 @@
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--btn-icon-radius);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.player-close:hover { background: #fff; color: #0b0d12; }
+.player-close:hover { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
 
 .player-close:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
@@ -146,7 +146,7 @@
   right: 0;
   top: 0;
   z-index: 7;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 65%, transparent);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.697) 37%, rgba(0, 0, 0, 0.459) 74%, transparent 100%);
   opacity: 0;
   transform: translateY(-8px);
   pointer-events: none;
@@ -228,10 +228,10 @@
   justify-content: center;
   gap: 0.2rem;
   min-height: 36px;
-  border-radius: 8px;
-  border: 1px solid var(--exp-border);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--exp-text);
+  border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -252,10 +252,10 @@
 .player-ep-season-chip.done { border-color: rgba(70, 211, 105, 0.5); color: #9be0a3; }
 
 .player-ep-season-chip:hover:not(.active),
-.player-ep-chip:hover:not(.active) { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.player-ep-chip:hover:not(.active) { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
 
 .player-ep-season-chip.active,
-.player-ep-chip.active { background: #f4f6f8; border-color: #f4f6f8; color: #0c0e13; }
+.player-ep-chip.active { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-text); }
 
 .player-ep-season-chip:focus-visible,
 .player-ep-chip:focus-visible { outline: none; box-shadow: var(--st-focus); }
@@ -412,18 +412,6 @@
   color: var(--exp-text-faint);
 }
 
-.st-pb-report select {
-  min-height: 32px;
-  padding: 0 0.5rem;
-  border-radius: 6px;
-  border: 1px solid var(--exp-border-strong);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--exp-text);
-  font: inherit;
-}
-
-.st-pb-report select option { background: #151a24; }
-
 /* ── Player: the automatic-switch and buffering notices, as one quiet line
    (FailoverBar). A switch notice clears itself after NOTICE_SECONDS. */
 
@@ -443,21 +431,23 @@
 .st-failover button {
   min-height: 32px;
   padding: 0 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--exp-border-strong);
-  background: transparent;
-  color: #fff;
+  border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.st-failover button:hover { background: rgba(255, 255, 255, 0.1); }
+.st-failover button:hover { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
 
 .st-failover button:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
-.st-failover .st-failover-dismiss { width: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-color: transparent; color: var(--exp-text-dim); }
+.st-failover .st-failover-dismiss { width: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-color: transparent; border-radius: var(--btn-icon-radius); background: none; color: var(--btn-quiet-text); }
+
+.st-failover .st-failover-dismiss:hover { border-color: transparent; background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
 
 /* Buffering: the spinning dot carries the state. */
 
@@ -501,14 +491,15 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(12, 14, 20, 0.82);
-  color: #fff;
+  border-radius: var(--btn-icon-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  backdrop-filter: blur(4px);
   cursor: pointer;
 }
 
-.st-skip-intro-hide:hover { border-color: #fff; }
+.st-skip-intro-hide:hover { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); }
 
 .st-skip-intro-hide:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
@@ -518,16 +509,17 @@
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.6rem 1.15rem;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  background: rgba(12, 14, 20, 0.82);
-  color: #fff;
+  border-radius: var(--btn-radius);
+  border: var(--btn-ring-width) solid var(--btn-ring-color);
+  background: var(--btn-ring-bg);
+  color: var(--btn-text);
+  backdrop-filter: blur(4px);
   font-weight: 700;
   font-size: 0.98rem;
   cursor: pointer;
 }
 
-.st-skip-intro:hover { background: #fff; color: #0b0d12; }
+.st-skip-intro:hover { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-text); }
 
 .st-skip-intro:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
@@ -600,6 +592,9 @@
 }
 
 .st-pb-outage svg { flex: none; margin-top: 2px; }
+/* Sub or dub on the anime server (AnimeVersion in PlaybackOptions.js). */
+.st-pb-version { margin: 0 0 0.9rem; }
+.st-pb-version-note { margin: 0.4rem 0 0; font-size: 0.75rem; color: rgba(255, 255, 255, 0.65); }
 
 /* ── Mobile: one-handed reach ─────────────────────────────────── */
 
@@ -608,9 +603,9 @@
 .mp-pickers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 0.25rem 1rem; }
 
 .mp-picker {
-  display: flex; align-items: center; gap: 0.4rem; min-height: 52px; min-width: 0; padding: 0.45rem 0.6rem;
-  border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05);
-  color: #fff; font: inherit; font-size: 0.82rem; font-weight: 700; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: 0.4rem; min-height: 52px; min-width: 0; padding: 0.45rem 1rem;
+  border-radius: var(--btn-radius); border: var(--btn-border-width) solid var(--btn-border-color); background: var(--btn-bg);
+  color: var(--btn-text); font: inherit; font-size: 0.82rem; font-weight: 700; text-align: left; cursor: pointer;
 }
 
 .mp-picker-text { flex: 1; min-width: 0; display: flex; flex-direction: column; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -634,7 +629,7 @@
   pointer-events: none; animation: td-fade 0.2s ease;
 }
 
-.mp-btn.active { background: #fff; color: #0b0d12; }
+.mp-btn.active { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-text); }
 
 .mp-video-wrap:fullscreen { width: 100vw; height: 100vh; background: #000; }
 

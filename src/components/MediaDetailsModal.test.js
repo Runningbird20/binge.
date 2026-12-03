@@ -24,9 +24,11 @@ const mockEpisodes = {
   1: [1, 2, 3].map((number) => ({ number, title: `One ${number}`, airDate: '2020-01-01' })),
   2: [1, 2].map((number) => ({ number, title: `Two ${number}`, airDate: '2021-01-01' })),
 };
+// Extra TMDB details for one test (its release date or status).
+const mockDetailsExtra = { current: {} };
 jest.mock('../hooks/useTitleDetails', () => ({
   __esModule: true,
-  default: () => ({ tmdbId: 1, seasons: mockSeasons }),
+  default: () => ({ tmdbId: 1, seasons: mockSeasons, ...mockDetailsExtra.current }),
   useSeasonEpisodes: (tmdbId, season) => mockEpisodes[season] || null,
 }));
 
@@ -52,6 +54,7 @@ function open(props = {}) {
 }
 
 beforeEach(() => {
+  mockDetailsExtra.current = {};
   Object.values(data).forEach((fn) => fn.mockReset?.());
   data.fetchEpisodeProgress.mockResolvedValue([]);
   data.markEpisodesWatched.mockResolvedValue();
@@ -143,6 +146,43 @@ test('browse-only viewers get the episode list without marking controls', async 
   expect(await screen.findByText('One 1')).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Mark season watched' })).toBeNull();
   expect(screen.queryByRole('button', { name: /Watched up to/ })).toBeNull();
+});
+
+// A day in the viewer's calendar, n days from today.
+function dayFromToday(days) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  const pad = (value) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+test('a series out now can be played', () => {
+  mockDetailsExtra.current = { releaseDate: dayFromToday(-30) };
+  open();
+  expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
+});
+
+test('a series the catalog has no date for, premiering later on TMDB, says when instead of offering Play', () => {
+  mockDetailsExtra.current = { releaseDate: dayFromToday(16) };
+  open();
+  expect(screen.queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
+  const day = new Date(`${dayFromToday(16)}T00:00:00`).toLocaleDateString([], { month: 'short', day: 'numeric' });
+  expect(screen.getByText(`Coming ${day}`)).toBeInTheDocument();
+});
+
+test('a movie months away is not playable either, and its date carries the year', () => {
+  mockDetailsExtra.current = { releaseDate: dayFromToday(200) };
+  render(<MediaDetailsModal item={{ id: 7, title: 'The Film', media_type: 'movie', source_key: 'tmdb:movie:2', release_date: dayFromToday(200) }} mediaType="movie" onClose={() => {}} />);
+  expect(screen.queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
+  const day = new Date(`${dayFromToday(200)}T00:00:00`).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+  expect(screen.getByText(`Coming ${day}`)).toBeInTheDocument();
+});
+
+test('a title still in production with no date anywhere is coming soon', () => {
+  mockDetailsExtra.current = { status: 'In Production' };
+  open();
+  expect(screen.queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
+  expect(screen.getByText('Coming soon')).toBeInTheDocument();
 });
 
 test('a series has the alerts bell; a movie has no bell', () => {

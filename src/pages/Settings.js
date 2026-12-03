@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Keyboard, Star, Trash } from '@phosphor-icons/react';
 import Navbar from '../components/Navbar';
+import DownloadDataButton from '../components/DownloadDataButton';
 import { useAuth } from '../contexts/AuthContext';
 import { AUDIO_CHOICES, SUBTITLE_CHOICES, getPlaybackPrefs, savePlaybackPrefs } from '../utils/streamPreferences';
 import { getSettings, saveSettings } from '../utils/profileSettings';
@@ -140,7 +141,7 @@ function TeamsSettings() {
 // One place for everything a profile can tune. Saved per profile and
 // synced, so it follows the profile to other devices.
 export default function Settings() {
-  const { activeProfile, refreshProfiles, user } = useAuth();
+  const { user, activeProfile, refreshProfiles } = useAuth();
   const [prefs, setPrefs] = useState(() => getPlaybackPrefs());
   const [settings, setSettings] = useState(() => getSettings());
   const [alerts, setAlerts] = useState(null);
@@ -238,6 +239,13 @@ export default function Settings() {
             value={prefs.subtitles}
             options={SUBTITLE_CHOICES}
             onChange={(subtitles) => updatePrefs({ subtitles })}
+          />
+          <SelectRow
+            label="Anime"
+            description="Sub or dub on the anime server. Picking the other in the player changes it for that show."
+            value={settings.animeTrack === 'dub' ? 'dub' : 'sub'}
+            options={[{ value: 'sub', label: 'Sub (Japanese audio, subtitles)' }, { value: 'dub', label: 'Dub (English audio)' }]}
+            onChange={(animeTrack) => updateSettings({ animeTrack })}
           />
           <Switch
             label="Captions first"
@@ -377,6 +385,7 @@ export default function Settings() {
             </div>
             <Link to="/import" className="st-btn st-btn--ghost">Import</Link>
           </div>
+          <DownloadDataButton profileName={activeProfile?.name || user?.username} />
         </section>
 
         <p className="set-footer">

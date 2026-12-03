@@ -69,7 +69,7 @@ async function followedEvents(rows, today) {
         // TMDB often lists the announced season already, without dates.
         const lastAired = data.last_episode_to_air?.season_number;
         const confirmed = (lastAired > 0 ? lastAired : (data.number_of_seasons || 0)) + 1;
-        renewed.push({ id: `renewed:${row.media_id}`, title: row.title || data.name, detail: `Season ${confirmed} confirmed — date not announced`, url: titlePath(row), image: posterOf(data.poster_path, row.image_url) });
+        renewed.push({ id: `renewed:${row.media_id}`, title: row.title || data.name, detail: `Season ${confirmed} confirmed`, url: titlePath(row), image: posterOf(data.poster_path, row.image_url) });
       }
     } else {
       const data = await tmdbGet(`/movie/${tmdbId}`);

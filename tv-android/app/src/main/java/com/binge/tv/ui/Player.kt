@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -133,7 +134,17 @@ fun PlayerScreen(request: PlayRequest) {
                     // ever becoming Android's back action (Back did nothing in the
                     // player; only the double-Back escape hatch got out).
                     if (!panelOpen && event.key.nativeKeyCode == AndroidKeyEvent.KEYCODE_BACK) {
-                        if (event.type == KeyEventType.KeyUp) back()
+                        // Back while scrubbing cancels the scrub, not the video.
+                        if (event.type == KeyEventType.KeyUp) { if (model.scrubTarget != null) model.endScrub() else back() }
+                        return@onPreviewKeyEvent true
+                    }
+                    val code = event.key.nativeKeyCode
+                    val arrow = code == AndroidKeyEvent.KEYCODE_DPAD_LEFT || code == AndroidKeyEvent.KEYCODE_DPAD_RIGHT
+                    // Letting go of a held ◀ ▶ jumps to where the scrub got to.
+                    if (!panelOpen && arrow && event.type == KeyEventType.KeyUp && model.scrubTarget != null) { model.commitScrub(); return@onPreviewKeyEvent true }
+                    // Holding ◀ ▶ scrubs (a single press still skips 10 seconds).
+                    if (!panelOpen && arrow && event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount > 0 && !model.request.isLive) {
+                        model.scrub(if (code == AndroidKeyEvent.KEYCODE_DPAD_RIGHT) 1 else -1, event.nativeKeyEvent.repeatCount)
                         return@onPreviewKeyEvent true
                     }
                     if (panelOpen || event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -162,6 +173,7 @@ fun PlayerScreen(request: PlayRequest) {
         else if (model.buffering) Box(Modifier.align(Alignment.Center).background(Color.Black.copy(alpha = 0.45f), CircleShape).padding(20.dp)) { Spinner(30.dp) }
 
         AnimatedVisibility(model.hudVisible || !model.started, enter = fadeIn(), exit = fadeOut()) { Hud(model) }
+        model.scrubTarget?.let { target -> ScrubOverlay(model, target) }
 
         // Bottom-right corner, out of the picture's way; ▲ skips, ▼ hides it.
         AnimatedVisibility(model.showSkipIntro, enter = fadeIn(), exit = fadeOut(),
@@ -237,6 +249,26 @@ private fun SubtitleLine(text: String, modifier: Modifier) {
     )
 }
 
+// While holding ◀ ▶: the target on the timeline and its time.
+@Composable
+private fun ScrubOverlay(model: PlayerModel, target: Double) {
+    val d = model.playback.d
+    if (d <= 0) return
+    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.85f)))) {
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = Dimens.edge, end = Dimens.edge, bottom = 30.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(clock(target), style = Type.section.copy(fontWeight = FontWeight.Bold))
+            Box(Modifier.fillMaxWidth().height(6.dp).background(Color.White.copy(alpha = 0.25f), CircleShape)) {
+                Box(Modifier.fillMaxWidth((model.playback.t / d).toFloat().coerceIn(0f, 1f)).height(6.dp).background(Color.White.copy(alpha = 0.6f), CircleShape))
+                Box(Modifier.fillMaxWidth((target / d).toFloat().coerceIn(0f, 1f)).height(6.dp)) {
+                    Box(Modifier.align(Alignment.CenterEnd).size(16.dp).background(Palette.gold, CircleShape))
+                }
+            }
+            Text("Let go to jump  ·  Back to cancel", style = Type.caption, color = Palette.muted)
+        }
+    }
+}
+
 @Composable
 private fun Hud(model: PlayerModel) {
     val playback = model.playback
@@ -263,7 +295,7 @@ private fun Hud(model: PlayerModel) {
                     Text("LIVE", style = Type.callout.copy(fontWeight = FontWeight.ExtraBold), color = Palette.live)
                     Icon(if (playback.paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, null, modifier = Modifier.size(18.dp))
                 }
-                Text("OK  Pause / play     ▼  Other streams     Back  Exit", style = Type.caption, color = Palette.muted)
+                Text("OK  Pause / play     ◀ ▶  Other live games     ▼  Other streams     Back  Exit", style = Type.caption, color = Palette.muted)
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Icon(if (playback.paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, null, modifier = Modifier.size(20.dp))
@@ -276,7 +308,7 @@ private fun Hud(model: PlayerModel) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.FastRewind, null, tint = Palette.muted, modifier = Modifier.size(13.dp))
                     Icon(Icons.Rounded.FastForward, null, tint = Palette.muted, modifier = Modifier.size(13.dp))
-                    Text("  10 seconds      ▼  Servers, audio, subtitles & episodes      Back  Exit", style = Type.caption, color = Palette.muted)
+                    Text("  10 seconds, hold to scrub      ▼  Servers, audio, subtitles & episodes      Back  Exit", style = Type.caption, color = Palette.muted)
                 }
             }
         }
@@ -308,7 +340,7 @@ private fun LoadingCard(model: PlayerModel, modifier: Modifier) {
 // a level, then closes; focus can't wander out of the sidebar.
 private enum class Pane(val title: String) {
     MENU("Options"), AUDIO("Audio"), SUBTITLES("Subtitles"), TIMING("Subtitle timing"), SERVER("Server"),
-    PICTURE("Picture"), QUALITY("Quality"), SLEEP("Sleep timer"), EPISODES("Episodes"), INFO("Playback info"),
+    PICTURE("Picture"), QUALITY("Quality"), SLEEP("Sleep timer"), EPISODES("Episodes"), INFO("Playback info"), VERSION("Sub or dub"),
 }
 
 @Composable
@@ -317,6 +349,13 @@ private fun PlayerPanel(model: PlayerModel, exit: () -> Unit, close: () -> Unit)
     var from by remember { mutableStateOf(Pane.MENU) }
     var episodes by remember { mutableStateOf<List<TmdbSeason.Episode>>(emptyList()) }
     val firstFocus = remember { FocusRequester() }
+    val firstEpisode = remember { FocusRequester() }
+    // The episode playing, by number, else by its place in the season: some
+    // shows number episodes from the start of the series (One Piece's season 22
+    // starts at 1089) while the request counts within the season.
+    val playingIndex = model.request.episode?.let { ep ->
+        episodes.indexOfFirst { it.episodeNumber == ep }.takeIf { it >= 0 } ?: (ep - 1).takeIf { it in episodes.indices }
+    } ?: -1
     LaunchedEffect(model.request.season) {
         val id = model.request.title.tmdbId
         if (model.isEpisode && id != null) episodes = runCatching { Tmdb.get<TmdbSeason>("tv/$id/season/${model.request.season ?: 1}") }.getOrNull()?.episodes.orEmpty()
@@ -325,9 +364,32 @@ private fun PlayerPanel(model: PlayerModel, exit: () -> Unit, close: () -> Unit)
     // If the pane has no selected item to land on, its first item: focus must
     // never leave the sidebar (OK then opened whatever was behind the player).
     val paneFocus = remember { FocusRequester() }
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    // Each list starts at its own top (a long one scrolled the next).
+    val listState = remember(pane) { androidx.compose.foundation.lazy.LazyListState() }
     LaunchedEffect(pane) {
+        // The episode playing can be far down a long season: a lazy list hasn't
+        // built it yet, so focusing it failed and focus went nowhere (the list
+        // looked stuck). Scroll it into the list first.
+        if (pane == Pane.EPISODES && playingIndex > 0) runCatching { listState.scrollToItem(playingIndex) }
         kotlinx.coroutines.delay(40)
-        if (runCatching { firstFocus.requestFocus() }.isFailure) runCatching { paneFocus.requestFocus() }
+        // The item to land on may be further down than the list has built (the
+        // menu's Playback info row, coming back from it, sits below the fold):
+        // its focus request fails and focus went nowhere, so the remote did
+        // nothing. Page down until it's built, then fall back to the first item.
+        for (attempt in 0 until 12) {
+            if (runCatching { firstFocus.requestFocus() }.getOrDefault(false)) return@LaunchedEffect
+            val info = listState.layoutInfo
+            val next = (listState.firstVisibleItemIndex + maxOf(1, info.visibleItemsInfo.size - 1)).coerceAtMost(info.totalItemsCount - 1)
+            if (next <= listState.firstVisibleItemIndex) break
+            runCatching { listState.scrollToItem(next) }
+            kotlinx.coroutines.delay(30)
+        }
+        if (pane == Pane.EPISODES) { runCatching { listState.scrollToItem(0) }; kotlinx.coroutines.delay(30); if (runCatching { firstEpisode.requestFocus() }.getOrDefault(false)) return@LaunchedEffect }
+        runCatching { listState.scrollToItem(0) }
+        kotlinx.coroutines.delay(30)
+        runCatching { paneFocus.requestFocus() }
+        focusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Enter)
     }
     androidx.activity.compose.BackHandler { if (pane == Pane.MENU) close() else { from = pane; pane = Pane.MENU } }
     fun open(next: Pane) { from = Pane.MENU; pane = next }
@@ -351,7 +413,7 @@ private fun PlayerPanel(model: PlayerModel, exit: () -> Unit, close: () -> Unit)
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 22.dp))
             if (pane != Pane.MENU) Text("Back to return", style = Type.caption, color = Palette.muted, modifier = Modifier.padding(horizontal = 22.dp))
             Spacer(Modifier.height(12.dp))
-            LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            LazyColumn(Modifier.fillMaxWidth().weight(1f), state = listState, contentPadding = PaddingValues(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 when (pane) {
                     Pane.MENU -> {
                         val rows = buildList {
@@ -359,6 +421,8 @@ private fun PlayerPanel(model: PlayerModel, exit: () -> Unit, close: () -> Unit)
                             add(Triple(Pane.SUBTITLES, "Subtitles", subtitleLabel))
                             if (model.subtitlesShowing) add(Triple(Pane.TIMING, "Subtitle timing", if (model.subtitleOffset == 0.0) "As the file has them" else "%.1fs %s".format(kotlin.math.abs(model.subtitleOffset), if (model.subtitleOffset > 0) "later" else "earlier")))
                             add(Triple(Pane.SERVER, if (model.request.isLive) "Stream" else "Server", model.server?.name ?: "Choosing…"))
+                            // Anime the anime server has (AniXo): Japanese audio with subtitles, or the English dub.
+                            if (model.animeServer != null) add(Triple(Pane.VERSION, "Sub or dub", if (model.animeTrack == "dub") "Dub · English audio" else "Sub · Japanese audio"))
                             if (!model.isNative) add(Triple(Pane.PICTURE, "Picture", if (model.fillScreen) "Fill screen" else "Server's layout"))
                             if (!model.request.isLive) add(Triple(Pane.QUALITY, "Quality", QualityPreference.current.label))
                             add(Triple(Pane.SLEEP, "Sleep timer", model.sleep.label))
@@ -421,6 +485,14 @@ private fun PlayerPanel(model: PlayerModel, exit: () -> Unit, close: () -> Unit)
                         val current = server == (model.server ?: model.servers.firstOrNull())
                         SideItem(server.name, selected = server == model.server, modifier = if (current) Modifier.focusRequester(firstFocus) else Modifier) { model.choose(server); close() }
                     }
+                    Pane.VERSION -> {
+                        listOf("sub" to ("Sub" to "Japanese audio with subtitles"), "dub" to ("Dub" to "English audio")).forEach { (value, text) ->
+                            item(key = value) {
+                                SideItem(text.first, "${text.second} · on AniXo, remembered for this show", selected = model.animeTrack == value,
+                                    modifier = if (model.animeTrack == value) Modifier.focusRequester(firstFocus) else Modifier) { model.chooseAnimeTrack(value); close() }
+                            }
+                        }
+                    }
                     Pane.PICTURE -> {
                         item { SideItem("Fill screen", "The picture edge to edge", selected = model.fillScreen, modifier = if (model.fillScreen) Modifier.focusRequester(firstFocus) else Modifier) { model.setFill(true); close() } }
                         item { SideItem("Server's layout", "If subtitles or the server's buttons go missing", selected = !model.fillScreen, modifier = if (!model.fillScreen) Modifier.focusRequester(firstFocus) else Modifier) { model.setFill(false); close() } }
@@ -448,6 +520,7 @@ private fun PlayerPanel(model: PlayerModel, exit: () -> Unit, close: () -> Unit)
                             add("Buffered ahead" to if (p.ahead > 0) "%.0f seconds".format(p.ahead) else if (model.request.isLive) "Live" else "—")
                             if (p.dropped >= 0) add("Dropped frames" to "${p.dropped}")
                             if (p.native) add("Stalls" to "${p.stalls}")
+                            if (p.native && p.held > 0) add("Quality held" to "Under ${rate(p.held.toLong())} to keep it steady")
                             if (p.audioFormat.isNotEmpty()) add("Audio" to p.audioFormat)
                         }
                         items(rows, key = { it.first }) { (label, value) -> SideItem(label, value) {} }
@@ -455,9 +528,10 @@ private fun PlayerPanel(model: PlayerModel, exit: () -> Unit, close: () -> Unit)
                         item { Note(model.playbackDiagnosis) }
                         item { SideItem("Done", modifier = Modifier.focusRequester(firstFocus)) { open(Pane.MENU) } }
                     }
-                    Pane.EPISODES -> items(episodes, key = { it.id }) { episode ->
-                        val current = episode.episodeNumber == model.request.episode
-                        EpisodeItem(episode, current, if (current) Modifier.focusRequester(firstFocus) else Modifier) { model.play(episode.seasonNumber, episode.episodeNumber); close() }
+                    Pane.EPISODES -> itemsIndexed(episodes, key = { _, it -> it.id }) { index, episode ->
+                        val current = index == playingIndex
+                        val focus = when { current -> Modifier.focusRequester(firstFocus); index == 0 -> Modifier.focusRequester(firstEpisode); else -> Modifier }
+                        EpisodeItem(episode, current, focus) { model.play(episode.seasonNumber, episode.episodeNumber); close() }
                     }
                 }
             }

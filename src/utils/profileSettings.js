@@ -16,6 +16,7 @@ export const DEFAULT_SETTINGS = {
   bingeMode: false,   // next episode at the credits, known intros skipped
   calendarList: false, // Release Calendar as a list of dates instead of a month grid
   spoilerFree: false, // episodes past your progress: blurred picture, no summary (utils/spoilers.js)
+  animeTrack: 'sub',  // anime: Japanese audio with subtitles, or the English dub
 };
 
 function storageKey() {

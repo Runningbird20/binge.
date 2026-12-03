@@ -84,44 +84,37 @@ struct MainTabs: View {
     @ObservedObject private var inbox = InboxStore.shared
     @State private var ambientPlay: PlayRequest?
 
-    // The Me tab says how many notifications are unread, like the dot on the
-    // website's bell: "Sam (2)". tvOS tab bars have no badges (.badge isn't
-    // available there) and mostly show just the tab's name.
-    private var meTabTitle: String {
-        let name = app.profile?.name ?? "Me"
-        let unread = inbox.unreadIds.count
-        return unread > 0 ? "\(name) (\(unread))" : name
-    }
-
-    // "Resume Severance · S2:E5" on the ambient screen. Its own property: inline
-    // in the long modifier chain below, the compiler gave up type-checking body.
-    private var ambientResumeLabel: String? {
-        guard let item = ambient.resume else { return nil }
-        let episode = item.episodeLabel.map { " · \($0)" } ?? ""
-        return "Resume \(item.title.name)\(episode)"
-    }
-
     var body: some View {
         TabView(selection: $tab) {
             NavigationStack { HomeView().titleDestinations() }
-                .tabItem { Label("Home", systemImage: "house.fill") }
+                .tabItem { Text("Home") }
                 .tag("home")
             NavigationStack { BrowseView(kind: .movie).titleDestinations() }
-                .tabItem { Label("Movies", systemImage: "film") }
+                .tabItem { Text("Movies") }
                 .tag("movies")
             NavigationStack { BrowseView(kind: .tvShow).titleDestinations() }
-                .tabItem { Label("Series", systemImage: "tv") }
+                .tabItem { Text("Series") }
                 .tag("series")
+            NavigationStack { CollectionsView().titleDestinations() }
+                .tabItem { Text("Collections") }
+                .tag("collections")
             if !app.isKids {
                 NavigationStack { SportsView() }
-                    .tabItem { Label("Sports", systemImage: "sportscourt") }
+                    .tabItem { Text("Sports") }
                     .tag("sports")
             }
             NavigationStack { SearchView().titleDestinations() }
-                .tabItem { Label("Search", systemImage: "magnifyingglass") }
+                .tabItem { Image(systemName: "magnifyingglass").accessibilityLabel("Search") }
                 .tag("search")
             NavigationStack { MeView() }
-                .tabItem { Label(meTabTitle, systemImage: "person.crop.circle") }
+                // The places you browse are words; Search and your profile are
+                // icons, so the bar reads as five tabs plus two tools. Unread
+                // notifications put a dot on the profile icon (tvOS has no tab
+                // badges), like the dot on the website's bell.
+                .tabItem {
+                    Image(systemName: inbox.unreadIds.isEmpty ? "person.crop.circle" : "person.crop.circle.badge")
+                        .accessibilityLabel(meTabTitle)
+                }
                 .tag("me")
         }
         #if DEBUG
@@ -161,5 +154,19 @@ struct MainTabs: View {
         .onAppear { AmbientStore.shared.start() }
         // A different profile means different rows, list and history.
         .id(app.profile?.id ?? "none")
+    }
+
+    private var meTabTitle: String {
+        let name = app.profile?.name ?? "Me"
+        let unread = inbox.unreadIds.count
+        return unread > 0 ? "\(name), \(unread) new notifications" : name
+    }
+
+    // "Resume Title · S1 E2" for ambient mode (its own property: inline, it
+    // was too much for the type checker in the modifier chain above).
+    private var ambientResumeLabel: String? {
+        guard let item = ambient.resume else { return nil }
+        let episode = item.episodeLabel.map { " · \($0)" } ?? ""
+        return "Resume \(item.title.name)\(episode)"
     }
 }

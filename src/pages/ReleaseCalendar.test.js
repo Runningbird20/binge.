@@ -129,6 +129,19 @@ test('nothing scheduled at all: still this month’s grid, saying so', async () 
   expect(screen.queryByRole('button', { name: 'Add my releases to my calendar' })).not.toBeInTheDocument();
 });
 
+test('renewed shows are poster tiles with the confirmed season on them', async () => {
+  loadReleaseCalendar.mockResolvedValue({
+    events: EVENTS,
+    renewed: [{ id: 'renewed:9', title: 'Severance', detail: 'Season 3 confirmed', url: '/tv-show/9', image: 'https://image.tmdb.org/t/p/w342/s.jpg' }],
+  });
+  render(<ReleaseCalendar />);
+  const renewed = await screen.findByRole('region', { name: 'Renewed' });
+  expect(within(renewed).getByRole('heading', { name: 'Renewed — date not announced' })).toBeInTheDocument();
+  const tile = within(renewed).getByRole('link', { name: 'Severance, Season 3 confirmed' });
+  expect(tile).toHaveAttribute('href', '/tv-show/9');
+  expect(within(tile).getByText('Season 3 confirmed')).toBeInTheDocument();
+});
+
 test('nothing scheduled, as a list', async () => {
   setListSetting(true);
   loadReleaseCalendar.mockResolvedValue({ events: [], renewed: [] });

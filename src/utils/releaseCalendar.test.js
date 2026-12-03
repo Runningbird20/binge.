@@ -145,7 +145,7 @@ describe('loadReleaseCalendar: your shows', () => {
 
     const { renewed, events } = await loadReleaseCalendar();
 
-    expect(renewed).toEqual([{ id: 'renewed:1', title: 'Renewed', detail: 'Season 5 confirmed — date not announced', url: '/tv-show/1', image: '/r.jpg' }]);
+    expect(renewed).toEqual([{ id: 'renewed:1', title: 'Renewed', detail: 'Season 5 confirmed', url: '/tv-show/1', image: '/r.jpg' }]);
     expect(events.map((event) => event.id)).toEqual(['ep:3:2:3']);
   });
 
@@ -160,7 +160,7 @@ describe('loadReleaseCalendar: your shows', () => {
 
     const { renewed } = await loadReleaseCalendar();
 
-    expect(renewed.map((entry) => entry.detail)).toEqual(['Season 3 confirmed — date not announced']);
+    expect(renewed.map((entry) => entry.detail)).toEqual(['Season 3 confirmed']);
   });
 
   test('a show marked Watched still gets its new season', async () => {

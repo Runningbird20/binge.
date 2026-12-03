@@ -87,6 +87,7 @@ export default function useTitleDetails(item, mediaType) {
         runtime: data.runtime || (data.episode_run_time || [])[0] || null,
         seasons,
         status: data.status || '',
+        releaseDate: data.release_date || data.first_air_date || null,
         genres: (data.genres || []).map((genre) => genre.name),
         originalLanguage: data.original_language || null,
         voteAverage: Number(data.vote_average) || 0,

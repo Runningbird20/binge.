@@ -29,7 +29,7 @@ import useSwipeDismiss from '../hooks/useSwipeDismiss';
 import useDeviceType from '../hooks/useDeviceType';
 import { languageName } from '../utils/tmdb';
 import { backdropSrc, backdropSrcSet, posterSrc } from '../utils/imageQuality';
-import { isComingSoon, formatReleaseDay } from '../utils/releaseWindow';
+import { formatReleaseDay, titleRelease } from '../utils/releaseWindow';
 import { splitList, formatRuntime } from './title/format';
 import { EpisodeList } from './title/EpisodeList';
 import { RECAP_AFTER_DAYS, PreviouslyOn } from './title/PreviouslyOn';
@@ -78,7 +78,6 @@ export default function MediaDetailsModal({
   const { isMobile } = useDeviceType();
   const details = useTitleDetails(item, mediaType);
   const isTV = mediaType === 'tv_show';
-  const comingSoon = item ? isComingSoon(item) : false;
 
   const progressBadge = computeProgressBadge({
     ...watchlistEntry,
@@ -162,7 +161,9 @@ export default function MediaDetailsModal({
   const year = item.year || String(item.release_date || '').slice(0, 4);
   const score = details?.voteAverage || Number(item.vote_average) || 0;
   const seasonsCount = details?.seasons?.length || item.seasons;
-  const canWatch = !comingSoon;
+  // Play only once it's out; until then the Coming {date} badge stands in.
+  const release = titleRelease(item, details);
+  const canWatch = release.status === 'released';
   const saved = Boolean(watchlistEntry?.status);
   const resumeProgress = computeResumeProgress({
     media_type: mediaType,
@@ -391,7 +392,7 @@ export default function MediaDetailsModal({
                       {resumeLabel}
                     </button>
                   ) : (
-                    <span className="st-badge st-badge--soon st-badge--lg">Coming {formatReleaseDay(item) || 'soon'}</span>
+                    <span className="st-badge st-badge--soon st-badge--lg">Coming {formatReleaseDay({ release_date: release.date }) || 'soon'}</span>
                   )}
                   {details?.trailerKey && (
                     <button type="button" className="st-btn td-resume-control td-play--compact" onClick={() => setShowTrailer(true)}>
@@ -429,7 +430,7 @@ export default function MediaDetailsModal({
               </div>
             )}
             {showTrailer && (
-              <button type="button" className="st-btn st-btn--secondary td-trailer-close" onClick={() => setShowTrailer(false)}>
+              <button type="button" className="st-btn st-btn--ghost td-trailer-close" onClick={() => setShowTrailer(false)}>
                 Back to details
               </button>
             )}
@@ -510,14 +511,6 @@ export default function MediaDetailsModal({
 
           {isTV && ratingSection}
 
-          {onWatchlist && !saved && allowActions && (
-            <div className="td-footer-cta">
-              <button type="button" className="st-btn st-btn--ghost" onClick={() => onWatchlist(item)} disabled={isAddingWatchlist}>
-                <Plus size={16} weight="bold" />
-                {isAddingWatchlist ? 'Saving…' : 'Add to Library'}
-              </button>
-            </div>
-          )}
           </div>
         </div>
       </div>

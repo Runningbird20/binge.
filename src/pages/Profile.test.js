@@ -7,7 +7,6 @@ jest.mock('../contexts/AuthContext', () => ({
   useAuth: () => ({ user: { id: 'user-1', username: 'Cristal' }, activeProfile: { id: 'profile-1', name: 'Cristal' } }),
 }));
 jest.mock('../components/Navbar', () => () => null);
-jest.mock('../components/DownloadDataButton', () => () => null);
 jest.mock('../utils/sessionCache', () => ({ getCached: () => null, setCached: () => {}, buildUserDataCacheKey: () => 'k' }));
 jest.mock('../utils/tmdb', () => ({ ...jest.requireActual('../utils/tmdb'), tmdbGet: () => Promise.resolve(null) }));
 jest.mock('../utils/supabaseData', () => ({

@@ -76,6 +76,7 @@ import kotlinx.coroutines.launch
 fun TitleScreen(title: Title, active: Boolean) {
     var details by remember { mutableStateOf<TmdbDetails?>(null) }
     var resume by remember { mutableStateOf<ContinueRow?>(null) }
+    var heatmap by remember { mutableStateOf<List<Pair<Int, List<com.binge.tv.data.TmdbSeason.Episode>>>>(emptyList()) }
     var season by remember { mutableStateOf<Int?>(null) }
     var episodes by remember { mutableStateOf<List<TmdbSeason.Episode>>(emptyList()) }
     var more by remember { mutableStateOf<List<Title>>(emptyList()) }
@@ -121,6 +122,12 @@ fun TitleScreen(title: Title, active: Boolean) {
             details = runCatching { Tmdb.get<TmdbDetails>("${title.kind.tmdbPath}/$id", mapOf("append_to_response" to "credits,images", "include_image_language" to "en,null")) }.getOrNull()
         }
         resume = resumeTask.await()
+        // Every season's episode ratings, for the heatmap (in the background).
+        val heatmapId = title.tmdbId
+        if (title.kind == MediaKind.TV && heatmapId != null) launch {
+            val numbers = details?.seasons.orEmpty().filter { it.seasonNumber > 0 && (it.episodeCount ?: 0) > 0 }.map { it.seasonNumber }
+            if (numbers.isNotEmpty()) heatmap = Heatmap.load(heatmapId, numbers)
+        }
         // The season list comes with the details just loaded (not the first composition's empty one).
         val loadedSeasons = details?.seasons.orEmpty().filter { (it.episodeCount ?: 0) > 0 }.let { all -> all.filter { it.seasonNumber > 0 }.ifEmpty { all } }
         if (title.kind == MediaKind.TV && season == null) season = resume?.currentSeason ?: loadedSeasons.firstOrNull()?.seasonNumber
@@ -167,7 +174,12 @@ fun TitleScreen(title: Title, active: Boolean) {
             val furthest = keys.maxOrNull()
             val s = before?.currentSeason; val e = before?.currentEpisode
             if (before != null && s != null && e != null && furthest != null && EpisodeKey(s, e) <= furthest) {
-                EpisodeMarking.next(keys, seasons, lastAired)?.let { next ->
+                // From the season's own list (EpisodeNumbers): not "+1", which a
+                // show numbered from the series' start doesn't follow.
+                val tmdb = title.tmdbId
+                val following = if (tmdb != null) com.binge.tv.data.EpisodeNumbers.next(tmdb, furthest.season, furthest.episode, seasons)?.takeIf { lastAired == null || it <= lastAired }
+                    else EpisodeMarking.next(keys, seasons, lastAired)
+                following?.let { next ->
                     EpisodeStore.setResume(title, next.season, next.episode); moved = true; resume = AppModel.resumePoint(title)
                 }
             }
@@ -289,6 +301,9 @@ fun TitleScreen(title: Title, active: Boolean) {
                         Text("Hold OK on an episode to mark it watched", style = Type.caption, color = Palette.muted, modifier = Modifier.padding(start = Dimens.edge))
                     }
                 }
+                if (heatmap.any { (_, eps) -> eps.any { (it.voteAverage ?: 0.0) > 0 } }) item(key = "heatmap") {
+                    EpisodeHeatmap(heatmap, resume?.let { r -> r.currentSeason?.let { s -> r.currentEpisode?.let { s to it } } })
+                }
                 if (people.isNotEmpty()) {
                     item(key = "cast") { CastRow(people) }
                 }
@@ -317,7 +332,11 @@ fun TitleScreen(title: Title, active: Boolean) {
             if (key in watchedEpisodes) Pill("Mark as not watched") { episodeMenu = null; unmark(listOf(key), "S${key.season}:E${key.episode} marked as not watched") }
             else Pill("Watched up to here", icon = Icons.Rounded.Check) {
                 episodeMenu = null
-                mark(EpisodeMarking.upTo(key, seasons, lastAired), "Watched up to S${key.season}:E${key.episode}")
+                val tmdb = title.tmdbId
+                scope.launch {
+                    val keys = if (tmdb != null) com.binge.tv.data.EpisodeNumbers.upTo(tmdb, key, seasons, lastAired) else EpisodeMarking.upTo(key, seasons, lastAired)
+                    mark(keys, "Watched up to S${key.season}:E${key.episode}")
+                }
             }
         }
     }

@@ -249,6 +249,19 @@ final class NativeEngine: NSObject, WebEngine {
         if showing, ready {
             guardQuality(ahead: state.ahead)
             readAudioFormat()
+            // A stream with a picture and no sound (VidRift's hakunaymatata
+            // video-only files, seen on Fire TV 2026-11-25): the server's page
+            // has the sound, so go back to it.
+            if time > 3, !item.tracks.contains(where: { $0.assetTrack?.mediaType == .audio }),
+               (selectionGroups.audio?.options.isEmpty ?? true) {
+                failed = true
+                #if DEBUG
+                print("[native] no audio track; back to the page")
+                #endif
+                DispatchQueue.main.async { [weak self] in self?.onFailed?() }
+                completion(nil)
+                return
+            }
         }
         state.held = hold
         state.audioFormat = audioFormat

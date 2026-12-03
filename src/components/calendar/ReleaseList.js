@@ -18,8 +18,8 @@ export function dayHeading(iso) {
 
 const KIND_LABEL = { episode: 'New episode', season: 'Season premiere', series: 'New series', movie: 'Movie' };
 
-// Releases (or renewed shows, which have no date or kind), each linking to
-// its title. Dated ones get their own "add to my calendar" button.
+// Releases, each linking to its title, with its own "add to my calendar"
+// button. (Renewed shows, which have no date, are tiles: RenewedTiles.)
 export default function ReleaseList({ entries }) {
   const location = useLocation();
   return (

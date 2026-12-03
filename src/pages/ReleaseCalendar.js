@@ -4,6 +4,7 @@ import { CalendarPlus } from '@phosphor-icons/react';
 import Navbar from '../components/Navbar';
 import MonthView from '../components/calendar/MonthView';
 import ReleaseList, { dayHeading } from '../components/calendar/ReleaseList';
+import RenewedTiles from '../components/calendar/RenewedTiles';
 import { eventsByDate, exportToCalendar, loadReleaseCalendar } from '../utils/releaseCalendar';
 import useProfileSetting from '../hooks/useProfileSetting';
 import { maturityRestriction } from '../utils/kidsMode';
@@ -62,7 +63,7 @@ export default function ReleaseCalendar() {
         {data?.renewed?.length > 0 && (
           <section className="cal-day" aria-label="Renewed">
             <h2 className="cal-day-title">Renewed — date not announced</h2>
-            <ReleaseList entries={data.renewed} />
+            <RenewedTiles entries={data.renewed} />
           </section>
         )}
       </main>
