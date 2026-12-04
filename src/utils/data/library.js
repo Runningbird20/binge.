@@ -21,7 +21,7 @@ export function averageRatingValue(rating) {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-export async function fetchSupabaseWatchlist({ mediaType = '', status = '', userId = null } = {}) {
+export async function fetchSupabaseWatchlist({ mediaType = '', status = '', userId = null, profile = null } = {}) {
   if (!isSupabaseConfigured || !supabase) return [];
 
   const client = requireSupabase();
@@ -33,13 +33,14 @@ export async function fetchSupabaseWatchlist({ mediaType = '', status = '', user
   // Only scope by the active profile when reading our own watchlist — a
   // followed user's watchlist (userId passed explicitly) has its own,
   // unrelated profile ids, so filtering by ours there would just 0-out.
-  const profileId = isOwnWatchlist ? getActiveProfileId() : null;
+  // `profile` ({ id, ownsLegacy }) reads another profile of this account.
+  const profileId = profile ? profile.id : (isOwnWatchlist ? getActiveProfileId() : null);
 
   function applyFilters(query) {
     let nextQuery = query.eq('user_id', userId);
 
     if (profileId) {
-      nextQuery = scopeToProfile(nextQuery, profileId);
+      nextQuery = scopeToProfile(nextQuery, profileId, profile ? profile.ownsLegacy : undefined);
     }
 
     if (mediaType) {
@@ -115,6 +116,41 @@ export async function addSupabaseWatchlistItem({ mediaType, mediaId, status = 'p
 
   const metadata = media ? cacheMediaMetadata(mediaType, media) : getCachedMediaMetadata(mediaType, mediaId);
   return enrichMediaRecord(data, data.media_type, metadata);
+}
+
+// Playback started (the player stayed open a moment: usePositionSync): the
+// title goes on this profile's list as Watching, or moves there from Plan to
+// Watch. Left as it is: a title already Watching or Watched (a rewatch
+// doesn't undo Watched), and a rated one (a rated title lives in Ratings &
+// Reviews, not the list: saveSupabaseRating takes it off). A series carries
+// the episode it's on.
+// → 'added' | 'moved' | null when nothing changed (or it couldn't be saved).
+export async function markStartedWatching({ mediaType, mediaId, currentSeason, currentEpisode }) {
+  if (!isSupabaseConfigured || !supabase || !RATING_TABLES[mediaType]) return null;
+  const client = requireSupabase();
+  const authUser = await getAuthenticatedUser();
+  const profileId = getActiveProfileId();
+  const id = Number(mediaId);
+  const scoped = (query) => (profileId ? scopeToProfile(query, profileId) : query);
+  const [{ data: rated, error: ratedError }, { data: rows, error: listError }] = await Promise.all([
+    scoped(client.from(RATING_TABLES[mediaType].table).select('id').eq('user_id', authUser.id).eq('media_id', id)).limit(1),
+    scoped(client.from('watchlist').select('id, status').eq('user_id', authUser.id).eq('media_type', mediaType).eq('media_id', id)).limit(1),
+  ]);
+  if (ratedError || listError || rated?.length) return null;
+
+  const progress = mediaType === 'tv_show' && currentSeason ? { current_season: currentSeason, current_episode: currentEpisode ?? 1 } : {};
+  const existing = rows?.[0];
+  if (existing) {
+    if (existing.status !== 'plan_to_watch') return null;
+    const { error } = await client.from('watchlist')
+      .update({ status: 'watching', ...progress, updated_at: new Date().toISOString() })
+      .eq('id', existing.id);
+    return error ? null : 'moved';
+  }
+  const { error } = await client.from('watchlist').insert({
+    user_id: authUser.id, profile_id: profileId, media_type: mediaType, media_id: id, status: 'watching', ...progress,
+  });
+  return error ? null : 'added';
 }
 
 // Bulk status lookup for an entire catalog grid — lets browse pages show/edit
@@ -248,7 +284,7 @@ export async function undoMarkMoviesWatched({ added = [], changed = [] }) {
 // resolves a concrete userId before calling this (even for "my own"
 // lookups), so `!userId` alone can't distinguish "own" from "someone else's"
 // by the time it reaches this function.
-async function fetchRawRatingsForMediaType(mediaType, userId = null, isOwnRatings = !userId) {
+async function fetchRawRatingsForMediaType(mediaType, userId = null, isOwnRatings = !userId, profile = null) {
   if (!isSupabaseConfigured || !supabase) return [];
 
   const client = requireSupabase();
@@ -264,7 +300,7 @@ async function fetchRawRatingsForMediaType(mediaType, userId = null, isOwnRating
   }
   // Only scope by the active profile for our own ratings — see the same
   // note on fetchSupabaseWatchlist above.
-  const profileId = isOwnRatings ? getActiveProfileId() : null;
+  const profileId = profile ? profile.id : (isOwnRatings ? getActiveProfileId() : null);
 
   const selectColumns = ['id', 'user_id', 'media_id', ...schema.columns, 'created_at'].join(', ');
   let query = client
@@ -272,7 +308,7 @@ async function fetchRawRatingsForMediaType(mediaType, userId = null, isOwnRating
     .select(selectColumns)
     .eq('user_id', userId)
     .order('created_at', { ascending: false });
-  if (profileId) query = scopeToProfile(query, profileId);
+  if (profileId) query = scopeToProfile(query, profileId, profile ? profile.ownsLegacy : undefined);
   const { data, error } = await query;
 
   if (error) {
@@ -285,17 +321,17 @@ async function fetchRawRatingsForMediaType(mediaType, userId = null, isOwnRating
   }));
 }
 
-export async function fetchSupabaseRatings({ mediaType = '', userId = null } = {}) {
+export async function fetchSupabaseRatings({ mediaType = '', userId = null, profile = null } = {}) {
   const isOwn = !userId;
 
   if (mediaType) {
-    const ratings = await fetchRawRatingsForMediaType(mediaType, userId, isOwn);
+    const ratings = await fetchRawRatingsForMediaType(mediaType, userId, isOwn, profile);
     return enrichMediaRecords(ratings);
   }
 
   const selectedUserId = userId || (await getAuthenticatedUser()).id;
   const grouped = await Promise.all(
-    Object.keys(RATING_TABLES).map((type) => fetchRawRatingsForMediaType(type, selectedUserId, isOwn))
+    Object.keys(RATING_TABLES).map((type) => fetchRawRatingsForMediaType(type, selectedUserId, isOwn, profile))
   );
 
   const enrichedRatings = await enrichMediaRecords(grouped.flat());

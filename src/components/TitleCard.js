@@ -79,7 +79,7 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
       to={to || titleUrl(item)}
       state={{ backgroundLocation: location }}
       className={`st-card${rank ? ' st-card--ranked' : ''}`}
-      title={item._reason || item.title}
+      title={item.title}
       aria-label={`${playNow ? 'Play ' : ''}${item.title}${year ? ` (${year})` : ''}${item._subtitle && playNow ? `, ${item._subtitle}` : ''}${comingSoon ? ', coming soon' : ''}`}
     >
       {rank && <span className="st-card-rank" aria-hidden="true">{rank}</span>}

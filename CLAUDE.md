@@ -64,7 +64,7 @@ The repo also owns the pipeline that fills the catalog tables (movies/tv_shows, 
 
 ## Repo layout
 
-- `src/` — the website: `pages/`, `components/` (the pieces of the bigger screens in subfolders: `player/` for the movie/TV player's hooks, `title/` for the title popup, `home/` for Home's cards, stats, Surprise me and its spotlight and Continue Watching hooks, `catalog/` for the Movies/Series grid, `sports/` for the Sports page), `hooks/`, `contexts/`, `utils/` (data access in `utils/data/`), stylesheets in `styles/` (imported once from `App.js`/`index.js`, see below).
+- `src/` — the website: `pages/`, `components/` (the pieces of the bigger screens in subfolders: `player/` for the movie/TV player's hooks, `title/` for the title popup, `home/` for Home's cards, stats, Surprise me and its spotlight and Continue Watching hooks, `catalog/` for the Movies/Series grid, `sports/` for the Sports page, `calendar/` for the Release Calendar), `hooks/`, `contexts/`, `utils/` (data access in `utils/data/`), stylesheets in `styles/` (imported once from `App.js`/`index.js`, see below).
 - `server/` + `api/` — the Express backend and its Vercel function entry points.
 - `scripts/` — catalog sync, checks and one-off migrations.
 - `supabase/` — accounts/user-data schema (`migrations/`, `repeatable_schema.sql`, `manual/`); `turso/schema.sql` — the media catalog schema.
@@ -141,7 +141,7 @@ Whether the **frontend** may fall through to Express is gated by `REACT_APP_ENAB
   - Approving emails a 14-day invite, `/signup?invite=…`, which opens the regular sign-up form for that address. The **server creates the account** (`POST /api/account/signup`, service role, email confirmed) and the page signs in; an uploaded avatar is saved after that, as before.
   - **Public sign-ups are off in Supabase** (Authentication → "Allow new users to sign up"), so `supabase.auth.signUp` from the browser no longer works. That also closes the hole where a raw sign-up could set `is_admin` metadata, which `handle_auth_user_changed` trusts. Admin → Users → New user goes through `POST /api/admin/users`.
   - **Email** is SMTP (`server/mailer.js`, `SMTP_*`). Without it nothing is sent: requests still list in Admin → Requests, and approving returns the invite link to pass on. Links use `SITE_URL` / Vercel's production domain, never the request's Origin.
-- **Password reset.** `/forgot-password` → email → `/reset-password` (`docs/password-reset.md`; the redirect URLs must be listed in Supabase).
+- **Password reset** (`docs/password-reset.md`). `/forgot-password` → `POST /api/account/password-reset` (`server/routes/passwordReset.js`): the service role makes the recovery token (`auth.admin.generateLink`, nothing sent) and `server/mailer.js` emails `/reset-password?token_hash=…&type=recovery`, which signs in with `verifyOtp`. Supabase's own sender only reaches the Supabase team's addresses. Same answer whether or not the account exists; one email a minute per account (`recovery_sent_at`). Without SMTP or the service role the route says `{ fallback: true }` and the page uses Supabase's `resetPasswordForEmail`, whose redirect URL must be listed in Supabase.
 - `src/contexts/AuthContext.js` wraps Supabase auth-state changes. It exposes `user` (with `isAdmin`/`isDev` resolved via `src/utils/userAccess.js`), `signIn`, `signUp`, `logout`, etc.
 - `src/components/ProtectedRoute.js` gates routes, and `allowedUserTypes` restricts them by role (see `/admin` in `src/App.js`).
 
@@ -159,10 +159,10 @@ Whether the **frontend** may fall through to Express is gated by `REACT_APP_ENAB
   - Catalog filters take `kidsSafe` = `false` or the level (`maturityRestriction(profile)`, `ratingsFor`).
   - Only Toddler/Kids get the kids-only rows (`isChildLevel`).
   - The website lets unrated Family/Animation/Kids titles through. The TV apps leave out every unrated title on a restricted level (see TV apps).
-  - **Every TMDB list goes through `resolveTmdbItems(…, { kidsSafe })`.** That covers browse rows, More Like This, search's "More like {title}", franchise lists, the calendar's Coming Soon row and person pages. A new call that shows titles must pass the level too; leaving it out shows everything.
+  - **Every TMDB list goes through `resolveTmdbItems(…, { kidsSafe })`.** That covers browse rows, More Like This, search's "More like {title}", franchise lists, the calendar's releases for everyone and person pages. A new call that shows titles must pass the level too; leaving it out shows everything.
   - **Website search applies them too** (2026-11-10): title and related matches through `filterSearchPayload` (`utils/searchMaturity.js`: ratings looked up by id, unrated left out, a failed lookup shows nothing); Ask binge. picks and person search pass `kidsSafe` to `resolveTmdbItems`.
 - **Profile settings** (`/settings`, `src/utils/profileSettings.js`):
-  - Autoplay next, previews, data saver, haptics and captions-first live in `account_profiles.settings` (jsonb) + localStorage.
+  - Autoplay next, previews, data saver, haptics, captions-first, spoiler-free episodes and the calendar view live in `account_profiles.settings` (jsonb) + localStorage. Components that must follow a change read them with `hooks/useProfileSetting`.
   - Audio/subtitle prefs live in `audio_pref`/`subtitle_pref`.
   - `AuthContext` hydrates both from the profile row on load. The row wins, because it's written on every change.
 
@@ -257,6 +257,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
 - **Release window** (`src/utils/releaseWindow.js`): released → shown; releasing within 30 days → shown with a "Coming Soon" badge; later → hidden. Apply it to any new browse surface.
   - **Dates for TMDB queries and the calendar are the viewer's local calendar date** (`todayIso`, `daysAgoIso`, `daysAheadIso`, `localIsoDate`). Never `toISOString().slice(0, 10)`: that's the UTC date, which made tonight's episodes vanish from the calendar from about 7pm Eastern and put tomorrow's movies in no row.
   - **Dates that move with the calendar are worked out when a row loads,** not when the module loads (a row's `fallback` and a kids row's params may be functions). A tab can stay open for days.
+  - **The title popup offers Play only once a title is out** (`titleRelease`): it judges with TMDB's own date from its details request, since many new series have no date in the catalog (which counted as released), and with TMDB's production status when neither has a date. Until then it shows "Coming {date}", with the year when it's past the 30-day window.
   - **A catalog lookup that fails is never remembered** (`catalogLookup`; `fetchCatalogByTmdbIds` rejects instead of answering "nothing found"). It once hid those titles from every TMDB row until a reload.
 - **Watched titles are never recommended** (`src/utils/watchedTitles.js`). Watched means rated, marked Watched/Watching, in Continue Watching, or any episode watched.
   - **Where they're left out:** every row and the spotlight on Movies/TV (`BrowseView`); Home's spotlight, Top Picks, Because you watched, Top 10, taste rows and New Movies; More Like This; search's "More like {title}"; Surprise me.
@@ -291,6 +292,10 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
   - The title comes from the profile's Top Picks / "Because you watched" rows, which `buildPersonalizedRows` has already filtered for maturity and the release window. Picks lean toward the top and skip Coming Soon titles, watched titles (`exclude`) and the last 6 surprises.
   - A profile with no history gets the spotlight's trending titles of that type. A type with nothing to offer loses its button.
   - Styled like the title popup's Trailer button (`st-btn td-resume-control td-play--compact`).
+  - **Watching together.** On an account with other profiles, the button first asks "Just you?" (`home/WatchingWith.js`, an `AskDialog`): "Just me" is the usual surprise; choosing other profiles ("Surprise Alex and me" / "Surprise all 3 of us") picks from `buildGroupPicks` (`personalization.js`). The choice is kept for the next surprise on that visit.
+    - **Picks.** Each chosen profile with a history brings its own candidates, and every candidate is scored with each profile's taste: the group score is the average less half the spread (`groupScore`), so what one would love and another dislike sinks. Anything any of them has watched (`fetchWatchedTitleKeys`) or hidden is left out. No reasons are attached ("Because you watched …" would tell one what another watched).
+    - **Rating.** The picks keep to the youngest viewer's rating, the strictest maturity level in the group (`strictestRestriction` in `kidsMode.js`), for movies and series alike; the dialog says whose rating when it's stricter than yours. Home's trending titles stand in when nobody has a history, but only if the group's level is yours (they were filtered for it).
+    - **Reading another profile.** The history reads (`fetchSupabaseRatings`, `fetchSupabaseWatchlist`, `fetchSupabaseContinueWatching`, `fetchEpisodeProgressCounts`, `fetchHiddenRecommendations`, `fetchWatchedTitleKeys`) take an optional `profile: { id, ownsLegacy }`; without it they read the active profile, as everywhere else. `ownsLegacy` is the default-profile rule of `scopeToProfile`.
 - **Sent to you** — the household queue (`profile_shares`; RLS requires both profiles to belong to the account). Sent with `SendToProfileButton` on the title popup (`utils/profileShares.js`); the TV apps have "Send to…" and the same row.
 
 ### Title popup (movies, series)
@@ -317,6 +322,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
     - **Resume point.** When marking catches you up past the resume point, Continue Watching + the library row move to the next aired episode.
     - **Undo.** Every change shows a note with Undo, which restores the resume point and the original watch times.
     - **Timing.** Marking waits for the episode progress to load (`progressLoaded`).
+  - **Spoiler-free episodes** (Settings › Browsing, off by default; `utils/spoilers.js`). An episode past the profile's progress (the later of its furthest watched episode and the resume point; a show not started has none) gets a blurred still and "Summary hidden", until the eye button on its picture shows them (and hides them again). Showing animates: the picture eases out of its blur (a transition on the still) and the summary fades up (`td-episode-overview--revealed`); reduced motion ends both at once. The eye sits in `td-episode-overlay`, a click-through layer over the row with the row's own grid columns (a button can't hold another), so keep the two grids in step. Watched episodes and those behind the progress show as usual. The player's Up Next card blurs the next episode's still too. Episode titles stay.
   - **Previously on…** — Resume on a show after ≥14 days away first shows the last 3 TMDB episode summaries.
   - **Episode heatmap** (`EpisodeHeatmap`): all seasons via one TMDB call per 20 seasons (`append_to_response=season/N`), plus IMDb episode ratings via `/api/extras/episodes` (cached in `episode_ratings_cache`) when OMDb is configured.
 - **Franchise order** (`utils/franchises.js`, `FranchiseOrder`):
@@ -330,7 +336,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
   - OMDb (IMDb/RT/Metacritic) is looked up server-side and cached in `title_ratings` (shared; public read).
   - Cards only read that cache, in batches (`useCachedImdb`). Never spend OMDb quota per card.
   - Needs `OMDB_API_KEY`; falls back to the TMDB score.
-- **Remind me** (`RemindButton`) and **Send to profile** (`SendToProfileButton`) sit with the actions.
+- **The alerts bell** (`AlertsBell`, series only) and **Send to profile** (`SendToProfileButton`) sit with the actions. Movies have no bell, by decision.
 - Image sizing goes through `src/utils/imageQuality.js` (TMDB srcsets).
 
 ### Where-to-watch logos
@@ -360,6 +366,7 @@ The logos are TMDB's app tiles with the tile removed in a canvas (`utils/provide
   - most widely known first.
 
   A credit listed as a TV "Director" isn't a creator credit.
+- **"Where you've seen {name}"**: the person page's first row, the titles of theirs this profile has watched (`onlyWatched` in `utils/watchedTitles.js` over `fetchPerson`'s `work`, best known first, so only `workCredits` count). It's on the person page only, by decision: the title popup's Cast row doesn't say where you've seen someone.
 
 ### Search
 
@@ -388,6 +395,7 @@ The logos are TMDB's app tiles with the tile removed in a canvas (`utils/provide
 ### Library, ratings & stats
 
 - **A rated title counts as watched** and belongs in "Ratings & Reviews", **not** the watchlist/library. `saveSupabaseRating` (`src/utils/data/library.js`) deletes the matching watchlist row after saving a rating. That delete is best-effort: if it fails, the save must still succeed.
+- **Starting a title puts it on the list as Watching** (`markStartedWatching` in `data/library.js`, called by the player's `usePositionSync` once per title, when Continue Watching is first written: after the player has stayed open `CONTINUE_WATCHING_DELAY_SECONDS`). Not on the list: added as Watching (a series with its episode). Plan to Watch: moved to Watching. Already Watching or Watched, or rated: left alone (a rewatch doesn't undo Watched; a rated title stays in Ratings & Reviews). It announces `binge:historyChanged` only when it changed something, which also reloads the title popup's own list entry (`MediaOverlay`). Movies have the Watching status too (`getStatusOptions`). The TV apps do the same (`AppModel.markStartedWatching`, see `docs/tv-apps.md`).
 - **The Profile page has three tabs:**
   - **My List** — still to watch, or in progress.
   - **Watched** — finished (`watched`) but not rated, newest first (`isFinished` / `splitFinished` in `libraryStats.js`). Rating a watched title moves it on to Ratings & Reviews.
@@ -496,24 +504,38 @@ The website can only learn and use markers on `PAUSE_AWARE` servers, and can onl
 
 ### Reminders, alerts & calendar
 
-- **New-episode alerts** (`sendNewEpisodeAlerts`, a daily Vercel cron at `GET /api/cron/new-episodes` in `server/routes/cron.js`):
-  - **For every profile**, notifications on or not. Each show on a profile's list (unless finished) or in its Continue Watching with an episode aired in the last 2 days goes into that profile's notification inbox. A row saved without a profile counts as the default profile's.
+- **New-episode and new-season alerts** (`sendNewEpisodeAlerts`, a daily Vercel cron at `GET /api/cron/new-episodes` in `server/routes/cron.js`):
+  - **Who follows a show** (`showFollowers`): a profile with it on its list (unless finished) or in its Continue Watching, unless the profile turned the bell off for it; or any profile that turned the bell on for it (`show_alerts`, migration `20261118150000_show_alerts.sql`, NOT applied yet). A row saved without a profile counts as the default profile's.
+  - **For every follower**, notifications on or not, into its notification inbox: an episode aired in the last 2 days, and a newly announced season. A season is "announced" when the highest season TMDB lists (specials aside) goes up since the last run (`show_seasons_seen`, server only; a show seen for the first time is only recorded). It reads "New season: Severance" / "Season 4 starts March 4, 2027." (or "is confirmed. No date yet." / "is out now."), inbox kind `episode`. Each show's TMDB details are fetched once per run.
   - **Push.** Web Push (`push_subscriptions`) goes to the devices of those profiles; a device saved without a profile counts as the default profile's. The `push`/`notificationclick` handlers are in `public/sw.js`. iPhones need the site installed to the Home Screen.
-  - **Once per account.** `push_notified` claims each episode before anything is sent, so a re-run never repeats it.
+  - **Once per account.** `push_notified` claims each episode (`S2E5`) and each announced season (`announce:S3`) before anything is sent, so a re-run never repeats one.
   - **Needs** `CRON_SECRET`, the service-role key and `TMDB_API_KEY`. `VAPID_*` is needed only for the push part.
-- **Reminders** (`watch_reminders`, `src/utils/reminders.js`, `RemindButton`, `ReminderWatcher`):
-  - Delivered in the app when due, and by push via `GET /api/cron/reminders`.
+- **The bell on a series** (`AlertsBell` in the title popup, `utils/showAlerts.js`) is one tap, no menu: the switch for new-episode and new-season alerts (`aria-pressed`, rings while on, and the icon swings each time it's turned on: `td-bell--ring` in `title.css`). It's on already for a show the profile follows (list or Continue Watching); tapping it off saves a mute, tapping it on follows any show (`show_alerts`, one row per profile and show), and the daily job above applies the same rule. The website sets no "remind me to watch" reminders any more, for movies or series, by decision; movies have no bell.
+- **Reminders** (`watch_reminders`, `src/utils/reminders.js`, `ReminderWatcher`). Only the TV apps set them now; the website lists them in Settings and delivers them:
+  - Delivered in the app when due, and by push and email (see Email alerts) via `GET /api/cron/reminders`. The route runs with push or SMTP set up; game alerts and the uptime probe need push.
   - Vercel Hobby crons are daily, so frequent delivery needs Supabase pg_cron: `supabase/manual/schedule_reminders.sql` (fill in the site URL + CRON_SECRET, run once).
   - That job also runs the server uptime probe and the followed-team alerts.
-- **Notification inbox** (`notifications`, migration `20261116120000_notifications_inbox.sql`; `utils/notificationsInbox.js`, `hooks/useNotifications.js`, `NotificationBell`):
+- **Email alerts** (`email_alerts`, migration `20261118140000_email_alerts.sql`, NOT applied yet; `utils/emailAlerts.js`, `EmailRemindersPrompt`; server `emailRecipients` / `sendEmailDigests` in `server/routes/cron.js`, words in `server/alertEmails.js`, sent by `server/mailer.js`):
+  - **Opt-in per account, off until chosen.** One row per account (owner-only RLS; its own table because `profiles` is readable by every signed-in user). No row = never asked; `enabled = false` = said no or turned off. Settings › Notifications › "Email alerts" switches it.
+  - **Asked once.** The first time an account turns a series' alerts on (`AlertsBell`, not on kids profiles), a dialog asks "Email you about new episodes too?" (`EmailRemindersPrompt`). "Email me" turns it on; "Not now", Escape or a click outside saves no. It's portaled above the title popup and keeps Escape from closing the popup too.
+  - **What's sent.** Reminders, by email when due (`sendDueReminders`). Once a day, after the new-episode run, one digest per account of its unread new episodes and announcements from the last 48 hours not yet emailed (`emailed_at` on `notifications`), one per alert across profiles, at most 20 listed. Game alerts aren't emailed (stale by then). Every email links to Settings to turn them off.
+  - **Needs** `SMTP_*`; without it nothing is sent and nothing is marked. Addresses come from `profiles.email`.
+- **Notification inbox** (`notifications`, migrations `20261116120000_notifications_inbox.sql` and `20261118130000_notifications_realtime.sql`, the second NOT applied yet; `utils/notificationsInbox.js`, `hooks/useNotifications.js`, `NotificationBell`):
   - **Where.** A bell in the header, left of the profile; on phones, the top right, opening a bottom sheet. A gold dot on the bell while anything is unread, and on each unread alert. Opening an alert marks it read and follows its link; "Mark all read" does them all.
   - **What's kept.** Every alert binge. sends: new episodes (every profile, notifications on or not), due reminders, followed-team game alerts, admin broadcasts and server alerts to admins. Server code writes rows with `recordNotifications` (`server/routes/cron.js`), which never stops the push itself: a failed insert only logs.
   - **Who sees what.** A row with a `profile_id` belongs to that profile. A null one (broadcasts, server alerts) belongs to the whole account, and every profile sees it. Broadcasts go into every account's inbox, notifications on or not.
   - **Access.** RLS lets a user read their own rows and change only `read_at`; the service role writes them. The daily new-episodes cron deletes rows past 30 days.
   - **Empty or missing.** No alerts reads "All caught up". So does a Supabase without the table yet (`PGRST205`, before the migration runs), with a console hint naming the migration. Any other failed load shows "Couldn't load" with Try again.
-  - **Freshness.** The list reloads on a profile switch, every 5 minutes while visible, and when the tab returns or the bell opens, unless the last load is under a minute old.
+  - **Freshness.** New alerts arrive at once through Supabase Realtime (`subscribeToInbox`: one channel per account, inserts and read marks, each reloading the list). That needs the table in the `supabase_realtime` publication (the realtime migration). Every (re)connection reloads, so nothing sent while it was down is missed. While the channel isn't connected, the list reloads every 5 minutes the tab is visible (every 30 while it is, as a safety net). It also reloads on a profile switch, and when the tab returns or the bell opens, unless the last load is under a minute old. The split client passes `channel`/`removeChannel` to Supabase (`mediaDatabase.js`).
+  - **Opening a push marks it read.** `recordNotifications` returns the kept rows with their ids, and `pushPayload` gives each device the id of its own row: its profile's (a device saved without one counts as the default profile's), else the account's. So keep the rows before pushing. The service worker has no Supabase session, so `notificationclick` adds the id to the link as `?notif=`. `PushOpenedWatcher` (in `AppShell`, on every page) marks it read, takes it out of the address with `replaceState` (not a navigation, so `play=1` isn't acted on twice) and announces `INBOX_READ_EVENT`, which reloads a bell on screen.
   - **On the TV apps** (`Data/Inbox.swift`, `data/Inbox.kt`): Me → Notifications, first in the list, with a dot on the profile tab (an icon on the right of the tab bar, after Search's magnifying glass) while anything is unread. Same query and read marks as the website, so an alert read on one is read on all. Opening one plays or opens what its link names (`/movie/…`, `/tv-show/…?play=1&season=&episode=`) or switches to Sports for `/sports`; other links (admin pages, announcements') only mark it read.
-- **Release calendar** (`/calendar`, `utils/releaseCalendar.js`): next episodes and premieres of My List + Continue Watching shows, upcoming list movies, and Coming Soon. The `.ics` export uses the share sheet on phones and downloads a file on computers.
+- **Release calendar** (`/calendar`, `utils/releaseCalendar.js`). It's everything coming to binge., not only your shows, so it's never empty:
+  - **Yours** (`followedEvents`, `mine: true`): next episodes and dated seasons of My List + Continue Watching shows, upcoming list movies, and "Renewed — date not announced". First in each day.
+  - **Everyone's** (`bingeEvents`), from today to the end of the coming-soon window (30 days), matched to the catalog at the profile's maturity level, most popular first: movies (two pages of TMDB discover), new series premieres, and season premieres of the 20 most popular returning shows (one `/tv/{id}` request each; never their weekly episodes). News, soaps and talk shows are left out (`DAILY_TV`): they air every weekday. Titles you follow only come from your side, so nothing shows twice.
+  - **Export.** "Add my releases to my calendar" exports only yours; every release has its own `.ics` button. The `.ics` export uses the share sheet on phones and downloads a file on computers.
+  - **Month grid by default** (`components/calendar/MonthView.js`). It opens on the first month with a release, and the arrows step from this month to the last release's. Each release day is a button; the picked day's releases are listed beside the grid, below it on phones, where days draw their releases as dots. The week starts on the locale's first day (`firstDayOfWeek`).
+  - **The list of dates** is a per-profile setting: Settings › Browsing › "Release Calendar as a list" (`calendarList`). Both views share `ReleaseList`.
+  - The TV apps show only your releases, as a list (`DIFF.md`).
 
 ### Wrapped & ticket book
 
@@ -677,6 +699,7 @@ All UI follows [impeccable](https://github.com/pbakaus/impeccable) (`skill/refer
   - small pill actions are `td-mark-season`;
   - secondary play-style buttons are `st-btn td-resume-control td-play--compact`.
 - **Every control has its states.** Loading uses `LoadingBar` in place, not page-centered spinners. Empty states explain what to do next.
+- **Dropdowns unroll with `dropdown-in`** (`streaming.css`): `animation: dropdown-in var(--exp-dropdown-time) var(--exp-dropdown-ease)`, a clip opening from the edge the menu hangs from plus a 10px slide. A menu that opens upward also sets `--dropdown-from: 10px; --dropdown-clip: inset(100% 0 0 0); --dropdown-clip-open: inset(0 -72px -72px -72px)`. It moves with the `translate` property, so a menu's own `transform` stays. Opening only: menus unmount on close. The always-mounted profile drawer does the same as a transition.
 - **Verify in one batched screenshot round:** desktop plus a phone on the web, the simulator on tvOS.
 
 ## Environment variables
@@ -696,7 +719,7 @@ All UI follows [impeccable](https://github.com/pbakaus/impeccable) (`skill/refer
     - `OMDB_API_KEY` — outside ratings;
     - `GROQ_API_KEY` — Ask binge.;
     - `OPENSUBTITLES_API_KEY` (+ optional `OPENSUBTITLES_USERNAME` / `PASSWORD`) — TV subtitles.
-  - **Invite-only accounts:** `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` (the request and approval emails), `ACCOUNT_REQUESTS_TO` (who gets requests; else every admin), `SITE_URL` (links in them; on Vercel the production domain by default).
+  - **Invite-only accounts:** `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` (the request and approval emails, password resets and email alerts), `ACCOUNT_REQUESTS_TO` (who gets requests; else every admin), `SITE_URL` (links in them; on Vercel the production domain by default).
   - **Optional:** `FANTASY_CREDENTIALS_KEY` (else derived from the service-role key), `ALERT_WEBHOOK_URL`, `CLIENT_URL` (extra CORS origins), `CATALOG_DEBUG=plan`.
   - **Admin → Databases (optional):**
     - `TURSO_PLATFORM_TOKEN` and `TURSO_ORG`: this month's rows read/written and the real plan. The token is a Turso Platform API token from `turso auth api-tokens mint`, not the database token.

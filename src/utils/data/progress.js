@@ -56,7 +56,8 @@ export async function fetchWatchedAmong(episodes) {
 
 // media_id -> number of episodes watched, across every show — an engagement
 // signal for recommendations (binging 30 episodes says more than one).
-export async function fetchEpisodeProgressCounts() {
+// `profile` ({ id, ownsLegacy }) reads another profile of this account.
+export async function fetchEpisodeProgressCounts({ profile = null } = {}) {
   if (!isSupabaseConfigured || !supabase) {
     return new Map();
   }
@@ -64,13 +65,13 @@ export async function fetchEpisodeProgressCounts() {
   const client = requireSupabase();
   const { data: { user } } = await getSupabaseUser();
   if (!user) return new Map();
-  const profileId = getActiveProfileId();
+  const profileId = profile ? profile.id : getActiveProfileId();
   let query = client
     .from('episode_progress')
     .select('media_id')
     .eq('user_id', user.id)
     .limit(5000);
-  if (profileId) query = scopeToProfile(query, profileId);
+  if (profileId) query = scopeToProfile(query, profileId, profile ? profile.ownsLegacy : undefined);
   const { data, error } = await query;
   if (error) return new Map();
   const counts = new Map();
@@ -90,20 +91,20 @@ export async function fetchEpisodeProgressCounts() {
 const WATCHED_STATUSES = ['watched', 'watching'];
 const PAGE = 1000;
 
-export async function fetchWatchedTitleKeys() {
+export async function fetchWatchedTitleKeys({ profile = null } = {}) {
   const keys = new Set();
   if (!isSupabaseConfigured || !supabase) return keys;
   try {
     const { data: { user } = {} } = await getSupabaseUser();
     if (!user) return keys;
     const client = requireSupabase();
-    const profileId = getActiveProfileId();
+    const profileId = profile ? profile.id : getActiveProfileId();
 
     async function allRows(table, columns, refine = (query) => query) {
       const rows = [];
       for (let page = 0; page < 20; page += 1) {
         let query = refine(client.from(table).select(columns).eq('user_id', user.id));
-        if (profileId) query = scopeToProfile(query, profileId);
+        if (profileId) query = scopeToProfile(query, profileId, profile ? profile.ownsLegacy : undefined);
         // eslint-disable-next-line no-await-in-loop
         const { data, error } = await query.order('id').range(page * PAGE, page * PAGE + PAGE - 1);
         if (error) throw error;
@@ -215,9 +216,8 @@ export async function updateWatchlistProgress({ mediaType, mediaId, currentSeaso
   if (!user) throw new Error('Not signed in');
   const profileId = getActiveProfileId();
 
-  // Only updates an existing entry — titles are added to the library
-  // exclusively through the explicit "Add to Watchlist"/"Add to Library"
-  // actions, never as a side effect of watching/reading progress.
+  // Only updates an existing entry. Starting playback puts a title on the
+  // list by itself (markStartedWatching in data/library.js).
   let existingQuery = client
     .from('watchlist')
     .select('id')
@@ -243,25 +243,24 @@ export async function updateWatchlistProgress({ mediaType, mediaId, currentSeaso
 }
 
 // ─── Continue Watching ──────────────────────────────────────────────────────
-// Deliberately its own table, not the watchlist: a title can be in progress
-// without ever being added to the library, and library titles aren't
-// automatically "in progress" just because they were saved. Starting
-// playback writes here only; adding to the library is a separate, explicit
-// action (addSupabaseWatchlistItem).
+// Deliberately its own table, not the watchlist: it holds the playback
+// position, and library titles aren't "in progress" just because they were
+// saved. Starting playback writes here and also puts the title on the list as
+// Watching (markStartedWatching, unless it's rated or already Watched).
 
-export async function fetchSupabaseContinueWatching() {
+export async function fetchSupabaseContinueWatching({ profile = null } = {}) {
   if (!isSupabaseConfigured || !supabase) return [];
 
   const client = requireSupabase();
   const authUser = await getAuthenticatedUser();
-  const profileId = getActiveProfileId();
+  const profileId = profile ? profile.id : getActiveProfileId();
 
   let query = client
     .from('continue_watching')
     .select('id, media_type, media_id, current_season, current_episode, current_page, current_chapter, position_seconds, duration_seconds, updated_at')
     .eq('user_id', authUser.id)
     .order('updated_at', { ascending: false });
-  if (profileId) query = scopeToProfile(query, profileId);
+  if (profileId) query = scopeToProfile(query, profileId, profile ? profile.ownsLegacy : undefined);
   const { data, error } = await query;
 
   if (error) {
@@ -403,11 +402,11 @@ export async function removeTitleFromHistory({ mediaType, mediaId, profileId: fo
   window.dispatchEvent(new CustomEvent('binge:historyChanged'));
 }
 
-export async function fetchHiddenRecommendations() {
+export async function fetchHiddenRecommendations({ profile = null } = {}) {
   if (!isSupabaseConfigured || !supabase) return [];
   const { data: { user } } = await getSupabaseUser();
   if (!user) return [];
-  const profileId = getActiveProfileId();
+  const profileId = profile ? profile.id : getActiveProfileId();
   let query = supabase.from('recommendation_hidden').select('media_type, media_id').eq('user_id', user.id);
   query = profileId ? query.eq('profile_id', profileId) : query.is('profile_id', null);
   const { data, error } = await query;

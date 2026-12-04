@@ -204,6 +204,7 @@
   border: 1px solid var(--exp-border-strong);
   background: rgba(14, 17, 24, 0.97);
   box-shadow: var(--exp-shadow);
+  animation: dropdown-in var(--exp-dropdown-time) var(--exp-dropdown-ease);
 }
 
 .player-ep-section-label {
@@ -276,6 +277,7 @@
   gap: 0.15rem;
   min-width: 200px;
   padding: 0.4rem;
+  animation: dropdown-in var(--exp-dropdown-time) var(--exp-dropdown-ease);
   border-radius: 12px;
   border: 1px solid var(--exp-border-strong);
   background: rgba(14, 17, 24, 0.97);
@@ -335,6 +337,7 @@
   box-shadow: var(--exp-shadow);
   color: var(--exp-text);
   text-align: left;
+  animation: dropdown-in var(--exp-dropdown-time) var(--exp-dropdown-ease);
 }
 
 .st-pb-col h3 {
@@ -541,6 +544,9 @@
 }
 
 .st-upnext-still { width: 150px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+
+/* Spoiler-free episodes: the next episode's picture, blurred and kept inside its corners. */
+.st-upnext-still--hidden { filter: blur(10px) brightness(0.8); clip-path: inset(0 round 8px); }
 
 .st-upnext-body { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
 
