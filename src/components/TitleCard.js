@@ -25,8 +25,12 @@ function primaryGenre(item) {
 // Poster card used by every browse row. Links into the existing details
 // overlay (background-location routing) so opening a title never loses the
 // row you were browsing. `rank` renders the Top-10 numeral variant.
-export default function TitleCard({ item, priority = false, rank = null, showMatch = true, to = null, playNow = false }) {
+// Inside a title popup (More Like This), pass the popup's own background as
+// `linkState` with `replace`, so the next title swaps in over the same page,
+// and `preview={false}`: the floating preview sits below the popup's layer.
+export default function TitleCard({ item, priority = false, rank = null, showMatch = true, to = null, playNow = false, linkState = null, replace = false, preview = true }) {
   const location = useLocation();
+  const state = linkState || { backgroundLocation: location };
   const [imgError, setImgError] = useState(false);
   const rawPoster = item.poster_url || item.cover_url || item.image_url || item.posterUrl;
   const poster = posterSrc(rawPoster);
@@ -42,7 +46,7 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
   const openTimer = useRef(null);
   const closeTimer = useRef(null);
   const [previewRect, setPreviewRect] = useState(null);
-  const previewable = item.media_type === 'movie' || item.media_type === 'tv_show';
+  const previewable = preview && (item.media_type === 'movie' || item.media_type === 'tv_show');
 
   function closePreview() {
     clearTimeout(openTimer.current);
@@ -79,7 +83,8 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
       onMouseEnter={scheduleOpen}
       onMouseLeave={scheduleClose}
       to={to || titleUrl(item)}
-      state={{ backgroundLocation: location }}
+      state={state}
+      replace={replace || undefined}
       className={`st-card${rank ? ' st-card--ranked' : ''}`}
       title={item._reason || item.title}
       aria-label={`${playNow ? 'Play ' : ''}${item.title}${year ? ` (${year})` : ''}${item._subtitle && playNow ? `, ${item._subtitle}` : ''}${comingSoon ? ', coming soon' : ''}`}
@@ -132,7 +137,7 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
         anchorRect={previewRect}
         playTo={to ? to : titleUrl(item, { play: true })}
         infoTo={titleUrl(item)}
-        linkState={{ backgroundLocation: location }}
+        linkState={state}
         onEnter={() => clearTimeout(closeTimer.current)}
         onLeave={scheduleClose}
       />

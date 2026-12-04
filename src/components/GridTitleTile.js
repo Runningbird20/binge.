@@ -64,7 +64,7 @@ export default function GridTitleTile({
           </div>
         </div>
         <p className="st-card-title">{item.title}</p>
-        <p className="st-card-sub">{subtitle ?? [year, genre].filter(Boolean).join(' · ')}</p>
+        {subtitle && <p className="st-card-sub">{subtitle}</p>}
       </button>
 
       {onAddWatchlist && (
