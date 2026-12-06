@@ -1,4 +1,4 @@
-import { fetchTeamLooks, periodLabel } from './liveScores';
+import { espnThumb, fetchTeamLooks, periodLabel, pickStatRows, statAmount, statShare } from './liveScores';
 
 describe('periodLabel', () => {
   it('numbers regulation periods', () => {
@@ -97,3 +97,42 @@ describe('fetchTeamLooks (cards for games past the scoreboards)', () => {
   });
 });
 
+
+describe('team stats for the panel', () => {
+  const stat = (key, label, value) => ({ key, label, value });
+  const away = [
+    stat('firstDownsPassing', 'Passing 1st downs', '4'), stat('totalYards', 'Total Yards', '71'), stat('netPassingYards', 'Passing', '50'),
+    stat('possessionTime', 'Possession', '11:49'), stat('fieldGoalPct', 'Field Goal %', '45'),
+  ];
+  const home = [stat('totalYards', 'Total Yards', '225'), stat('netPassingYards', 'Passing', '170'), stat('possessionTime', 'Possession', '13:05')];
+
+  it('picks the stats that matter for the sport, in their order, with clearer labels', () => {
+    expect(pickStatRows('football/nfl', away, home)).toEqual([
+      { key: 'totalYards', label: 'Total Yards', away: '71', home: '225' },
+      { key: 'netPassingYards', label: 'Passing yards', away: '50', home: '170' },
+      { key: 'possessionTime', label: 'Possession', away: '11:49', home: '13:05' },
+    ]);
+  });
+
+  it('marks bare percentages, and keeps the first eight for sports it has no list for', () => {
+    expect(pickStatRows('basketball/nba', away, [])).toEqual([{ key: 'fieldGoalPct', label: 'Field goal %', away: '45%', home: '' }]);
+    expect(pickStatRows('rugby/x', away, home).map((row) => row.key)).toEqual(away.map((s) => s.key));
+  });
+
+  it('compares clocks in seconds, made-tried by what was made, and gives up on text', () => {
+    expect(statAmount('11:49')).toBe(709);
+    expect(statAmount('5-7')).toBe(5);
+    expect(statAmount('17/21')).toBe(17);
+    expect(statAmount('48.8%')).toBe(48.8);
+    expect(statAmount('—')).toBeNull();
+    expect(statShare('71', '225')).toBeCloseTo(0.24, 2);
+    expect(statShare('0', '0')).toBeNull();
+  });
+
+  it('resizes ESPN pictures on ESPN’s CDN, and leaves other addresses alone', () => {
+    expect(espnThumb('https://a.espncdn.com/i/headshots/nfl/players/full/4426338.png'))
+      .toBe('https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/4426338.png&w=110&h=80&scale=crop');
+    expect(espnThumb('https://example.com/a.png')).toBe('https://example.com/a.png');
+    expect(espnThumb(undefined)).toBeNull();
+  });
+});

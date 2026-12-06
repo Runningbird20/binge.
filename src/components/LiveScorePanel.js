@@ -1,30 +1,33 @@
 import LoadingBar from './LoadingBar';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Star } from '@phosphor-icons/react';
 import { followTeam, listFollowedTeams, TEAMS_EVENT, unfollowTeam } from '../utils/teams';
 import { haptic } from '../utils/haptics';
 import { findEspnEvent, fetchGameSummary, periodLabel } from '../utils/liveScores';
 import FantasyRoster from './FantasyRoster';
+import GameStats from './sports/GameStats';
+import { FantasyCount, FantasyPlayers, countFantasyPlayers } from './sports/FantasyPlayers';
 import SlidingTabs from './SlidingTabs';
 import { fantasyGameFor } from '../utils/fantasy';
 
 const LIVE_POLL_MS = 20_000;
 const TABS = [
-  { id: 'fantasy', label: 'Fantasy' },
   { id: 'stats', label: 'Stats' },
-  { id: 'plays', label: 'Plays' },
+  { id: 'fantasy', label: 'Fantasy' },
 ];
 
-// "Second screen" next to a game's stream: live score, line score, team
-// stats, leaders and play-by-play (ESPN). Renders nothing for games ESPN
-// doesn't cover (most non-US sports, fights, channels).
+// "Second screen" next to a game's stream (ESPN): live score, line score and
+// the last play, then Stats (team stats and leaders) and Fantasy (your
+// players in this game) as two tabs. Renders nothing for games ESPN doesn't
+// cover (most non-US sports, fights, channels).
 export default function LiveScorePanel({ stream, hideScores = false }) {
   // Spoiler-free: scores stay hidden until asked for, per game.
   const [revealed, setRevealed] = useState(false);
   useEffect(() => { setRevealed(false); }, [stream.id]);
   const [event, setEvent] = useState(undefined); // undefined = looking, null = not found
   const [summary, setSummary] = useState(null);
-  const [tab, setTab] = useState('fantasy');
+  const fantasyRosters = useContext(FantasyPlayers);
+  const [tab, setTab] = useState(null); // null: the panel picks
   const [followed, setFollowed] = useState([]);
 
   useEffect(() => {
@@ -82,13 +85,16 @@ export default function LiveScorePanel({ stream, hideScores = false }) {
   const [away, home] = summary.teams;
   const masked = hideScores && !revealed && summary.state !== 'pre';
   const periods = Array.from({ length: summary.periods }, (_, index) => index + 1);
+  const gameTeams = [away, home].filter(Boolean);
+  const fantasyGame = fantasyGameFor(event.path);
+  const fantasyCount = summary.state === 'post' ? 0 : countFantasyPlayers(fantasyRosters, event.path, gameTeams);
   const available = TABS.filter((entry) => (
-    entry.id === 'fantasy' ? Boolean(fantasyGameFor(event.path))
-      : entry.id === 'stats' ? summary.statRows.length || summary.leaders.length
-        : summary.plays.length
+    entry.id === 'fantasy' ? Boolean(fantasyGame) : summary.statRows.length > 0 || summary.leaders.length > 0
   ));
-  // Soccer, college and the like have no fantasy tab: open on the next one.
-  const current = available.some((entry) => entry.id === tab) ? tab : available[0]?.id;
+  // Opens on Stats (or on Fantasy before ESPN has stats for the game); soccer,
+  // college and the like have no fantasy, so Stats alone.
+  const preferred = tab || 'stats';
+  const current = available.some((entry) => entry.id === preferred) ? preferred : available[0]?.id;
 
   return (
     <aside className="st-ls" aria-label="Live score and stats">
@@ -118,6 +124,7 @@ export default function LiveScorePanel({ stream, hideScores = false }) {
         <p className={`st-ls-status${summary.state === 'in' ? ' live' : ''}`}>
           {summary.state === 'in' && <span className="st-live-dot" aria-hidden="true" />}
           {summary.detail}
+          <FantasyCount count={fantasyCount} />
         </p>
       </div>
 
@@ -144,8 +151,8 @@ export default function LiveScorePanel({ stream, hideScores = false }) {
           </table>
         )}
         {!periods.length && <p className="st-ls-empty">{summary.state === 'pre' ? 'The line score appears once the game starts.' : 'No line score for this game.'}</p>}
-        {summary.plays[0] && (
-          <p className="st-ls-last"><span>Last play</span>{summary.plays[0].text}</p>
+        {summary.lastPlay && (
+          <p className="st-ls-last"><span>Last play</span>{summary.lastPlay}</p>
         )}
       </div>
 
@@ -159,44 +166,12 @@ export default function LiveScorePanel({ stream, hideScores = false }) {
         </SlidingTabs>
       )}
 
-      <div className="st-ls-body" role="tabpanel">
-        {current === 'fantasy' && (
-          <FantasyRoster espnPath={event.path} gameTeams={[away, home].filter(Boolean)} live={summary.state === 'in'} />
-        )}
-
-        {current === 'stats' && (
-          <>
-            {summary.statRows.length > 0 && (
-              <table className="st-ls-stats">
-                <thead><tr><th scope="col">{away?.short}</th><th scope="col"><span className="sr-only">Stat</span></th><th scope="col">{home?.short}</th></tr></thead>
-                <tbody>
-                  {summary.statRows.map((row) => (
-                    <tr key={row.label}><td>{row.away}</td><th scope="row">{row.label}</th><td>{row.home}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-            {summary.leaders.map((group) => (
-              <div key={group.team} className="st-ls-leaders">
-                <h4>{group.team} leaders</h4>
-                <ul>{group.items.map((leader) => <li key={leader.category}><span>{leader.category}</span>{leader.name} <strong>{leader.value}</strong></li>)}</ul>
-              </div>
-            ))}
-          </>
-        )}
-
-        {current === 'plays' && (
-          <ol className="st-ls-plays">
-            {summary.plays.map((play) => (
-              <li key={play.id} className={play.scoring ? 'scoring' : ''}>
-                <span className="st-ls-play-time">{[play.period, play.clock].filter(Boolean).join(' · ')}</span>
-                <span>{play.text}</span>
-                {play.score && <strong>{play.score}</strong>}
-              </li>
-            ))}
-          </ol>
-        )}
-      </div>
+      {current && (
+        <div className="st-ls-body" role="tabpanel">
+          {current === 'fantasy' && <FantasyRoster espnPath={event.path} gameTeams={gameTeams} live={summary.state === 'in'} />}
+          {current === 'stats' && <GameStats summary={summary} />}
+        </div>
+      )}
       </>)}
       <p className="st-ls-source">Scores from ESPN · updates every 20s while live</p>
     </aside>

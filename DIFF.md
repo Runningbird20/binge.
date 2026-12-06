@@ -115,6 +115,8 @@ Checked against the code on 2026-11-05. **When a feature ships on only some apps
 | Followed teams & game alerts | ✓ | ✓ | ◐ | ◐ | Website: push alerts. Apple TV: in-app banners only, with a "Your teams" row. Fire TV: the same (`data/Teams.kt`); follow by holding OK on a score card. |
 | Live score panel (second screen, line score) | ✓ | ✓ | ◐ | ◐ | TV apps show score chips and a Scores row. |
 | Fantasy roster | ✓ | ✓ | — | — | `FantasyRoster`, ESPN Fantasy. |
+| "x Players" on games (your fantasy players in the game) | ✓ | ✓ | — | — | `sports/FantasyPlayers.js`: game cards, the spotlight and the score panel (2026-12-06). |
+| Team stats bars and leaders with headshots | ✓ | ✓ | — | — | `sports/GameStats.js`, in the score panel (2026-12-06). |
 | Hide scores | ✓ | ✓ | ✓ | ✓ | TV apps: the pill before the sport chips; Apple TV's game alerts leave the score out too. |
 | Previous / next live game from the player (◀ ▶) | n/a | n/a | ✓ | ✓ | |
 | A live game in a corner window over other video | — | — | ✓ | — | `Player/Overlay.swift`. |

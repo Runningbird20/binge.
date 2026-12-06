@@ -21,6 +21,7 @@ import {
 } from '../components/sports/gameInfo';
 import { sortForRow, buildLeagueRows } from '../components/sports/rows';
 import { HIDE_SCORES_KEY, HideScores, readHideScores } from '../components/sports/HideScores';
+import { FantasyCount, FantasyPlayers, countFantasyPlayers, useFantasyRosters } from '../components/sports/FantasyPlayers';
 import { CatIcon } from '../components/sports/CatIcon';
 import { GameArt, GameCard } from '../components/sports/GameCard';
 import { GamePlayer } from '../components/sports/GamePlayer';
@@ -55,6 +56,7 @@ export default function Sports() {
   const [schedule, setSchedule] = useState(() => cached || []);
   const [loading, setLoading] = useState(!cached);
   const [hideScores, setHideScores] = useState(readHideScores);
+  const fantasyRosters = useFantasyRosters();
   const lastLoad = useRef(0);
   const [error, setError] = useState('');
   const [category, setCategory] = useState('All');
@@ -219,7 +221,7 @@ export default function Sports() {
   if (multiviewAllowed && multiIds.length && multiGames.length) {
     const addable = sortForRow(streams.filter((stream) => !multiIds.includes(stream.id) && getStatus(stream, nowMs) === 'live'), nowMs).slice(0, 24);
     return (
-      <HideScores.Provider value={hideScores}>
+      <HideScores.Provider value={hideScores}><FantasyPlayers.Provider value={fantasyRosters}>
       <div className="app-layout">
         <Navbar />
         <main className="page-content st-sports">
@@ -237,14 +239,14 @@ export default function Sports() {
           />
         </main>
       </div>
-      </HideScores.Provider>
+      </FantasyPlayers.Provider></HideScores.Provider>
     );
   }
 
   if (selected) {
     const others = sortForRow(streams.filter((stream) => stream.id !== selected.id && getStatus(stream, nowMs) !== 'replay'), nowMs).slice(0, 24);
     return (
-      <HideScores.Provider value={hideScores}>
+      <HideScores.Provider value={hideScores}><FantasyPlayers.Provider value={fantasyRosters}>
       <div className="app-layout">
         <Navbar />
         <main className="page-content st-sports">
@@ -258,12 +260,12 @@ export default function Sports() {
           />
         </main>
       </div>
-      </HideScores.Provider>
+      </FantasyPlayers.Provider></HideScores.Provider>
     );
   }
 
   return (
-    <HideScores.Provider value={hideScores}>
+    <HideScores.Provider value={hideScores}><FantasyPlayers.Provider value={fantasyRosters}>
     <div className="app-layout">
       <Navbar />
       <main className="page-content st-sports">
@@ -290,9 +292,14 @@ export default function Sports() {
             </div>
             <div className="st-sp-feature-scrim" aria-hidden="true" />
             <div className="st-sp-feature-content">
-              <span className={`st-game-status st-game-status--${getStatus(featured, nowMs)}`}>
-                {getStatus(featured, nowMs) === 'live' && <span className="st-live-dot" aria-hidden="true" />}
-                {statusLabel(featured, nowMs)}
+              <span className="st-game-badges st-game-badges--inline">
+                <span className={`st-game-status st-game-status--${getStatus(featured, nowMs)}`}>
+                  {getStatus(featured, nowMs) === 'live' && <span className="st-live-dot" aria-hidden="true" />}
+                  {statusLabel(featured, nowMs)}
+                </span>
+                {['live', 'upcoming'].includes(getStatus(featured, nowMs)) && (
+                  <FantasyCount count={countFantasyPlayers(fantasyRosters, featured.score?.path, featured.score?.teams)} />
+                )}
               </span>
               <h1 className="st-hero-title">{featured.name}</h1>
               {featured.score && featured.score.state !== 'pre' && (
@@ -430,6 +437,6 @@ export default function Sports() {
         )}
       </main>
     </div>
-    </HideScores.Provider>
+    </FantasyPlayers.Provider></HideScores.Provider>
   );
 }
