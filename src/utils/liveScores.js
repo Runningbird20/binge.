@@ -1,4 +1,4 @@
-// Live score, box score and play-by-play for a game, from ESPN's public
+// Live score, line score, team stats and leaders for a game, from ESPN's public
 // site API (no key; CORS-enabled). A stream is matched to an ESPN event by
 // league + both team names, so the panel still has value when the stream
 // lags or drops.
@@ -107,6 +107,77 @@ function teamStats(boxTeam) {
     .map((stat) => ({ key: stat.name || stat.label, label: stat.label || stat.name, value: stat.displayValue }));
 }
 
+// The team stats worth a glance, per sport, in this order (ESPN's own names;
+// its first eight are mostly minor ones, like 4th-down tries). Any other
+// sport shows its first eight.
+const KEY_STATS = {
+  football: ['totalYards', 'netPassingYards', 'rushingYards', 'firstDowns', 'thirdDownEff', 'turnovers', 'totalPenaltiesYards', 'possessionTime'],
+  basketball: ['fieldGoalPct', 'threePointFieldGoalPct', 'freeThrowPct', 'totalRebounds', 'assists', 'turnovers', 'steals', 'blocks', 'pointsInPaint', 'fastBreakPoints'],
+  hockey: ['shotsTotal', 'powerPlayGoals', 'faceoffPercent', 'hits', 'blockedShots', 'takeaways', 'giveaways', 'penaltyMinutes'],
+  soccer: ['possessionPct', 'totalShots', 'shotsOnTarget', 'wonCorners', 'saves', 'foulsCommitted', 'yellowCards', 'offsides'],
+};
+
+// ESPN's labels where they don't say enough on their own ("Passing").
+const STAT_LABELS = {
+  netPassingYards: 'Passing yards', rushingYards: 'Rushing yards', thirdDownEff: '3rd down conversions', totalPenaltiesYards: 'Penalties',
+  fieldGoalPct: 'Field goal %', threePointFieldGoalPct: 'Three point %', freeThrowPct: 'Free throw %', totalRebounds: 'Rebounds',
+  shotsTotal: 'Shots', faceoffPercent: 'Faceoffs won', powerPlayGoals: 'Power play goals',
+  possessionPct: 'Possession', totalShots: 'Shots', shotsOnTarget: 'Shots on target', wonCorners: 'Corners', foulsCommitted: 'Fouls',
+};
+
+// Percentages ESPN gives as bare numbers ("45", "40.0").
+const PERCENT_STATS = new Set(['fieldGoalPct', 'threePointFieldGoalPct', 'freeThrowPct', 'faceoffPercent', 'possessionPct']);
+
+function statText(key, value) {
+  if (!PERCENT_STATS.has(key) || value === '' || /%$/.test(value) || Number.isNaN(Number(value))) return value;
+  return `${Number(value)}%`;
+}
+
+export function pickStatRows(path, awayStats = [], homeStats = []) {
+  const keys = KEY_STATS[String(path || '').split('/')[0]];
+  const chosen = keys
+    ? keys.map((key) => awayStats.find((stat) => stat.key === key)).filter(Boolean)
+    : awayStats.slice(0, 8);
+  return chosen.map((stat) => ({
+    key: stat.key,
+    label: STAT_LABELS[stat.key] || stat.label,
+    away: statText(stat.key, stat.value),
+    home: statText(stat.key, homeStats.find((other) => other.key === stat.key)?.value ?? ''),
+  }));
+}
+
+// The amount a stat's text stands for, to compare the two teams: a clock is
+// seconds ("31:15" possession), "made-tried" and "made/tried" count what was
+// made, a percentage its number. Nothing for text that isn't a number.
+export function statAmount(value) {
+  const text = String(value ?? '').trim();
+  const clock = text.match(/^(\d+):(\d{2})$/);
+  if (clock) return Number(clock[1]) * 60 + Number(clock[2]);
+  const number = text.match(/^\d+(?:\.\d+)?/);
+  return number ? Number(number[0]) : null;
+}
+
+// The away team's share of a stat (0–1), or null when it can't be compared.
+export function statShare(away, home) {
+  const a = statAmount(away);
+  const h = statAmount(home);
+  if (a == null || h == null || a + h <= 0) return null;
+  return a / (a + h);
+}
+
+// An ESPN picture resized on ESPN's CDN (its image combiner): a full headshot
+// is ~230 KB, this ~8 KB.
+export function espnThumb(href, { width = 110, height = 80 } = {}) {
+  if (!href) return null;
+  try {
+    const url = new URL(href);
+    if (url.hostname === 'a.espncdn.com' && url.pathname.startsWith('/i/')) {
+      return `https://a.espncdn.com/combiner/i?img=${url.pathname}&w=${width}&h=${height}&scale=crop`;
+    }
+  } catch { /* not a URL */ }
+  return href;
+}
+
 // Normalized summary for the panel.
 // Regulation periods per sport: football 4 quarters, basketball 4 quarters
 // (men's college: 2 halves), hockey 3 periods.
@@ -141,6 +212,9 @@ export async function fetchGameSummary({ path, eventId }, { fresh = false } = {}
     short: c.team?.abbreviation || c.team?.shortDisplayName,
     // Prefer the variant made for dark backgrounds (the panel is dark).
     logo: (c.team?.logos || []).find((logo) => (logo.rel || []).includes('dark'))?.href || c.team?.logos?.[0]?.href || c.team?.logo || null,
+    // The stat bars' colors (utils/teamColors.js).
+    color: /^[0-9a-f]{6}$/i.test(c.team?.color || '') ? `#${c.team.color}` : null,
+    altColor: /^[0-9a-f]{6}$/i.test(c.team?.alternateColor || '') ? `#${c.team.alternateColor}` : null,
     score: c.score ?? '',
     homeAway: c.homeAway,
     lines: (c.linescores || []).map((line) => line.displayValue ?? line.value ?? ''),
@@ -149,31 +223,30 @@ export async function fetchGameSummary({ path, eventId }, { fresh = false } = {}
 
   const box = data.boxscore?.teams || [];
   const statsByTeam = teams.map((team) => teamStats(box.find((entry) => entry.team?.id === team.id)));
-  const statRows = (statsByTeam[0] || [])
-    .map((stat) => ({ label: stat.label, away: stat.value, home: (statsByTeam[1] || []).find((other) => other.key === stat.key)?.value ?? '' }))
-    .slice(0, 8);
+  const statRows = pickStatRows(path, statsByTeam[0], statsByTeam[1]);
 
+  // Each team's top three: the player, their picture, the stat that leads
+  // ("170", or ESPN's whole line where it has no main stat) and the rest of
+  // their line ("17/21, 1 TD").
   const leaders = (data.leaders || []).map((group) => ({
     team: group.team?.abbreviation,
-    items: (group.leaders || []).slice(0, 3).map((category) => ({
-      category: category.displayName,
-      name: category.leaders?.[0]?.athlete?.shortName || category.leaders?.[0]?.athlete?.displayName,
-      value: category.leaders?.[0]?.displayValue,
-    })).filter((entry) => entry.name),
+    teamId: group.team?.id != null ? String(group.team.id) : null,
+    items: (group.leaders || []).slice(0, 3).map((category) => {
+      const top = category.leaders?.[0];
+      const athlete = top?.athlete;
+      return {
+        category: category.displayName,
+        id: athlete?.id ?? null,
+        name: athlete?.shortName || athlete?.displayName,
+        position: athlete?.position?.abbreviation || '',
+        headshot: espnThumb(athlete?.headshot?.href),
+        stat: top?.mainStat?.value ?? top?.displayValue ?? '',
+        detail: top?.mainStat ? top.summary || '' : '',
+      };
+    }).filter((entry) => entry.name),
   })).filter((group) => group.items.length);
 
-  const plays = (data.plays || [])
-    .filter((play) => play.text)
-    .slice(-25)
-    .reverse()
-    .map((play) => ({
-      id: play.id,
-      text: play.text,
-      clock: play.clock?.displayValue || '',
-      period: play.period?.displayValue || (play.period?.number ? `P${play.period.number}` : ''),
-      scoring: Boolean(play.scoringPlay),
-      score: play.scoringPlay && play.awayScore != null ? `${play.awayScore}–${play.homeScore}` : '',
-    }));
+  const lastPlay = (data.plays || []).filter((play) => play.text).at(-1)?.text || '';
 
   return {
     state: status.state || 'pre', // pre | in | post
@@ -183,7 +256,7 @@ export async function fetchGameSummary({ path, eventId }, { fresh = false } = {}
     seasonType: data.header?.season?.type ?? null, // 2 regular season, 3 playoffs
     statRows,
     leaders,
-    plays,
+    lastPlay,
   };
 }
 

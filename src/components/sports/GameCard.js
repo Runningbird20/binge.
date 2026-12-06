@@ -3,6 +3,7 @@ import { Check, Play, SquaresFour } from '@phosphor-icons/react';
 import { hostOf, reachabilityMap } from '../../utils/hostReachability';
 import { MULTIVIEW_MAX, teamsInNameOrder, timeUntil, getStatus, statusLabel, scoreWords } from './gameInfo';
 import { HideScores } from './HideScores';
+import { FantasyCount, fantasyCountWords, useFantasyCount } from './FantasyPlayers';
 import { CatIcon } from './CatIcon';
 import { conferenceLogo, leagueLogo } from './leagueLogos';
 
@@ -159,6 +160,9 @@ export function GameCard({ stream, nowMs, onSelect, active = false, multi }) {
   const picked = multi?.picks.includes(stream.id);
   const warmTimer = useRef(null);
   const broadcast = stream.score?.broadcast;
+  // Your fantasy players in this game, while it's on or still to come.
+  const fantasyCount = useFantasyCount(stream.score?.path, stream.score?.teams);
+  const fantasy = status === 'live' || status === 'upcoming' ? fantasyCount : 0;
   const card = (
     <button
       type="button"
@@ -167,14 +171,17 @@ export function GameCard({ stream, nowMs, onSelect, active = false, multi }) {
       onMouseEnter={() => { if (status === 'live') warmTimer.current = setTimeout(() => warmGame(stream), 200); }}
       onMouseLeave={() => clearTimeout(warmTimer.current)}
       onFocus={() => { if (status === 'live') warmGame(stream); }}
-      aria-label={[stream.name, statusLabel(stream, nowMs), scoreWords(stream, hideScores), stream.score?.state === 'in' ? stream.score.detail : '', stream.score?.close && status === 'live' ? 'close game' : '']
+      aria-label={[stream.name, statusLabel(stream, nowMs), scoreWords(stream, hideScores), stream.score?.state === 'in' ? stream.score.detail : '', stream.score?.close && status === 'live' ? 'close game' : '', fantasy ? fantasyCountWords(fantasy) : '']
         .filter(Boolean).join(', ')}
     >
       <div className="st-game-thumb">
         <GameArt stream={stream} />
-        <span className={`st-game-status st-game-status--${status}`}>
-          {status === 'live' && <span className="st-live-dot" aria-hidden="true" />}
-          {statusLabel(stream, nowMs)}
+        <span className="st-game-badges">
+          <span className={`st-game-status st-game-status--${status}`}>
+            {status === 'live' && <span className="st-live-dot" aria-hidden="true" />}
+            {statusLabel(stream, nowMs)}
+          </span>
+          <FantasyCount count={fantasy} />
         </span>
         {countdown && <span className="st-game-countdown">{countdown}</span>}
         {!countdown && status === 'live' && stream.score?.close && <span className="st-game-close">Close game</span>}

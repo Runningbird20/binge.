@@ -7,25 +7,85 @@ import ThemedSelect from './ThemedSelect';
 import { useEffect, useState } from 'react';
 import { Plus } from '@phosphor-icons/react';
 import { FantasyTeamForm } from './FantasyBoard';
+import Face from './PlayerFace';
 import {
-  fantasyGameFor, fetchFantasyLeague, FANTASY_EVENT, formatPoints, GAME_LABELS, isBenchSlot, loadFantasy, playingInGame,
-  setFantasyTeam, slotName, summarizeTeam,
+  fantasyGameFor, fetchFantasyLeague, FANTASY_EVENT, formatPoints, GAME_LABELS, injuryLabel, isBenchSlot, loadFantasy,
+  playerImage, playingInGame, setFantasyTeam, slotName, summarizeTeam,
 } from '../utils/fantasy';
 
 const LIVE_POLL_MS = 30_000;
 
+const recordOf = (team) => (team?.record ? [team.record.wins, team.record.losses, team.record.ties || null].filter((n) => n != null).join('–') : '');
+
+// One side of this week's matchup, as a scoreboard row.
+function MatchupSide({ team, points, leading, mine = false }) {
+  const Name = mine ? 'h4' : 'p';
+  return (
+    <div className={`st-fr-side${mine ? ' mine' : ''}${leading ? ' leading' : ''}`}>
+      <Face className="st-fr-logo" src={team.logo} name={team.abbrev || team.name} />
+      <span className="st-fr-side-id">
+        <Name className="st-fr-team-name">{team.name}</Name>
+        <span className="st-fr-team-meta">{[recordOf(team), mine ? null : team.owner].filter(Boolean).join(' · ')}</span>
+      </span>
+      <strong className="st-fr-score">{formatPoints(points)}</strong>
+    </div>
+  );
+}
+
+// Your team against this week's opponent, the leader's score marked, and a
+// bar of each side's share of the points so far.
+function Matchup({ game, data, summary }) {
+  const { team, opponent, points, opponentPoints } = summary;
+  const against = opponent && opponentPoints != null;
+  const total = (points || 0) + (opponentPoints || 0);
+  const share = total > 0 ? (points || 0) / total : 0.5;
+  const leader = against && points !== opponentPoints ? (points > opponentPoints ? 'mine' : 'theirs') : null;
+  const period = data.week ? `${game === 'ffl' ? 'Week' : 'Matchup'} ${data.week}` : '';
+  return (
+    <div className="st-fr-matchup">
+      <MatchupSide team={team} points={points} leading={leader === 'mine'} mine />
+      {against && <MatchupSide team={opponent} points={opponentPoints} leading={leader === 'theirs'} />}
+      {against && (
+        <div
+          className="st-fr-share"
+          role="img"
+          aria-label={`${team.name} has ${Math.round(share * 100)}% of the points in this matchup`}
+        >
+          <span style={{ width: `${share * 100}%` }} />
+        </div>
+      )}
+      {(data.leagueName || period) && <p className="st-fr-league">{[data.leagueName, period].filter(Boolean).join(' · ')}</p>}
+    </div>
+  );
+}
+
+// A player in this game: picture, slot, pro team, injury, points so far
+// against the projection (the bar turns green once they've beaten it).
 function PlayerRow({ game, player }) {
   const bench = isBenchSlot(game, player.slotId);
+  const injury = injuryLabel(player.injury);
+  const scored = player.points != null;
+  const pace = scored && player.projected > 0 ? Math.min(1, player.points / player.projected) : null;
   return (
-    <li className={`st-fr-player in-game${bench ? ' bench' : ''}`}>
-      <span className="st-fr-slot">{slotName(game, player.slotId)}</span>
-      <span className="st-fr-name">
-        <strong>{player.name}</strong>
-        <span>{[player.proTeam, player.injury && player.injury.replace(/_/g, ' ').toLowerCase()].filter(Boolean).join(' · ')}</span>
+    <li className={`st-fr-player${bench ? ' bench' : ''}`}>
+      <Face className="st-fr-face" src={playerImage(game, player)} name={player.name} />
+      <span className="st-fr-who">
+        <strong className="st-fr-name">{player.name}</strong>
+        <span className="st-fr-meta">
+          <span className="st-fr-slot">{slotName(game, player.slotId)}</span>
+          {player.proTeam && <span>{player.proTeam}</span>}
+          {injury && <span className="st-fr-injury">{injury}</span>}
+        </span>
       </span>
-      <span className="st-fr-points">
-        {player.points != null ? formatPoints(player.points) : player.projected != null ? <span className="proj">{formatPoints(player.projected)} proj</span> : ''}
+      <span className={`st-fr-points${scored ? '' : ' projected'}`}>
+        {scored ? <strong>{formatPoints(player.points)}</strong> : player.projected != null && <strong>{formatPoints(player.projected)}</strong>}
+        {player.projected != null && <span>{scored ? `of ${formatPoints(player.projected)}` : 'proj'}</span>}
       </span>
+      {pace != null && (
+        <span className={`st-fr-pace${player.points >= player.projected ? ' beat' : ''}`} aria-hidden="true">
+          <span style={{ width: `${pace * 100}%` }} />
+        </span>
+      )}
     </li>
   );
 }
@@ -72,19 +132,15 @@ function TrackedTeam({ entry, gameTeams, live, onNeedsLogin }) {
     );
   }
 
-  const { team, opponent, roster, points, opponentPoints } = summary;
-  const inGame = roster.filter((player) => playingInGame(player, gameTeams));
+  const inGame = summary.roster.filter((player) => playingInGame(player, gameTeams));
   return (
     <div className="st-fr-team">
-      <div className="st-fr-head">
-        {team.logo && <img className="st-fr-logo" src={team.logo} alt="" referrerPolicy="no-referrer" />}
-        <h4>{team.name}</h4>
-        <strong className="st-fr-total">
-          {formatPoints(points)}
-          {opponentPoints != null && <span className="st-fr-opp"> – {formatPoints(opponentPoints)} {opponent?.abbrev || ''}</span>}
-        </strong>
-      </div>
-      {data.leagueName && <p className="st-fr-league">{data.leagueName}</p>}
+      <Matchup game={entry.game} data={data} summary={summary} />
+      <h5 className="st-fr-subhead">
+        {live && inGame.length > 0 && <span className="st-live-dot" aria-hidden="true" />}
+        In this game
+        {inGame.length > 0 && <span className="st-fr-count">{inGame.length}</span>}
+      </h5>
       {inGame.length > 0 ? (
         <ul className="st-fr-list">{inGame.map((player) => <PlayerRow key={player.id} game={entry.game} player={player} />)}</ul>
       ) : (

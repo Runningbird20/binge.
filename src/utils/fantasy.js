@@ -299,6 +299,30 @@ export function playingNow(players, liveTeams) {
   return players.filter((player) => playingInGame(player, liveTeams));
 }
 
+// A player's picture from ESPN's CDN, resized there (the combiner: ~7 KB
+// instead of a 230 KB full headshot). Fantasy player ids are ESPN athlete
+// ids; team defenses (D/ST) have negative ids and get their team's logo.
+const ESPN_CDN = 'https://a.espncdn.com';
+
+export function playerImage(game, player) {
+  const league = (GAME_PATHS[game] || '').split('/')[1];
+  if (!league || player?.id == null) return null;
+  if (Number(player.id) < 0) {
+    return player.proTeam ? `${ESPN_CDN}/combiner/i?img=/i/teamlogos/${league}/500-dark/${player.proTeam.toLowerCase()}.png&w=80&h=80` : null;
+  }
+  return `${ESPN_CDN}/combiner/i?img=/i/headshots/${league}/players/full/${player.id}.png&w=110&h=80&scale=crop`;
+}
+
+// ESPN's injury statuses (QUESTIONABLE, INJURY_RESERVE…) as words.
+const INJURY_WORDS = { INJURY_RESERVE: 'IR', DAY_TO_DAY: 'Day-to-day', SUSPENSION: 'Suspended', SEVEN_DAY_DL: '7-day IL', TEN_DAY_DL: '10-day IL', FIFTEEN_DAY_DL: '15-day IL', SIXTY_DAY_DL: '60-day IL' };
+
+export function injuryLabel(status) {
+  if (!status) return '';
+  if (INJURY_WORDS[status]) return INJURY_WORDS[status];
+  const words = String(status).replace(/_/g, ' ').toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 export function formatPoints(value) {
   if (value == null) return '';
   return Number.isInteger(value) ? String(value) : value.toFixed(1);

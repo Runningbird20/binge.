@@ -145,6 +145,25 @@
 .st-sp-feature-content .st-game-status,
 .st-sp-player-title .st-game-status { position: static; }
 
+/* A card's status and, beside it, "x Players": how many of your fantasy
+   players are in the game (sports/FantasyPlayers.js). */
+.st-game-badges { position: absolute; top: 0.5rem; left: 0.5rem; display: flex; align-items: center; gap: 0.35rem; }
+
+.st-game-badges--inline { position: static; }
+
+.st-game-badges .st-game-status { position: static; }
+
+/* The LIVE badge's shape (.st-game-status), with a thin outline to tell them apart. */
+.st-fantasy-count {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.5rem; border-radius: 4px; white-space: nowrap;
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; text-transform: none;
+  background: rgba(11, 13, 18, 0.85); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.st-game-badges .st-fantasy-count { line-height: inherit; }
+
+.st-ls-status .st-fantasy-count { margin-left: 0.2rem; }
+
 .st-game-status--live { background: var(--st-live); }
 
 .st-game-status--replay,
@@ -508,17 +527,68 @@
 
 .st-mv-hint svg { vertical-align: -2px; }
 
-.st-mv-grid { display: grid; gap: 10px; margin-bottom: 1.5rem; }
+.st-mv-grid { --mv-gap: 10px; display: grid; gap: var(--mv-gap); margin-bottom: 1.5rem; }
 
 .st-mv-grid--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-.st-mv-grid--focus { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; }
+/* Focus: the main game takes --mv-focus of the width the columns share (set
+   inline while its corner is dragged, ResizeGrip in Multiview.js), the side
+   games the rest. The side column never gets narrower than --mv-side-min
+   (room for a tile's bar; SIDE_MIN_PX in Multiview.js). */
+.st-mv-grid--focus {
+  --mv-focus: 0.75;
+  --mv-side-min: 220px;
+  grid-template-columns:
+    minmax(0, min(calc((100% - var(--mv-gap)) * var(--mv-focus)), calc(100% - var(--mv-gap) - var(--mv-side-min))))
+    minmax(0, 1fr);
+  align-items: start;
+}
+
+.st-mv-grid--focus.st-mv-grid--n2 { --mv-focus: 0.6667; }
+
+/* The side games stack in auto rows, one each, and the main game spans them
+   plus a last 1fr row that takes whatever height it has beyond the stack, so
+   the side games stay packed at their gap however tall the main game gets. */
+.st-mv-grid--focus.st-mv-grid--n2 { grid-template-rows: auto 1fr; }
+
+.st-mv-grid--focus.st-mv-grid--n3 { grid-template-rows: auto auto 1fr; }
+
+.st-mv-grid--focus.st-mv-grid--n4 { grid-template-rows: auto auto auto 1fr; }
 
 .st-mv-grid--focus .st-mv-tile { grid-column: 2; }
 
-.st-mv-grid--focus .st-mv-tile.focused { grid-column: 1; grid-row: 1 / span 3; }
+.st-mv-grid--focus .st-mv-tile.focused { grid-column: 1; grid-row: 1 / -1; }
 
-.st-mv-grid--focus.st-mv-grid--n2 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+/* The main game's resize grip: its bottom-right corner, at the end of its
+   bar. Three diagonal lines drawn as hard-stop gradients (a shape, not a fade). */
+.st-mv-grip {
+  flex: none;
+  align-self: stretch;
+  width: 22px;
+  margin: -0.35rem -0.4rem -0.35rem 0;
+  cursor: nwse-resize;
+  touch-action: none;
+  color: var(--btn-quiet-text);
+  background:
+    linear-gradient(135deg, transparent 0 calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)) right 3px bottom 3px / 14px 14px no-repeat,
+    linear-gradient(135deg, transparent 0 calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)) right 3px bottom 3px / 9px 9px no-repeat,
+    linear-gradient(135deg, transparent 0 calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)) right 3px bottom 3px / 4px 4px no-repeat;
+  transition: color 0.15s;
+}
+
+.st-mv-grip:hover, .st-mv-grid--resizing .st-mv-grip { color: var(--btn-text-hover); }
+
+.st-mv-grip:focus-visible { outline: none; box-shadow: inset var(--st-focus); border-radius: 0 0 8px 0; }
+
+/* While dragging: the players don't take the pointer, nothing gets
+   selected, and the resize cursor holds across the tiles. */
+.st-mv-grid--resizing { user-select: none; }
+
+.st-mv-grid--resizing iframe { pointer-events: none; }
+
+.st-mv-grid--resizing, .st-mv-grid--resizing * { cursor: nwse-resize !important; }
+
+.tv-mode .st-mv-grip { display: none; }
 
 .st-mv-tile { min-width: 0; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #000; border: 2px solid transparent; }
 
@@ -535,6 +605,16 @@
 .st-mv-bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.4rem 0.35rem 0.6rem; background: rgba(255, 255, 255, 0.06); }
 
 .st-mv-name { flex: 1; min-width: 0; margin: 0; display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* A narrow tile (a side game beside a main game dragged big) puts the name on
+   its own line: Server and the three buttons take a 220px bar by themselves. */
+.st-mv-tile { container-type: inline-size; }
+
+@container (max-width: 320px) {
+  .st-mv-bar { flex-wrap: wrap; row-gap: 0.2rem; }
+  .st-mv-name { flex: 1 0 100%; }
+  .st-mv-server { margin-right: auto; }
+}
 
 /* Per-game server picker: a button on the tile bar opening the full list. */
 
@@ -570,9 +650,14 @@
 .st-mv-btn:focus-visible, .st-mv-server-btn:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
 @media (max-width: 900px) {
-  .st-mv-grid--focus, .st-mv-grid--focus.st-mv-grid--n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-mv-grid--focus, .st-mv-grid--focus.st-mv-grid--n2, .st-mv-grid--focus.st-mv-grid--n3, .st-mv-grid--focus.st-mv-grid--n4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
   .st-mv-grid--focus .st-mv-tile { grid-column: auto; }
   .st-mv-grid--focus .st-mv-tile.focused { grid-column: 1 / -1; grid-row: auto; }
+  /* Main game full width over two columns: nothing to resize. */
+  .st-mv-grip { display: none; }
 }
 
 @media (max-width: 600px) {
@@ -618,14 +703,16 @@
 
 .st-ls-status.live { color: #fff; }
 
-/* Box score / plays / fantasy: the standard pill tabs, stretched across the panel. */
+/* Fantasy / Stats: the standard pill tabs, stretched across the panel. */
 .st-ls-tabs.st-ls-tabs { display: flex; margin: 0.6rem 0.75rem 0; }
 
 .st-ls-tabs .st-tab { flex: 1; justify-content: center; }
 
 .st-ls-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0.75rem 1rem; overscroll-behavior: contain; }
 
-.st-ls-lines, .st-ls-stats { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+/* display: table beats mobile.css's phone rule that makes every table a
+   scrolling block (meant for admin tables), which shrank the line score. */
+.st-ls-lines { display: table; width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 
 .st-ls-lines th, .st-ls-lines td { padding: 0.35rem 0.2rem; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 
@@ -635,29 +722,81 @@
 
 .st-ls-total { font-weight: 900; }
 
-.st-ls-stats td, .st-ls-stats th { padding: 0.4rem 0.2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+/* The Stats tab's sections (Team stats, Leaders). */
+.st-ls-section + .st-ls-section { margin-top: 1.35rem; }
 
-.st-ls-stats td { font-weight: 800; width: 28%; text-align: center; }
+.st-ls-heading { margin: 0 0 0.6rem; font-size: 0.95rem; font-weight: 800; color: var(--exp-text); }
 
-.st-ls-stats th[scope='row'] { font-weight: 500; color: rgba(255, 255, 255, 0.65); text-align: center; }
+.st-ls-card {
+  margin: 0; padding: 0.8rem 0.9rem; list-style: none;
+  border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07);
+}
 
-.st-ls-stats thead th { color: rgba(255, 255, 255, 0.5); font-weight: 700; }
+/* Team stats (sports/GameStats.js): away left, home right; under each stat a
+   bar split by the two teams' shares, in their colors (utils/teamColors.js),
+   or the bigger share bright when ESPN has no colors. */
+.st-gs-key { display: flex; justify-content: space-between; margin-bottom: 0.55rem; font-size: 0.78rem; font-weight: 800; color: var(--exp-text-dim); }
 
-.st-ls-leaders h4 { margin: 1rem 0 0.4rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.5); }
+.st-gs-key-team { display: inline-flex; align-items: center; gap: 0.4rem; }
 
-.st-ls-leaders ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; }
+.st-gs-key-team.home { flex-direction: row-reverse; }
 
-.st-ls-leaders li span { display: inline-block; min-width: 84px; color: rgba(255, 255, 255, 0.55); }
+.st-gs-key-team img { width: 22px; height: 22px; object-fit: contain; }
 
-.st-ls-plays { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.84rem; line-height: 1.4; }
+.st-gs-swatch { width: 14px; height: 4px; border-radius: 2px; }
 
-.st-ls-plays li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1rem; padding-left: 0.6rem; border-left: 2px solid rgba(255, 255, 255, 0.1); }
+.st-gs-stats { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 
-.st-ls-plays li.scoring { border-left-color: var(--st-soon); }
+.st-gs-stat { display: grid; grid-template-columns: minmax(3.5rem, auto) minmax(0, 1fr) minmax(3.5rem, auto); align-items: baseline; row-gap: 0.35rem; }
 
-.st-ls-plays strong { color: var(--st-soon); }
+.st-gs-value { font-size: 0.9rem; font-variant-numeric: tabular-nums; color: var(--exp-text-dim); }
 
-.st-ls-play-time { font-size: 0.72rem; color: rgba(255, 255, 255, 0.5); font-weight: 700; }
+.st-gs-value b { font-weight: 700; }
+
+.st-gs-value.more { color: var(--exp-text); }
+
+.st-gs-value.more b { font-weight: 900; }
+
+.st-gs-value.home { text-align: right; }
+
+.st-gs-label { text-align: center; font-size: 0.76rem; font-weight: 600; color: var(--exp-text-faint); }
+
+.st-gs-bar { grid-column: 1 / -1; display: flex; gap: 3px; height: 4px; }
+
+.st-gs-bar i { flex: 1 1 0; min-width: 0; border-radius: 2px; background: rgba(255, 255, 255, 0.18); }
+
+.st-gs-bar i.more { background: rgba(255, 255, 255, 0.85); }
+
+/* Leaders: per category, the two teams' players side by side. */
+.st-gs-leaders { display: flex; flex-direction: column; }
+
+.st-gs-category + .st-gs-category { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+
+.st-gs-category-name { margin: 0 0 0.45rem; font-size: 0.76rem; font-weight: 600; color: var(--exp-text-faint); }
+
+.st-gs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+
+.st-gs-leader { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 0.5rem; min-width: 0; }
+
+.st-gs-face {
+  width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%;
+  background: #232a38; font-size: 0.66rem; font-weight: 800; color: var(--exp-text-dim);
+}
+
+.st-gs-face img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+.st-gs-leader-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; line-height: 1.25; }
+
+.st-gs-leader-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.35rem; font-size: 0.84rem; font-weight: 700; color: var(--exp-text); }
+
+/* The name stays on one line (cut short if it must); the position moves under it. */
+.st-gs-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.st-gs-position { white-space: nowrap; font-size: 0.7rem; font-weight: 700; color: var(--exp-text-faint); }
+
+.st-gs-leader-line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.35rem; font-size: 0.74rem; color: var(--exp-text-faint); }
+
+.st-gs-leader-line b { font-size: 0.95rem; font-weight: 900; color: var(--exp-text); font-variant-numeric: tabular-nums; }
 
 .st-ls-last { margin: 0.9rem 0 0; font-size: 0.85rem; line-height: 1.4; }
 
@@ -669,17 +808,49 @@
 
 /* ESPN Fantasy roster under the live score (FantasyRoster.js) */
 
-.st-fr { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-
-.st-ls-body > .st-fr:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 
 .st-ls-linescore { padding: 0.25rem 1rem 0.75rem; }
 
-.st-fr-head { display: flex; align-items: baseline; gap: 0.6rem; }
+/* This week's matchup: your team and the opponent as two scoreboard rows (the
+   leader's score in gold, as on the Sports page's fantasy cards), then a bar
+   of your share of the points so far. */
+.st-fr-matchup {
+  display: flex; flex-direction: column; gap: 0.55rem; padding: 0.85rem 0.9rem 0.8rem;
+  border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07);
+}
 
-.st-fr-head h4 { flex: 1; min-width: 0; margin: 0; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-fr-side { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 0.65rem; }
 
-.st-fr-total { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.st-fr-logo, .st-fr-face {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%;
+  background: #232a38; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.02em; color: var(--exp-text-dim);
+}
+
+.st-fr-logo { width: 36px; height: 36px; }
+
+.st-fr-logo img, .st-fr-face img { width: 100%; height: 100%; object-fit: cover; }
+
+.st-fr-side-id { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+
+.st-fr-team-name { margin: 0; font-size: 0.92rem; font-weight: 700; color: var(--exp-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.st-fr-side:not(.mine) .st-fr-team-name { font-weight: 600; color: var(--exp-text-dim); }
+
+.st-fr-team-meta { font-size: 0.74rem; color: var(--exp-text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.st-fr-team-meta:empty { display: none; }
+
+.st-fr-score { font-size: 1.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--exp-text-dim); }
+
+.st-fr-side.mine .st-fr-score { color: var(--exp-text); }
+
+.st-fr-side.leading .st-fr-score { color: var(--st-soon); }
+
+.st-fr-share { height: 4px; margin-top: 0.15rem; border-radius: 2px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+
+.st-fr-share span { display: block; height: 100%; border-radius: 2px; background: var(--exp-text); transition: width 0.6s ease; }
+
+.st-fr-league { margin: 0; font-size: 0.74rem; color: var(--exp-text-faint); }
 
 .st-fr-edit { border: 0; background: none; color: var(--btn-quiet-text); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; padding: 0.25rem 0.55rem; border-radius: var(--btn-radius); }
 
@@ -687,29 +858,57 @@
 
 .st-fr-edit:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
-.st-fr-league { margin: 0.15rem 0 0; font-size: 0.75rem; color: rgba(255, 255, 255, 0.5); }
-
 .st-fr-note, .st-fr-sub { margin: 0.6rem 0; font-size: 0.82rem; line-height: 1.4; color: rgba(255, 255, 255, 0.65); }
 
-.st-fr-list { list-style: none; margin: 0; padding: 0; }
+/* Your players in this game. */
+.st-fr-subhead { display: flex; align-items: center; gap: 0.45rem; margin: 1rem 0 0.45rem; font-size: 0.85rem; font-weight: 700; color: var(--exp-text); }
 
-.st-fr-player { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; padding: 0.4rem 0.4rem; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.82rem; }
+.st-fr-count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: 10px; background: rgba(255, 255, 255, 0.1); font-size: 0.7rem; font-weight: 800; color: var(--exp-text-dim);
+}
 
-.st-fr-player.in-game { box-shadow: inset 3px 0 0 #f5c451; background: rgba(245, 196, 81, 0.06); }
+.st-fr-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
 
-.st-fr-player.bench { color: rgba(255, 255, 255, 0.55); }
+.st-fr-player {
+  position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 0.7rem;
+  padding: 0.6rem 0.7rem 0.8rem; border-radius: 10px; background: rgba(255, 255, 255, 0.035);
+}
 
-.st-fr-slot { font-size: 0.72rem; font-weight: 800; color: rgba(255, 255, 255, 0.5); }
+.st-fr-player.bench { opacity: 0.6; }
 
-.st-fr-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.st-fr-face { width: 40px; height: 40px; }
 
-.st-fr-name strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.st-fr-face img { object-position: center top; }
 
-.st-fr-name span { font-size: 0.72rem; color: rgba(255, 255, 255, 0.5); text-transform: capitalize; }
+.st-fr-who { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
 
-.st-fr-points { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.st-fr-name { font-size: 0.88rem; font-weight: 700; color: var(--exp-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.st-fr-points .proj { font-weight: 600; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); }
+.st-fr-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; font-size: 0.72rem; color: var(--exp-text-faint); }
+
+.st-fr-slot { padding: 0.05rem 0.4rem; border-radius: 4px; background: rgba(255, 255, 255, 0.1); font-weight: 800; letter-spacing: 0.02em; color: var(--exp-text-dim); }
+
+.st-fr-injury { font-weight: 700; color: var(--btn-danger-text); }
+
+.st-fr-points { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; font-variant-numeric: tabular-nums; }
+
+.st-fr-points strong { font-size: 1.05rem; font-weight: 800; color: var(--exp-text); }
+
+.st-fr-points span { font-size: 0.7rem; color: var(--exp-text-faint); }
+
+.st-fr-points.projected strong { font-weight: 600; color: var(--exp-text-faint); }
+
+/* Points so far against the projection, under the name and points; green
+   once the player has beaten it. */
+.st-fr-pace {
+  position: absolute; left: calc(0.7rem + 40px + 0.7rem); right: 0.7rem; bottom: 0.4rem; height: 3px;
+  border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden;
+}
+
+.st-fr-pace span { display: block; height: 100%; border-radius: 2px; background: rgba(255, 255, 255, 0.55); transition: width 0.6s ease; }
+
+.st-fr-pace.beat span { background: var(--st-match); }
 
 .st-fr-field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.78rem; color: rgba(255, 255, 255, 0.7); margin-top: 0.4rem; }
 
@@ -884,11 +1083,7 @@
 
 .st-fr-team + .st-fr-team { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 
-.st-fr-logo { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; align-self: center; }
-
-.st-fr-opp { font-weight: 500; color: var(--exp-text-faint); }
-
-.st-fr-add { margin-top: 0.85rem; }
+.st-fr-add { width: 100%; justify-content: center; margin-top: 0.85rem; }
 
 /* When the board is the page's first row, the Hide scores toggle sits on its
    heading line: keep the board's own button clear of it. */

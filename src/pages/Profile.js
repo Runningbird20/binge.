@@ -23,14 +23,6 @@ import { tmdbGet, tmdbIdFromItem, tmdbImage, tmdbKind } from '../utils/tmdb';
 import { getCached, setCached, buildUserDataCacheKey } from '../utils/sessionCache';
 import { isRemovalPending, removeWithUndo } from '../components/UndoToast';
 
-const MEDIA_ICONS = { movie: FilmSlate, tv_show: MonitorPlay };
-
-function MediaTypeIcon({ type, size = 16 }) {
-  const Icon = MEDIA_ICONS[type];
-  if (!Icon) return null;
-  return <Icon size={size} weight="bold" aria-hidden="true" />;
-}
-
 const TYPE_FILTERS = [
   { value: '', label: 'All', Icon: null },
   { value: 'movie', label: 'Movies', Icon: FilmSlate },
@@ -78,14 +70,22 @@ function TypeFilterBar({ value, onChange }) {
   );
 }
 
+// The title shows on hover, as on every poster card (none under the poster);
+// without art the placeholder shows it.
 function CardPoster({ item, children }) {
   const raw = resolvePosterUrl(item.poster_url || item.image_url);
+  const title = item.title || '—';
   return (
     <div className="st-card-poster">
       {raw
-        ? <img src={posterSrc(raw)} srcSet={posterSrcSet(raw)} sizes="(max-width: 768px) 46vw, 210px" alt="" loading="lazy" referrerPolicy="no-referrer" />
-        : <div className="st-card-placeholder"><MediaTypeIcon type={item.media_type} size={28} /></div>}
+        ? <img src={posterSrc(raw)} srcSet={posterSrcSet(raw)} sizes="(max-width: 768px) 46vw, 240px" alt="" loading="lazy" referrerPolicy="no-referrer" />
+        : <div className="st-card-placeholder"><span>{title}</span></div>}
       {children}
+      {raw && (
+        <div className="st-card-hover" aria-hidden="true">
+          <p className="st-card-hover-title">{title}</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -100,7 +100,6 @@ function WatchlistCard({ item, location, onStatusChange, onRemove }) {
         <CardPoster item={item}>
           {progressBadge && <span className="st-badge">{progressBadge}</span>}
         </CardPoster>
-        <p className="st-card-title">{item.title || '—'}</p>
       </Link>
         <button
           type="button"
@@ -261,7 +260,6 @@ function RatingCard({ rating, location }) {
             </span>
           )}
         </CardPoster>
-        <p className="st-card-title">{rating.title || '—'}</p>
       </Link>
       <button type="button" className="pf-link-btn" onClick={() => setBreakdownOpen((open) => !open)}>
         {breakdownOpen ? 'Hide breakdown' : 'View breakdown'}

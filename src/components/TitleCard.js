@@ -24,12 +24,17 @@ function primaryGenre(item) {
 // Poster card used by every browse row. Links into the existing details
 // overlay (background-location routing) so opening a title never loses the
 // row you were browsing. `rank` renders the Top-10 numeral variant.
-export default function TitleCard({ item, priority = false, rank = null, showMatch = true, to = null, playNow = false }) {
+// Inside a title popup (More Like This), pass the popup's own background as
+// `linkState` with `replace`, so the next title swaps in over the same page,
+// and `preview={false}`: the floating preview sits below the popup's layer.
+export default function TitleCard({ item, priority = false, rank = null, showMatch = true, to = null, playNow = false, linkState = null, replace = false, preview = true }) {
   const location = useLocation();
+  const state = linkState || { backgroundLocation: location };
   const [imgError, setImgError] = useState(false);
   const rawPoster = item.poster_url || item.cover_url || item.image_url || item.posterUrl;
   const poster = posterSrc(rawPoster);
   const posterSet = posterSrcSet(rawPoster);
+  const hasArt = Boolean(poster) && !imgError;
   const year = item.year || (item.release_date ? String(item.release_date).slice(0, 4) : '');
   const genre = primaryGenre(item);
   const comingSoon = Boolean(item._comingSoon);
@@ -40,7 +45,7 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
   const openTimer = useRef(null);
   const closeTimer = useRef(null);
   const [previewRect, setPreviewRect] = useState(null);
-  const previewable = item.media_type === 'movie' || item.media_type === 'tv_show';
+  const previewable = preview && (item.media_type === 'movie' || item.media_type === 'tv_show');
 
   function closePreview() {
     clearTimeout(openTimer.current);
@@ -77,18 +82,19 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
       onMouseEnter={scheduleOpen}
       onMouseLeave={scheduleClose}
       to={to || titleUrl(item)}
-      state={{ backgroundLocation: location }}
+      state={state}
+      replace={replace || undefined}
       className={`st-card${rank ? ' st-card--ranked' : ''}`}
       title={item.title}
       aria-label={`${playNow ? 'Play ' : ''}${item.title}${year ? ` (${year})` : ''}${item._subtitle && playNow ? `, ${item._subtitle}` : ''}${comingSoon ? ', coming soon' : ''}`}
     >
       {rank && <span className="st-card-rank" aria-hidden="true">{rank}</span>}
       <div className="st-card-poster">
-        {poster && !imgError ? (
+        {hasArt ? (
           <img
             src={poster}
             srcSet={posterSet}
-            sizes="(max-width: 768px) 34vw, 200px"
+            sizes="(max-width: 768px) 40vw, 240px"
             alt=""
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
@@ -97,7 +103,7 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="st-card-placeholder"><span>{item.title?.charAt(0)}</span></div>
+          <div className="st-card-placeholder"><span>{item.title}</span></div>
         )}
         {item._badge && <span className="st-badge st-badge--new">{item._badge}</span>}
         {imdb != null && !rank && <span className="st-card-imdb" title={`IMDb ${imdb.toFixed(1)}`}><b>IMDb</b>{imdb.toFixed(1)}</span>}
@@ -108,8 +114,11 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
         ) : null}
         {playNow && <span className="st-card-playnow" aria-hidden="true"><Play size={22} weight="fill" /></span>}
         <div className="st-card-hover" aria-hidden="true">
-          {/* Just the match score, then the year and genre as one unit, so they
-              never split across lines (they wrap under the score together). */}
+          {/* The title (cards print none under the poster; without art the
+              placeholder shows it), the match score, then the year and genre
+              as one unit, so they never split across lines (they wrap under
+              the score together). */}
+          {hasArt && <p className="st-card-hover-title">{item.title}</p>}
           <div className="st-card-hover-meta">
             {showMatch && item._match && <span className="st-match">{item._match}% match</span>}
             {(year || genre) && <span className="st-card-hover-facts">{[year, genre].filter(Boolean).join(' · ')}</span>}
@@ -119,7 +128,6 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
           <div className="st-card-progress" aria-hidden="true"><span style={{ width: `${Math.round(item._progress * 100)}%` }} /></div>
         )}
       </div>
-      <p className="st-card-title">{item.title}</p>
       {item._subtitle && <p className="st-card-sub">{item._subtitle}</p>}
       {item._note && <p className="st-card-note">{item._note}</p>}
     </Link>
@@ -129,7 +137,7 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
         anchorRect={previewRect}
         playTo={to ? to : titleUrl(item, { play: true })}
         infoTo={titleUrl(item)}
-        linkState={{ backgroundLocation: location }}
+        linkState={state}
         onEnter={() => clearTimeout(closeTimer.current)}
         onLeave={scheduleClose}
       />

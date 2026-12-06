@@ -3,7 +3,8 @@ import { posterSrc, posterSrcSet } from '../../utils/imageQuality';
 
 // Renewed shows (no date yet) as poster tiles, like the cards on the media
 // pages: the confirmed season is printed on the poster over the cards' hover
-// gradient (.st-card-caption), always shown. Each opens its title.
+// gradient (.st-card-caption), always shown; hovering adds the title above
+// it (without art the placeholder shows it). Each opens its title.
 export default function RenewedTiles({ entries }) {
   const location = useLocation();
   return (
@@ -16,18 +17,20 @@ export default function RenewedTiles({ entries }) {
                 <img
                   src={posterSrc(entry.image)}
                   srcSet={posterSrcSet(entry.image)}
-                  sizes="(max-width: 768px) 42vw, 200px"
+                  sizes="(max-width: 768px) 46vw, 240px"
                   alt=""
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <div className="st-card-placeholder"><span>{entry.title.charAt(0)}</span></div>
+                <div className="st-card-placeholder"><span>{entry.title}</span></div>
               )}
-              <span className="st-card-caption" aria-hidden="true">{entry.detail}</span>
+              <span className="st-card-caption" aria-hidden="true">
+                {entry.image && <span className="st-card-caption-title">{entry.title}</span>}
+                {entry.detail}
+              </span>
             </div>
-            <p className="st-card-title">{entry.title}</p>
           </Link>
         </li>
       ))}

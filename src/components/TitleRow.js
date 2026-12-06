@@ -110,10 +110,10 @@ function TitleRowInner({
           disabled={!canLeft}
           aria-label={`Scroll ${title} left`}
         >
-          <CaretLeft size={22} weight="bold" />
+          <CaretLeft size={32} weight="bold" />
         </button>
 
-        <div className="st-row-track" ref={trackRef}>
+        <div className={`st-row-track${canLeft ? ' fade-left' : ''}${canRight ? ' fade-right' : ''}`} ref={trackRef}>
           {showSkeleton
             ? <LoadingBar compact label={`Loading ${title}…`} />
             : items.map((item, index) => (
@@ -132,7 +132,7 @@ function TitleRowInner({
           disabled={!canRight}
           aria-label={`Scroll ${title} right`}
         >
-          <CaretRight size={22} weight="bold" />
+          <CaretRight size={32} weight="bold" />
         </button>
       </div>
     </section>

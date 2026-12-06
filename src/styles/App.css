@@ -1821,16 +1821,24 @@ body {
   padding: 0.75rem 1.5rem;
 }
 
-/* Scroll fade — softly dissolves the chip row into whatever is behind it
-   (page background or scrolled content) instead of painting a hard-edged
+/* Scroll fade — softly dissolves a horizontal scroller (the genre chips,
+   the poster rows' .st-row-track) into whatever is behind it (page
+   background or scrolled content) instead of painting a hard-edged
    rectangle on top, using an eased multi-stop mask for a rounder, less
-   "boxy" falloff than a single straight gradient ramp. */
-.genre-bar-wrap {
-  --genre-edge-fade: clamp(48px, 8vw, 96px);
-  /* Only the side that has more chips fades: at rest the first chip
-     ("All") sits fully visible instead of half dissolved. */
+   "boxy" falloff than a single straight gradient ramp. Each scroller sets
+   its width as --edge-fade. Registered so the fades ease in and out. */
+@property --fade-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+.genre-bar-wrap { --edge-fade: clamp(48px, 8vw, 96px); }
+
+.genre-bar-wrap,
+.st-row-track {
+  /* Only the side that has more to scroll fades: at rest the first chip
+     ("All") or poster sits fully visible instead of half dissolved. */
   --fade-l: 0px;
   --fade-r: 0px;
+  transition: --fade-l 0.25s ease, --fade-r 0.25s ease;
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0,
@@ -1859,8 +1867,8 @@ body {
   mask-size: 100% 100%;
 }
 
-.genre-bar-wrap.fade-left { --fade-l: var(--genre-edge-fade); }
-.genre-bar-wrap.fade-right { --fade-r: var(--genre-edge-fade); }
+.genre-bar-wrap.fade-left, .st-row-track.fade-left { --fade-l: var(--edge-fade); }
+.genre-bar-wrap.fade-right, .st-row-track.fade-right { --fade-r: var(--edge-fade); }
 
 .genre-bar {
   display: flex;

@@ -211,7 +211,7 @@
   }
   .genre-bar-wrap {
     padding: 0.5rem 1rem 0.7rem;
-    --genre-edge-fade: 32px;
+    --edge-fade: 32px;
   }
   .genre-chip {
     padding: 0.45rem 0.9rem;
