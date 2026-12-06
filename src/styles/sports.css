@@ -508,17 +508,68 @@
 
 .st-mv-hint svg { vertical-align: -2px; }
 
-.st-mv-grid { display: grid; gap: 10px; margin-bottom: 1.5rem; }
+.st-mv-grid { --mv-gap: 10px; display: grid; gap: var(--mv-gap); margin-bottom: 1.5rem; }
 
 .st-mv-grid--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-.st-mv-grid--focus { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; }
+/* Focus: the main game takes --mv-focus of the width the columns share (set
+   inline while its corner is dragged, ResizeGrip in Multiview.js), the side
+   games the rest. The side column never gets narrower than --mv-side-min
+   (room for a tile's bar; SIDE_MIN_PX in Multiview.js). */
+.st-mv-grid--focus {
+  --mv-focus: 0.75;
+  --mv-side-min: 220px;
+  grid-template-columns:
+    minmax(0, min(calc((100% - var(--mv-gap)) * var(--mv-focus)), calc(100% - var(--mv-gap) - var(--mv-side-min))))
+    minmax(0, 1fr);
+  align-items: start;
+}
+
+.st-mv-grid--focus.st-mv-grid--n2 { --mv-focus: 0.6667; }
+
+/* The side games stack in auto rows, one each, and the main game spans them
+   plus a last 1fr row that takes whatever height it has beyond the stack, so
+   the side games stay packed at their gap however tall the main game gets. */
+.st-mv-grid--focus.st-mv-grid--n2 { grid-template-rows: auto 1fr; }
+
+.st-mv-grid--focus.st-mv-grid--n3 { grid-template-rows: auto auto 1fr; }
+
+.st-mv-grid--focus.st-mv-grid--n4 { grid-template-rows: auto auto auto 1fr; }
 
 .st-mv-grid--focus .st-mv-tile { grid-column: 2; }
 
-.st-mv-grid--focus .st-mv-tile.focused { grid-column: 1; grid-row: 1 / span 3; }
+.st-mv-grid--focus .st-mv-tile.focused { grid-column: 1; grid-row: 1 / -1; }
 
-.st-mv-grid--focus.st-mv-grid--n2 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+/* The main game's resize grip: its bottom-right corner, at the end of its
+   bar. Three diagonal lines drawn as hard-stop gradients (a shape, not a fade). */
+.st-mv-grip {
+  flex: none;
+  align-self: stretch;
+  width: 22px;
+  margin: -0.35rem -0.4rem -0.35rem 0;
+  cursor: nwse-resize;
+  touch-action: none;
+  color: var(--btn-quiet-text);
+  background:
+    linear-gradient(135deg, transparent 0 calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)) right 3px bottom 3px / 14px 14px no-repeat,
+    linear-gradient(135deg, transparent 0 calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)) right 3px bottom 3px / 9px 9px no-repeat,
+    linear-gradient(135deg, transparent 0 calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 0.5px), transparent calc(50% + 0.5px)) right 3px bottom 3px / 4px 4px no-repeat;
+  transition: color 0.15s;
+}
+
+.st-mv-grip:hover, .st-mv-grid--resizing .st-mv-grip { color: var(--btn-text-hover); }
+
+.st-mv-grip:focus-visible { outline: none; box-shadow: inset var(--st-focus); border-radius: 0 0 8px 0; }
+
+/* While dragging: the players don't take the pointer, nothing gets
+   selected, and the resize cursor holds across the tiles. */
+.st-mv-grid--resizing { user-select: none; }
+
+.st-mv-grid--resizing iframe { pointer-events: none; }
+
+.st-mv-grid--resizing, .st-mv-grid--resizing * { cursor: nwse-resize !important; }
+
+.tv-mode .st-mv-grip { display: none; }
 
 .st-mv-tile { min-width: 0; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #000; border: 2px solid transparent; }
 
@@ -535,6 +586,16 @@
 .st-mv-bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.4rem 0.35rem 0.6rem; background: rgba(255, 255, 255, 0.06); }
 
 .st-mv-name { flex: 1; min-width: 0; margin: 0; display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* A narrow tile (a side game beside a main game dragged big) puts the name on
+   its own line: Server and the three buttons take a 220px bar by themselves. */
+.st-mv-tile { container-type: inline-size; }
+
+@container (max-width: 320px) {
+  .st-mv-bar { flex-wrap: wrap; row-gap: 0.2rem; }
+  .st-mv-name { flex: 1 0 100%; }
+  .st-mv-server { margin-right: auto; }
+}
 
 /* Per-game server picker: a button on the tile bar opening the full list. */
 
@@ -570,9 +631,14 @@
 .st-mv-btn:focus-visible, .st-mv-server-btn:focus-visible { outline: none; box-shadow: var(--st-focus); }
 
 @media (max-width: 900px) {
-  .st-mv-grid--focus, .st-mv-grid--focus.st-mv-grid--n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-mv-grid--focus, .st-mv-grid--focus.st-mv-grid--n2, .st-mv-grid--focus.st-mv-grid--n3, .st-mv-grid--focus.st-mv-grid--n4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
   .st-mv-grid--focus .st-mv-tile { grid-column: auto; }
   .st-mv-grid--focus .st-mv-tile.focused { grid-column: 1 / -1; grid-row: auto; }
+  /* Main game full width over two columns: nothing to resize. */
+  .st-mv-grip { display: none; }
 }
 
 @media (max-width: 600px) {

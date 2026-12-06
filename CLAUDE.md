@@ -586,6 +586,7 @@ The website can only learn and use markers on `PAUSE_AWARE` servers, and can onl
   - It shares `useServerRotation` with the single-game player.
   - Cross-origin player audio can't be muted by the page, so only the first tile gets autoplay permission.
   - Each tile has a Server button listing that game's servers. A hand-picked server is never auto-switched.
+  - **Resizing the main game** (Focus layout, wider than 900px; `ResizeGrip` in `sports/Multiview.js`). A grip at the end of the main game's bar (its bottom-right corner, never on the video) drags it bigger or smaller, live: each frame sets `--mv-focus` on the grid directly, so the players aren't re-rendered, and pointer capture keeps the drag over the iframes. It keeps 16:9, so dragging across or down both work. The side games take the rest of the width with the 10px gaps kept; the grid's last `1fr` row soaks up a tall main game, so the side stack stays packed. Limits: 35% of the width, and 220px for the side games (`SIDE_MIN_PX` = `--mv-side-min`), where a tile's bar moves the name to its own line (a container query). Arrow keys resize too, a double-click resets, and the size is kept per device (`binge.multiview.split`).
 
 The TV apps merge the same feeds, interleaved so their race spans different feeds (see TV apps).
 

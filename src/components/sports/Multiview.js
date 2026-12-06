@@ -8,7 +8,126 @@ import { CatIcon } from './CatIcon';
 import { GameCard } from './GameCard';
 import { useServerRotation } from './useServerRotation';
 
-function MultiviewTile({ stream, nowMs, focused, order, autoplay, onFocus, onRemove }) {
+// The Focus layout's split: the main game's share of the width (less the
+// gap), resized by dragging its corner (ResizeGrip). Kept on this device.
+const SPLIT_KEY = 'binge.multiview.split';
+const MIN_SPLIT = 0.35;
+// Room for a side game's bar (name, Server, three buttons). Keep in step
+// with --mv-side-min in sports.css.
+const SIDE_MIN_PX = 220;
+const VIDEO_ASPECT = 16 / 9;
+const KEY_STEP = 0.02;
+
+function readSplit() {
+  try {
+    const value = Number(window.localStorage.getItem(SPLIT_KEY));
+    return value > 0 && value < 1 ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveSplit(value) {
+  try {
+    if (value == null) window.localStorage.removeItem(SPLIT_KEY);
+    else window.localStorage.setItem(SPLIT_KEY, String(value));
+  } catch { /* private mode: the size just isn't kept */ }
+}
+
+// The width the two columns share, and the split's limits at that width.
+function splitBounds(grid) {
+  const style = window.getComputedStyle(grid);
+  const gap = parseFloat(style.columnGap) || 0;
+  const shared = Math.max(1, grid.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0) - gap);
+  return { shared, min: MIN_SPLIT, max: Math.max(MIN_SPLIT, 1 - SIDE_MIN_PX / shared) };
+}
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+// The main game's bottom-right corner, at the end of its bar (nothing of
+// ours goes on the video). Dragging it resizes the main game, keeping 16:9,
+// so either direction works; the side games take the rest of the width and
+// the gaps stay as they are. Every frame of the drag writes the split
+// straight to the grid's --mv-focus (no re-render of the players); React
+// takes the final value when the drag ends. Arrow keys resize too, and a
+// double-click goes back to the default.
+function ResizeGrip({ gridRef, split, maxSplit, onResizing, onChange }) {
+  function startDrag(event) {
+    const grid = gridRef.current;
+    const tile = event.currentTarget.closest('.st-mv-tile');
+    if (event.button !== 0 || !grid || !tile) return;
+    event.preventDefault();
+    const handle = event.currentTarget;
+    // Capture keeps the drag when the pointer crosses a player's iframe.
+    handle.setPointerCapture?.(event.pointerId);
+    const { shared, min, max } = splitBounds(grid);
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const startWidth = tile.getBoundingClientRect().width;
+    let next = clamp(startWidth / shared, min, max);
+    let frame = 0;
+    onResizing(true);
+
+    function move(moveEvent) {
+      const across = moveEvent.clientX - startX;
+      const down = (moveEvent.clientY - startY) * VIDEO_ASPECT;
+      next = clamp((startWidth + (Math.abs(across) >= Math.abs(down) ? across : down)) / shared, min, max);
+      if (!frame) {
+        frame = window.requestAnimationFrame(() => {
+          frame = 0;
+          grid.style.setProperty('--mv-focus', String(next));
+        });
+      }
+    }
+    function end() {
+      window.cancelAnimationFrame(frame);
+      grid.style.setProperty('--mv-focus', String(next));
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', end);
+      handle.removeEventListener('pointercancel', end);
+      onResizing(false);
+      onChange(next);
+    }
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+  }
+
+  function onKeyDown(event) {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const { min, max } = splitBounds(grid);
+    const steps = { ArrowRight: KEY_STEP, ArrowUp: KEY_STEP, ArrowLeft: -KEY_STEP, ArrowDown: -KEY_STEP };
+    let next = null;
+    if (event.key in steps) next = split + steps[event.key];
+    else if (event.key === 'Home') next = min;
+    else if (event.key === 'End') next = max;
+    if (next == null) return;
+    event.preventDefault();
+    onChange(clamp(next, min, max));
+  }
+
+  const percent = Math.round(Math.min(split, maxSplit) * 100);
+  return (
+    <div
+      className="st-mv-grip"
+      role="separator"
+      tabIndex={0}
+      aria-orientation="vertical"
+      aria-label="Resize the main game"
+      aria-valuemin={Math.round(MIN_SPLIT * 100)}
+      aria-valuemax={Math.round(maxSplit * 100)}
+      aria-valuenow={percent}
+      aria-valuetext={`Main game ${percent}% of the width`}
+      title="Drag to resize the main game. Double-click to reset."
+      onPointerDown={startDrag}
+      onKeyDown={onKeyDown}
+      onDoubleClick={() => onChange(null)}
+    />
+  );
+}
+
+function MultiviewTile({ stream, nowMs, focused, order, autoplay, onFocus, onRemove, grip = null }) {
   const status = getStatus(stream, nowMs);
   const {
     servers, serverIndex, retryNonce, embedUrl, resolving, blocked, failed,
@@ -112,6 +231,7 @@ function MultiviewTile({ stream, nowMs, focused, order, autoplay, onFocus, onRem
         <button type="button" className="st-mv-btn" onClick={onRemove} aria-label={`Remove ${stream.name} from Multiview`} title="Remove">
           <X size={16} weight="bold" />
         </button>
+        {grip}
       </div>
     </div>
   );
@@ -122,6 +242,24 @@ export function Multiview({ games, nowMs, onBack, onRemove, onAdd, addable }) {
   const [layout, setLayout] = useState('focus');
   const [firstId] = useState(games[0]?.id);
   const focused = games.some((game) => game.id === focusId) ? focusId : games[0]?.id;
+  const gridRef = useRef(null);
+  const [split, setSplit] = useState(readSplit);
+  const [resizing, setResizing] = useState(false);
+  const [maxSplit, setMaxSplit] = useState(1);
+  const defaultSplit = games.length === 2 ? 2 / 3 : 3 / 4;
+  const changeSplit = (value) => { setSplit(value); saveSplit(value); };
+
+  // The split's upper limit follows the grid's width (side games keep room
+  // for their bar); the CSS caps the column the same way.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || typeof ResizeObserver === 'undefined') return undefined;
+    const measure = () => setMaxSplit(splitBounds(grid).max);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="st-mv">
@@ -144,11 +282,15 @@ export function Multiview({ games, nowMs, onBack, onRemove, onAdd, addable }) {
       </div>
 
       <p className="st-mv-hint">
-        Click <CornersOut size={13} weight="bold" aria-label="main game" /> to make a game the big one. Sound plays from the main game first; to switch,
+        Click <CornersOut size={13} weight="bold" aria-label="main game" /> to make a game the big one, and drag its bottom-right corner to resize it. Sound plays from the main game first; to switch,
         mute and unmute inside each player — browsers don’t let a site control another site’s player audio.
       </p>
 
-      <div className={`st-mv-grid st-mv-grid--${layout} st-mv-grid--n${games.length}`}>
+      <div
+        ref={gridRef}
+        className={`st-mv-grid st-mv-grid--${layout} st-mv-grid--n${games.length}${resizing ? ' st-mv-grid--resizing' : ''}`}
+        style={split != null ? { '--mv-focus': String(split) } : undefined}
+      >
         {games.map((game, index) => (
           <MultiviewTile
             key={game.id}
@@ -159,6 +301,15 @@ export function Multiview({ games, nowMs, onBack, onRemove, onAdd, addable }) {
             autoplay={game.id === firstId}
             onFocus={() => { setFocusId(game.id); setLayout('focus'); }}
             onRemove={() => onRemove(game.id)}
+            grip={layout === 'focus' && game.id === focused && games.length > 1 ? (
+              <ResizeGrip
+                gridRef={gridRef}
+                split={split ?? defaultSplit}
+                maxSplit={maxSplit}
+                onResizing={setResizing}
+                onChange={changeSplit}
+              />
+            ) : null}
           />
         ))}
       </div>
