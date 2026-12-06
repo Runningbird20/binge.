@@ -23,6 +23,7 @@ export default function GridTitleTile({
   const [imgError, setImgError] = useState(false);
   const raw = item.poster_url || item.cover_url || item.image_url;
   const comingSoon = isComingSoon(item);
+  const hasArt = Boolean(raw) && !imgError;
   const year = item.year || String(item.release_date || '').slice(0, 4);
   const genre = String(item.genre || '').split(',')[0].trim();
   const language = item.original_language && item.original_language !== 'en' ? languageName(item.original_language) : '';
@@ -37,11 +38,11 @@ export default function GridTitleTile({
         aria-label={`Open details for ${item.title}${year ? ` (${year})` : ''}`}
       >
         <div className="st-card-poster">
-          {raw && !imgError ? (
+          {hasArt ? (
             <img
               src={posterSrc(raw)}
               srcSet={posterSrcSet(raw)}
-              sizes="(max-width: 768px) 46vw, 210px"
+              sizes="(max-width: 768px) 46vw, 240px"
               alt=""
               loading={priority ? 'eager' : 'lazy'}
               fetchPriority={priority ? 'high' : 'auto'}
@@ -50,11 +51,12 @@ export default function GridTitleTile({
               onError={() => setImgError(true)}
             />
           ) : (
-            <div className="st-card-placeholder"><span>{item.title?.charAt(0)}</span></div>
+            <div className="st-card-placeholder"><span>{item.title}</span></div>
           )}
           {comingSoon && <span className="st-badge st-badge--soon">Coming {formatReleaseDay(item) || 'Soon'}</span>}
           {!comingSoon && badge && <span className="st-badge st-badge--free">{badge}</span>}
           <div className="st-card-hover" aria-hidden="true">
+            {hasArt && <p className="st-card-hover-title">{item.title}</p>}
             <div className="st-card-hover-meta">
               {score > 0 && <span className="td-score"><Star size={12} weight="fill" aria-hidden="true" /> {score.toFixed(1)}</span>}
               {year && <span>{year}</span>}
@@ -63,7 +65,6 @@ export default function GridTitleTile({
             </div>
           </div>
         </div>
-        <p className="st-card-title">{item.title}</p>
         {subtitle && <p className="st-card-sub">{subtitle}</p>}
       </button>
 

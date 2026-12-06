@@ -28,6 +28,7 @@ jest.mock('../utils/supabaseData', () => ({
   unmarkEpisodeWatched: jest.fn(),
   upsertSupabaseContinueWatching: jest.fn(),
   updateWatchlistProgress: jest.fn(),
+  markStartedWatching: jest.fn(),
   fetchSupabaseResumePoint: jest.fn(),
 }));
 jest.mock('../utils/streamPreferences', () => ({
@@ -95,7 +96,7 @@ beforeEach(() => {
     if (path.startsWith('/media/tmdb-season')) return Promise.resolve({ episodeCount: 10 });
     return Promise.resolve({});
   });
-  for (const name of ['markEpisodeWatched', 'unmarkEpisodeWatched', 'upsertSupabaseContinueWatching', 'updateWatchlistProgress']) {
+  for (const name of ['markEpisodeWatched', 'unmarkEpisodeWatched', 'upsertSupabaseContinueWatching', 'updateWatchlistProgress', 'markStartedWatching']) {
     supabaseData[name].mockResolvedValue();
   }
   supabaseData.fetchSupabaseResumePoint.mockResolvedValue(null);
@@ -105,7 +106,8 @@ beforeEach(() => {
   streamPreferences.submitStreamReport.mockResolvedValue();
   reachabilityMap.mockResolvedValue({});
   fetchTmdbLanguageInfo.mockResolvedValue(null);
-  useSeasonEpisodes.mockReturnValue([{ number: 2, title: 'The Next One', still: null }]);
+  // A season as TMDB lists it: episodes 1–10 (the second is the one Up Next names).
+  useSeasonEpisodes.mockReturnValue(Array.from({ length: 10 }, (_, i) => ({ number: i + 1, title: i === 1 ? 'The Next One' : `Episode ${i + 1}`, still: null })));
   episodeMarkers.fetchEpisodeMarkers.mockResolvedValue({});
   expectedRuntimeSeconds.mockResolvedValue(null);
 });
@@ -224,13 +226,25 @@ test('Skip intro shows inside the intro and jumps to its end', async () => {
   expect(frame().getAttribute('src')).toMatchSnapshot();
 });
 
-test('a server playing a different-length video is replaced', async () => {
-  expectedRuntimeSeconds.mockResolvedValue(2700);
+test('a server playing a different-length video is replaced, once its length holds', async () => {
+  expectedRuntimeSeconds.mockResolvedValue({ seconds: 2700, estimated: false });
   await setup();
-  post(vidrift(100, 900));
-  await flush();
+  // Playing on, as a server reports it: every 2s, the same 15-min length.
+  for (let t = 100; t <= 114; t += 2) {
+    post(vidrift(t, 900));
+    await flush(2000);
+  }
   expect(screen.getByRole('status').textContent).toMatchSnapshot();
   expect(submitStreamReport).toHaveBeenCalledWith(expect.objectContaining({ mediaId: 42, works: false }));
+});
+
+test('one early length reading (a pre-roll) is not enough to call it the wrong video', async () => {
+  expectedRuntimeSeconds.mockResolvedValue({ seconds: 2700, estimated: false });
+  await setup();
+  const before = frame().getAttribute('src');
+  post(vidrift(10, 95));
+  await flush(500);
+  expect(frame().getAttribute('src')).toBe(before);
 });
 
 // VidRift's own Next button, Episodes menu or Up Next: it switches episodes itself and says so.
@@ -311,6 +325,25 @@ test('phone: the sleep timer is a row of chips under the video', async () => {
   fireEvent.click(screen.getByRole('button', { name: '30 min' }));
   expect(screen.getByText('Sleep timer · stops in 30 min')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: '30 min' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('a title the player stays open on goes on the list as Watching, once', async () => {
+  await setup();
+  expect(supabaseData.markStartedWatching).not.toHaveBeenCalled();
+  await flush(20000);
+  expect(supabaseData.markStartedWatching).toHaveBeenCalledWith({ mediaType: 'tv_show', mediaId: 42, currentSeason: 1, currentEpisode: 1 });
+  // The next episode doesn't ask again.
+  fireEvent.keyDown(window, { key: 'ArrowRight' });
+  await flush(20000);
+  expect(supabaseData.markStartedWatching).toHaveBeenCalledTimes(1);
+});
+
+test('a movie closed within moments isn’t put on the list', async () => {
+  const { unmount } = await setup({ item: MOVIE, mediaType: 'movie' });
+  await flush(5000);
+  unmount();
+  await flush(20000);
+  expect(supabaseData.markStartedWatching).not.toHaveBeenCalled();
 });
 
 test('VidSpark is told to play once loaded, until it reports playing', async () => {

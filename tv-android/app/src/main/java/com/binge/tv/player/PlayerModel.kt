@@ -36,7 +36,7 @@ enum class SleepOption(val label: String, val minutes: Int?) {
 // Drives the server's own player page from the remote. Which server plays
 // is decided by a StreamRace (several servers at once, first to play wins).
 // A port of the Apple TV app's PlayerModel; same rules throughout.
-class PlayerModel(private val context: Context, initial: PlayRequest) {
+class PlayerModel(val context: Context, initial: PlayRequest) {
     var request by mutableStateOf(initial); private set
     var server by mutableStateOf<StreamServer?>(null); private set
     var playback by mutableStateOf(MediaState()); private set
@@ -59,8 +59,10 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
     // binge.'s own subtitles (OpenSubtitles), the same on every server.
     var external by mutableStateOf<ExternalSubtitleFile?>(null); private set
     var externalLoading by mutableStateOf(false); private set
-    var useExternal by mutableStateOf(true); private set
-    var subtitleLanguage by mutableStateOf(PlaybackPrefs.subtitle); private set
+    // This series' remembered captions (TitleCaptions), else the profile's default.
+    private val rememberedCaptions = if (initial.isLive) null else com.binge.tv.data.TitleCaptions.get(initial.title)
+    var useExternal by mutableStateOf(rememberedCaptions?.startsWith("server:") != true); private set
+    var subtitleLanguage by mutableStateOf(rememberedCaptions?.removePrefix("server:") ?: PlaybackPrefs.subtitle); private set
     var subtitleOffset by mutableStateOf(0.0); private set
     // Remembered / shared timing (SubtitleSync) for the file and server on now.
     private var syncKey: SubtitleSync.Key? = null
@@ -107,7 +109,19 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
 
     private fun now() = System.currentTimeMillis()
 
-    val servers: List<StreamServer> get() = if (request.isLive) request.liveStreams else StreamServer.all
+    // The anime server, when this title is anime it has (set by the race plan).
+    var animeServer by mutableStateOf<StreamServer?>(null); private set
+    val servers: List<StreamServer> get() = if (request.isLive) request.liveStreams else listOfNotNull(animeServer) + StreamServer.all
+    val animeTrack: String get() = com.binge.tv.data.AnimeTrack.get(request.title)
+
+    // Sub or dub, from the player: remembered for this show, and the episode
+    // reloads in the other version from where it was.
+    fun chooseAnimeTrack(track: String) {
+        val anime = animeServer ?: return
+        if (track == animeTrack) return
+        com.binge.tv.data.AnimeTrack.set(request.title, track)
+        choose(anime, force = true)
+    }
     val isEpisode get() = request.title.kind == MediaKind.TV
     val episodeLabel: String?
         get() = request.subtitle ?: if (isEpisode && request.season != null && request.episode != null) "S${request.season}:E${request.episode}" else null
@@ -148,6 +162,19 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
     val subtitlesShowing get() = usingExternalSubtitles || textTracks.any { it.on }
     val usingExternalSubtitles get() = useExternal && external != null
 
+    // The episode after this one (refreshNext, below).
+    var nextEpisode by mutableStateOf<Pair<Int, Int>?>(null); private set
+    // Declared before init: Kotlin sets properties in file order, so anything
+    // the start-up code (or its first tick) touches must come first.
+    private var tickerStarted = false
+    private var rewindCaptionsUntil: Double? = null
+    private var switching: StreamRace? = null
+    private var lastCountdownTick = 0L
+    private var backup: StreamRace? = null
+    private val aheadSamples = ArrayDeque<Pair<Long, Double>>()
+    private var backupStartedAt = 0L
+    private var smoothSince: Long? = null
+    private var displayMatched = false
     init {
         Perf.start("player ${initial.key}")
         Warmup.playingKey = initial.key
@@ -156,7 +183,11 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
         // A preload for something else would compete with this video for the CPU.
         if (warm == null) Warmup.cancel()
         if (warm != null) adopt(warm) else if (initial.isLive) startRace(initial.liveStreams) else startPlannedRace()
-        loop()
+        // The first tick waits for the main thread's next turn: run here, it came
+        // before the properties declared below this block were set up, and a
+        // warm stream that was already playing crashed it (aheadSamples was null).
+        handler.post(::loop)
+        refreshNext()
         AppModel.scope.launch { originalLanguage = OriginalLanguage.of(request.title) }
         loadMarkers()
         loadExternalSubtitles()
@@ -165,11 +196,11 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
             AppModel.scope.launch {
                 val details = runCatching { Tmdb.get<TmdbDetails>("tv/$tmdbId") }.getOrNull()
                 request = request.copy(seasons = details?.seasons.orEmpty().filter { it.seasonNumber > 0 })
+                refreshNext()
             }
         }
     }
 
-    private var tickerStarted = false
     private fun loop() {
         if (closed) return
         if (!tickerStarted) { tickerStarted = true; handler.post(subtitleTicker) }
@@ -183,9 +214,21 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
         val planned = request
         racingNames = ""
         AppModel.scope.launch {
+            // An episode saved by its place in the season (40) where TMDB numbers
+            // from the series' start (1128): the real number, before any server loads.
+            val season = planned.season; val episode = planned.episode; val tmdbId = planned.title.tmdbId
+            if (season != null && episode != null && tmdbId != null) {
+                val real = com.binge.tv.data.EpisodeNumbers.real(tmdbId, season, episode)
+                if (real != episode && planned.key == request.key) {
+                    Perf.mark("episode $episode of season $season is numbered $real")
+                    request = request.copy(episode = real)
+                    refreshNext()
+                }
+            }
             val list = ServerPlan.servers(planned.title, planned.title.originalLanguage)
+            animeServer = list.firstOrNull { it.id == "anixo" }
             Perf.mark("server plan ${list.joinToString { it.name }}")
-            if (planned.key != request.key || closed) return@launch
+            if (closed || (planned.copy(episode = request.episode).key != request.key)) return@launch
             startRace(list.ifEmpty { StreamServer.all })
         }
     }
@@ -239,6 +282,13 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
             w.web.onProcessGone = { checkLost(force = true) }
             resolveSubtitleSync()
         } else if (r.failed) {
+            // The TV's video decoder is stuck (NativeEngine.decoderStuck): no
+            // server can play until the Fire TV restarts, so say that.
+            if (NativeEngine.decoderStuck) {
+                notice = "This Fire TV's video player has stopped responding, so nothing can play until it restarts. " +
+                    "Hold Select and Play/Pause on the remote for 5 seconds (or Settings › My Fire TV › Restart), then try again."
+                return
+            }
             // Nothing in this race played, but there are untried servers.
             if (!handPicked && recoveries < 3 && servers.any { it.id !in raced }) {
                 recoveries++
@@ -258,6 +308,8 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
 
     fun close() {
         if (closed) return
+        NowPlaying.release(this)
+        endScrub()
         saveProgress(force = true)
         syncKey?.let { if (syncPending) SubtitleSync.report(it, subtitleOffset) }
         closed = true
@@ -295,6 +347,8 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
     fun selectSubtitles(track: MediaTrack?) {
         useExternal = false
         if (track == null) subtitleLanguage = "off"
+        else if (track.language.isNotEmpty()) subtitleLanguage = track.language.take(2)
+        rememberCaptions(if (track == null) "off" else "server:${track.language.take(2).ifEmpty { subtitleLanguage }}")
         web?.send(MediaCommand.TextTrack(track?.index ?: -1))
         showHUD()
     }
@@ -302,9 +356,14 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
     fun chooseSubtitleLanguage(code: String) {
         subtitleLanguage = code
         useExternal = code != "off"
+        rememberCaptions(code)
         if (code == "off") web?.send(MediaCommand.TextTrack(-1))
         loadExternalSubtitles(force = true)
         showHUD()
+    }
+
+    private fun rememberCaptions(choice: String) {
+        if (!request.isLive) com.binge.tv.data.TitleCaptions.set(request.title, choice)
     }
 
     fun nudgeSubtitles(by: Double) {
@@ -404,7 +463,7 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
             val match = audioTracks.firstOrNull { matches(it, audio) && !describes(it) } ?: audioTracks.firstOrNull { matches(it, audio) }
             if (match != null && !match.on) web.send(MediaCommand.AudioTrack(match.index))
         }
-        val subtitles = PlaybackPrefs.subtitle
+        val subtitles = subtitleLanguage
         if (usingExternalSubtitles || subtitles == "off") {
             if (textTracks.any { it.on }) web.send(MediaCommand.TextTrack(-1))
         } else {
@@ -467,18 +526,74 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
     fun seek(by: Double) {
         autoAdvances = 0
         val w = web
-        if (w == null || request.isLive) {
-            notice = if (request.isLive) "This is live — skipping isn't available." else null
-            showHUD(); return
-        }
+        // Live: ◀ ▶ go to the previous / next live game (Apple TV's flip).
+        if (request.isLive) { flipLive(if (by > 0) 1 else -1); return }
+        if (w == null) { notice = null; showHUD(); return }
         if (by > 0 && isEpisode && !ownIntroSkip && introSeekFrom == null && playback.t < 600) introSeekFrom = playback.t
         introSeekAt = now()
+        // Skipping back to catch a line: with subtitles off, the server's own
+        // track comes on until the video passes where you were (Apple TV's
+        // "subtitles while skipping back").
+        if (by < 0 && !subtitlesShowing) {
+            val track = textTracks.firstOrNull { it.language.startsWith(PlaybackPrefs.subtitle.takeIf { it != "off" } ?: "en") } ?: textTracks.firstOrNull()
+            if (track != null) {
+                rewindCaptionsUntil = maxOf(rewindCaptionsUntil ?: 0.0, playback.t)
+                w.send(MediaCommand.TextTrack(track.index))
+            }
+        }
         w.send(MediaCommand.SeekBy(by))
         playback = playback.copy(t = maxOf(0.0, playback.t + by)) // instant HUD feedback
         showHUD()
     }
 
     fun showHUD() { hudVisible = true; hudHideAt = now() + 4000 }
+
+    // MARK: Scrubbing (holding ◀ ▶, the Fire TV's swipe to scrub)
+    // Each repeat of a held key moves the target, faster the longer it's held
+    // (about a tenth of a film over 5 seconds of holding); letting go jumps
+    // there, Back cancels. No picture preview: a second player on the stream
+    // took the stick's only hardware decoder and froze the main picture while
+    // its sound played on (tried 2026-11-20 on a Fire TV Stick 4K Max).
+    var scrubTarget by mutableStateOf<Double?>(null); private set
+
+    fun scrub(direction: Int, repeat: Int) {
+        val d = playback.d
+        if (request.isLive || d <= 0 || web == null) return
+        val base = scrubTarget ?: playback.t
+        val step = maxOf(10.0, d / 300) * (1 + minOf(repeat, 40) / 8.0)
+        val next = (base + direction * step).coerceIn(0.0, maxOf(0.0, d - 1))
+        scrubTarget = next
+        hudVisible = true
+        hudHideAt = now() + 4000
+    }
+
+    fun commitScrub() {
+        val target = scrubTarget ?: return
+        endScrub()
+        seek(target - playback.t)
+    }
+
+    fun endScrub() { scrubTarget = null }
+
+    // Captions turned on by skipping back, until the video passes this second.
+    private fun checkRewindCaptions(state: MediaState, w: Engine) {
+        val until = rewindCaptionsUntil ?: return
+        if (state.t >= until) { rewindCaptionsUntil = null; w.send(MediaCommand.TextTrack(-1)) }
+    }
+
+    // The previous / next game that's live now, in the Sports page's order.
+    private fun flipLive(step: Int) {
+        val current = request.game ?: return
+        AppModel.scope.launch {
+            val live = runCatching { SportsFeed.recent() }.getOrDefault(emptyList()).filter { it.isLive && !it.is247 }
+            if (live.size < 2) { notice = "No other game is live right now."; showHUD(); return@launch }
+            val index = live.indexOfFirst { it.id == current.id }
+            val next = live[Math.floorMod((if (index < 0) 0 else index) + step, live.size)]
+            notice = "Switching to ${next.title}…"
+            showHUD()
+            switchToLive(next)
+        }
+    }
 
     // Switch this player to a live game.
     suspend fun switchToLive(game: SportGame) {
@@ -494,15 +609,14 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
     // is playing it keeps playing: the new server loads hidden (a warm race)
     // and takes over at the current second once it plays; if it can't, you
     // stay where you were.
-    private var switching: StreamRace? = null
 
-    fun choose(next: StreamServer) {
+    fun choose(next: StreamServer, force: Boolean = false) {
         saveProgress(force = true)
         notice = null
         handPicked = true
         dropSwitch()
         // Already playing on it: nothing to do.
-        if (started && next == server && race?.winner != null) { notice = null; return }
+        if (!force && started && next == server && race?.winner != null) { notice = null; return }
         if (!started || race?.winner == null) {
             if (playback.t > 5 && !request.isLive) request = request.copy(startAt = playback.t)
             startRace(listOf(next))
@@ -544,6 +658,7 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
         autoAdvances = if (automatic) autoAdvances + 1 else 0
         skippedIntro = false; markedWatched = false; showSkipIntro = false; subsNoticeShown = false
         request = request.copy(season = season, episode = episode, startAt = null)
+        refreshNext()
         dropSwitch()
         upNextCountdown = null
         openedAt = now(); recoveries = 0; handPicked = false; raced.clear()
@@ -575,7 +690,7 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
     }
 
     private fun checkSubtitlesAvailable(state: MediaState) {
-        val wanted = PlaybackPrefs.subtitle
+        val wanted = subtitleLanguage
         val original = originalLanguage
         if (!started || request.isLive || wanted == "off" || state.text.isNotEmpty() || usingExternalSubtitles || externalLoading ||
             original == null || original.startsWith(wanted)) { noSubsSince = null; return }
@@ -641,14 +756,16 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
 
     private fun apply(state: MediaState, w: Engine) {
         playback = state
+        checkRewindCaptions(state, w)
+        NowPlaying.update(this, state)
         // A shift left alone for 20s of playing is the viewer's answer: shared.
         syncKey?.let { if (syncPending && !state.paused && now() - offsetChangedAt > 20_000) { syncPending = false; SubtitleSync.report(it, subtitleOffset) } }
         watchClock(state)
         watchBuffer(state)
-        // The TV follows the video's frame rate (native player only).
-        if (started && !displayMatched && state.native && state.fps > 0f) { displayMatched = true; DisplayMatch.request(state.fps) }
+        // The TV follows a film's frame rate (native player, opt-in; see DisplayMatch).
+        if (started && !displayMatched && state.native && state.fps > 0f) { displayMatched = true; DisplayMatch.request(state.fps, request.isLive) }
         val exp = expected
-        if (started && exp != null && ExpectedRuntime.isWrong(state.d, exp)) { expected = null; recover("had the wrong video"); return }
+        if (started && exp != null && ExpectedRuntime.isWrong(state.d, exp, ExpectedRuntime.isEstimate(request))) { expected = null; recover("had the wrong video"); return }
         if (state.audio != audioTracks) audioTracks = state.audio
         // One entry per label (VidRift lists ~150 tracks, many repeats).
         val best = LinkedHashMap<String, MediaTrack>()
@@ -722,18 +839,21 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
 
     // MARK: Up Next
 
-    val nextEpisode: Pair<Int, Int>?
-        get() {
-            if (!isEpisode) return null
-            val s = request.season ?: return null
-            val e = request.episode ?: return null
-            val count = request.seasons.firstOrNull { it.seasonNumber == s }?.episodeCount
-            if (count != null && e < count) return s to e + 1
-            if (request.seasons.any { it.seasonNumber == s + 1 && (it.episodeCount ?: 0) > 0 }) return s + 1 to 1
-            return null
+    // The episode after this one, from the season's own list (EpisodeNumbers):
+    // worked out when the episode or the season list changes.
+    private fun refreshNext() {
+        val req = request
+        nextEpisode = null
+        val s = req.season ?: return
+        val e = req.episode ?: return
+        val tmdbId = req.title.tmdbId ?: return
+        if (!isEpisode) return
+        AppModel.scope.launch {
+            val next = com.binge.tv.data.EpisodeNumbers.next(tmdbId, s, e, req.seasons)
+            if (req.key == request.key && req.seasons == request.seasons) nextEpisode = next?.let { it.season to it.episode }
         }
+    }
 
-    private var lastCountdownTick = 0L
 
     private fun handleUpNext(state: MediaState) {
         val next = nextEpisode ?: return
@@ -783,11 +903,6 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
     // the next-best server loads silently at this second and takes over the
     // moment the picture stops. Closed again after a minute of full buffer.
     // One page at most, and only with room (a stick's memory is short).
-    private var backup: StreamRace? = null
-    private val aheadSamples = ArrayDeque<Pair<Long, Double>>()
-    private var backupStartedAt = 0L
-    private var smoothSince: Long? = null
-    private var displayMatched = false
 
     val backupStatus: String? get() {
         val b = backup ?: return null
@@ -823,7 +938,7 @@ class PlayerModel(private val context: Context, initial: PlayRequest) {
     private fun startBackup() {
         val current = server
         val others = servers.filter { it != current && it.id !in (race?.rejected ?: emptySet()) }
-        if (others.isEmpty() || WebEngine.live + NativeEngine.live >= 3) return
+        if (others.isEmpty() || WebEngine.live + NativeEngine.live >= 3 || MemoryGuard.tight()) return
         val held = request.copy(startAt = playback.t + 2)
         val next = StreamRace(context, held, others.take(1), StreamRace.Mode.WARM)
         next.expectedDuration = expected

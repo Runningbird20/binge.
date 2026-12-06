@@ -27,8 +27,8 @@
   object-position: center 25%;
   opacity: 0.38;
   z-index: -2;
-  -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.4) 65%, transparent 90%);
-  mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.4) 65%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.82) 55.35%, rgba(0, 0, 0, 0.54) 75.7%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.82) 55.35%, rgba(0, 0, 0, 0.54) 75.7%, transparent 90%);
 }
 
 .pf-hero-scrim {
@@ -36,10 +36,10 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(0deg, var(--exp-bg-0) 0%, rgba(11, 13, 18, 0.55) 55%, rgba(11, 13, 18, 0.3) 100%),
-    linear-gradient(90deg, rgba(11, 13, 18, 0.85) 0%, rgba(11, 13, 18, 0) 70%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 90%);
-  mask-image: linear-gradient(to bottom, #000 35%, transparent 90%);
+    linear-gradient(0deg, var(--exp-bg-0) 0%, rgba(11, 13, 18, 0.874) 37%, rgba(11, 13, 18, 0.678) 74%, rgba(11, 13, 18, 0.3) 100%),
+    linear-gradient(90deg, rgba(11, 13, 18, 0.85) 0%, rgba(11, 13, 18, 0.697) 25.9%, rgba(11, 13, 18, 0.459) 51.8%, rgba(11, 13, 18, 0) 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.82) 55.35%, rgba(0, 0, 0, 0.54) 75.7%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.82) 55.35%, rgba(0, 0, 0, 0.54) 75.7%, transparent 90%);
 }
 
 .pf-hero-main { display: flex; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
@@ -94,18 +94,9 @@
 
 .pf-taste-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--exp-text-faint); margin-right: 0.3rem; }
 
-/* Bottom row of the hero: taste chips on the left, "Download my data" at the
-   bottom right (it wraps onto its own line, still right-aligned, on phones). */
+/* Bottom row of the hero: the taste chips. */
 
 .pf-hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; }
-
-.pf-download { margin-left: auto; margin-top: 1.1rem; display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
-
-.pf-download .pf-action-link:disabled { opacity: 0.7; cursor: progress; }
-
-.pf-download-note { margin: 0; max-width: 34ch; text-align: right; font-size: 0.85rem; color: var(--exp-text-dim); }
-
-.pf-download-note.is-error { color: #f08080; }
 
 .pf-section { padding-top: 1.75rem; }
 
@@ -185,7 +176,7 @@
 /* Profile picker ("Who's watching?") */
 
 .profile-picker-overlay.profile-picker-overlay {
-  background: radial-gradient(55% 60% at 50% 45%, rgba(11, 13, 18, 0.82) 0%, rgba(11, 13, 18, 0.96) 100%);
+  background: radial-gradient(55% 60% at 50% 45%, rgba(11, 13, 18, 0.82) 0%, rgba(11, 13, 18, 0.896) 26%, rgba(11, 13, 18, 0.935) 63%, rgba(11, 13, 18, 0.96) 100%);
 }
 
 .profile-picker-title.profile-picker-title {
@@ -269,10 +260,10 @@
   gap: 0.5rem;
   margin-top: 2.5rem;
   padding: 0.7rem 1.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font: inherit;
   font-size: 0.98rem;
   font-weight: 600;
@@ -280,13 +271,11 @@
   transition: background 0.15s, border-color 0.15s;
 }
 
-.profile-picker-manage:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+.profile-picker-manage:hover { border-color: var(--btn-border-color-hover); background: var(--btn-bg-hover); color: var(--btn-text-hover); }
 
-.profile-picker-manage--done,
-.profile-picker-manage--done:hover { background: #fff; border-color: #fff; color: #0b0d12; }
+.profile-picker-manage--done { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-text); }
 
-/* Profile dialogs (edit, delete): action buttons are pills, like the
-   Manage Profiles / Done pill behind them. */
+.profile-picker-manage--done:hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); color: var(--btn-primary-text); }
 
 /* Edit Profile page (/profiles/:id/edit) */
 
@@ -348,7 +337,7 @@
 
 .edit-profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
 
-.edit-profile-pill.edit-profile-pill { border-radius: 999px; padding: 0 1.6rem; min-height: 46px; }
+.edit-profile-pill.edit-profile-pill { padding: 0 1.6rem; min-height: 46px; }
 
 .edit-profile-cancel.edit-profile-cancel { margin-top: 0; min-height: 46px; padding: 0 1.4rem; text-decoration: none; }
 
@@ -358,9 +347,6 @@
   .edit-profile-identity { flex-direction: column; align-items: center; }
   .edit-profile-delete { margin-left: 0; }
 }
-
-.profile-delete-card .btn-primary,
-.profile-delete-card .btn-danger { border-radius: 999px; padding-left: 1.4rem; padding-right: 1.4rem; }
 
 /* ── Watch history ───────────────────────────────────────────── */
 
@@ -376,20 +362,20 @@
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--btn-icon-radius);
   background: transparent;
-  color: var(--exp-text-dim);
+  color: var(--btn-quiet-text);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
 
-.pf-icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.pf-icon-btn:hover { background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
 
-.pf-icon-btn--danger:hover { background: rgba(229, 72, 77, 0.16); color: #ff8589; }
+.pf-icon-btn--danger:hover { background: var(--btn-danger-bg); color: var(--btn-danger-text-hover); }
 
-.pf-icon-btn:focus-visible { outline: none; box-shadow: var(--st-focus); color: #fff; }
+.pf-icon-btn:focus-visible { outline: none; box-shadow: var(--st-focus); color: var(--btn-text-hover); }
 
-.pf-icon-btn:disabled { opacity: 0.4; cursor: default; background: transparent; }
+.pf-icon-btn:disabled { opacity: var(--btn-disabled-opacity); cursor: default; background: transparent; }
 
 /* ── Your fantasy teams (FantasyBoard.js, Sports page) ───────────────────
    One card per tracked ESPN team: logo, name, league · record · seed, this
@@ -419,8 +405,8 @@
   color: #fff;
   /* The site's blue fade (same tones as the empty Home hero). */
   background:
-    radial-gradient(80% 70% at 50% 0%, rgba(80, 98, 140, 0.35) 0%, rgba(11, 13, 18, 0) 65%),
-    linear-gradient(170deg, #1a2030 0%, #0b0d12 75%);
+    radial-gradient(80% 70% at 50% 0%, rgba(80, 98, 140, 0.35) 0%, rgba(80, 98, 140, 0.287) 24.05%, rgba(80, 98, 140, 0.189) 48.1%, rgba(11, 13, 18, 0) 65%),
+    linear-gradient(170deg, #1a2030 0%, #121620 19.5%, #0e1017 47.25%, #0b0d12 75%);
 }
 
 .profile-lock-close {
@@ -433,13 +419,13 @@
   width: 48px;
   height: 48px;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--btn-icon-radius);
   background: transparent;
-  color: #fff;
+  color: var(--btn-text);
   cursor: pointer;
 }
 
-.profile-lock-close:hover { background: rgba(255, 255, 255, 0.08); }
+.profile-lock-close:hover { background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
 
 .profile-lock-status {
   margin: 0 0 1.1rem;
@@ -469,7 +455,7 @@
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 10px;
-  background: linear-gradient(180deg, #151a26 0%, #0d1018 100%);
+  background: linear-gradient(180deg, #151a26 0%, #11151e 26%, #0e121b 63%, #0d1018 100%);
   color: #fff;
   caret-color: #fff;
   font-size: 1.9rem;

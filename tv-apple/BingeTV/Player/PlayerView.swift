@@ -384,6 +384,7 @@ private struct UpNextCard: View {
 private enum Pane: String {
     case menu = "Options", audio = "Audio", subtitles = "Subtitles", timing = "Subtitle timing", server = "Server"
     case picture = "Picture", quality = "Quality", sleep = "Sleep timer", episodes = "Episodes", info = "Playback info"
+    case version = "Sub or dub"
 }
 
 private struct PlayerPanel: View {
@@ -458,6 +459,7 @@ private struct PlayerPanel: View {
         case .episodes: return "e\(model.request.episode ?? 1)"
         case .info: return "info-done"
         case .timing: return "earlier"
+        case .version: return "k\(model.animeTrack)"
         }
     }
 
@@ -478,6 +480,9 @@ private struct PlayerPanel: View {
             rows.append((.timing, "Subtitle timing", model.subtitleOffset == 0 ? "As the file has them" : String(format: "%.1fs %@", abs(model.subtitleOffset), model.subtitleOffset > 0 ? "later" : "earlier")))
         }
         rows.append((.server, model.request.isLive ? "Stream" : "Server", model.server?.name ?? "Choosing…"))
+        if model.animeServer != nil {
+            rows.append((.version, "Sub or dub", model.animeTrack == "dub" ? "Dub · English audio" : "Sub · Japanese audio"))
+        }
         rows.append((.picture, "Picture", model.fillScreen ? "Fill screen" : "Server's layout"))
         rows.append((.quality, "Quality", QualityPreference.current.label))
         rows.append((.sleep, "Sleep timer", model.sleep.rawValue))
@@ -555,6 +560,12 @@ private struct PlayerPanel: View {
                 SideRow(label: server.name, selected: server == model.server) { model.choose(server); close() }
                     .focused($focus, equals: "v\(server.id)")
             }
+        case .version:
+            ForEach([("sub", "Sub · Japanese audio, English subtitles"), ("dub", "Dub · English audio")], id: \.0) { value, label in
+                SideRow(label: label, selected: model.animeTrack == value) { model.chooseAnimeTrack(value); close() }
+                    .focused($focus, equals: "k\(value)")
+            }
+            note("Plays on AniXo, and is remembered for \(model.request.title.name). The default for every show is in Settings › Anime on the website.")
         case .picture:
             SideRow(label: "Fill screen", selected: model.fillScreen) { model.fillScreen = true; close() }.focused($focus, equals: "fill")
             SideRow(label: "Server's layout", selected: !model.fillScreen) { model.fillScreen = false; close() }.focused($focus, equals: "layout")

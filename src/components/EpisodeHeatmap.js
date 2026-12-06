@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { tmdbGet } from '../utils/tmdb';
 import HScroll from './HScroll';
+import SlidingTabs from './SlidingTabs';
 
 // Every episode of a show as one grid — seasons across, episodes down —
 // colored by rating, so a weak season, the best episodes and "is it worth
@@ -200,13 +201,13 @@ export default function EpisodeHeatmap({ tmdbId, seasons, onPlay }) {
       <div className="td-section-head">
         <h3>Episode ratings</h3>
         {imdbData && (
-          <div className="hm-source" role="radiogroup" aria-label="Rating source">
+          <SlidingTabs className="st-tabs st-tabs--sm" role="radiogroup" aria-label="Rating source">
             {['imdb', 'tmdb'].map((value) => (
-              <button key={value} type="button" role="radio" aria-checked={source === value} className={source === value ? 'active' : ''} onClick={() => setSource(value)}>
+              <button key={value} type="button" role="radio" aria-checked={source === value} className={`st-tab${source === value ? ' active' : ''}`} onClick={() => setSource(value)}>
                 {value === 'imdb' ? 'IMDb' : 'TMDB'}
               </button>
             ))}
-          </div>
+          </SlidingTabs>
         )}
       </div>
       <p className="hm-summary">

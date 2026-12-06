@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Play } from '@phosphor-icons/react';
 import { formatReleaseDay } from '../utils/releaseWindow';
-import { languageName } from '../utils/tmdb';
 import { posterSrc, posterSrcSet } from '../utils/imageQuality';
 import HoverPreview from './HoverPreview';
 import { useCachedImdb } from './OutsideRatings';
@@ -35,9 +34,9 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
   const rawPoster = item.poster_url || item.cover_url || item.image_url || item.posterUrl;
   const poster = posterSrc(rawPoster);
   const posterSet = posterSrcSet(rawPoster);
+  const hasArt = Boolean(poster) && !imgError;
   const year = item.year || (item.release_date ? String(item.release_date).slice(0, 4) : '');
   const genre = primaryGenre(item);
-  const language = item.original_language && item.original_language !== 'en' ? languageName(item.original_language) : '';
   const comingSoon = Boolean(item._comingSoon);
   const imdb = useCachedImdb(item);
 
@@ -86,16 +85,16 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
       state={state}
       replace={replace || undefined}
       className={`st-card${rank ? ' st-card--ranked' : ''}`}
-      title={item._reason || item.title}
+      title={item.title}
       aria-label={`${playNow ? 'Play ' : ''}${item.title}${year ? ` (${year})` : ''}${item._subtitle && playNow ? `, ${item._subtitle}` : ''}${comingSoon ? ', coming soon' : ''}`}
     >
       {rank && <span className="st-card-rank" aria-hidden="true">{rank}</span>}
       <div className="st-card-poster">
-        {poster && !imgError ? (
+        {hasArt ? (
           <img
             src={poster}
             srcSet={posterSet}
-            sizes="(max-width: 768px) 34vw, 200px"
+            sizes="(max-width: 768px) 40vw, 240px"
             alt=""
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
@@ -104,7 +103,7 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="st-card-placeholder"><span>{item.title?.charAt(0)}</span></div>
+          <div className="st-card-placeholder"><span>{item.title}</span></div>
         )}
         {item._badge && <span className="st-badge st-badge--new">{item._badge}</span>}
         {imdb != null && !rank && <span className="st-card-imdb" title={`IMDb ${imdb.toFixed(1)}`}><b>IMDb</b>{imdb.toFixed(1)}</span>}
@@ -115,19 +114,20 @@ export default function TitleCard({ item, priority = false, rank = null, showMat
         ) : null}
         {playNow && <span className="st-card-playnow" aria-hidden="true"><Play size={22} weight="fill" /></span>}
         <div className="st-card-hover" aria-hidden="true">
+          {/* The title (cards print none under the poster; without art the
+              placeholder shows it), the match score, then the year and genre
+              as one unit, so they never split across lines (they wrap under
+              the score together). */}
+          {hasArt && <p className="st-card-hover-title">{item.title}</p>}
           <div className="st-card-hover-meta">
             {showMatch && item._match && <span className="st-match">{item._match}% match</span>}
-            {year && <span>{year}</span>}
-            {genre && <span>{genre}</span>}
-            {language && <span>{language}</span>}
+            {(year || genre) && <span className="st-card-hover-facts">{[year, genre].filter(Boolean).join(' · ')}</span>}
           </div>
-          {item._reason && <p className="st-card-reason">{item._reason}</p>}
         </div>
         {item._progress != null && (
           <div className="st-card-progress" aria-hidden="true"><span style={{ width: `${Math.round(item._progress * 100)}%` }} /></div>
         )}
       </div>
-      <p className="st-card-title">{item.title}</p>
       {item._subtitle && <p className="st-card-sub">{item._subtitle}</p>}
       {item._note && <p className="st-card-note">{item._note}</p>}
     </Link>

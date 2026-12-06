@@ -60,10 +60,11 @@ The repo also owns the pipeline that fills the catalog tables (movies/tv_shows, 
   - `npm run import:language`, default `LANGUAGES=ml`. `:preview` is a TMDB-only dry run.
   - Runs monthly on the 1st (`sync-languages.yml`, `LANGUAGES=ml`).
   - Adds every title in the language from the last 3 years + 30 days ahead, plus the all-time popular ones, and re-fetches anything released in the last 120 days.
+  - **Malayalam is complete** (2026-11-19: `YEARS=120 POPULAR_PAGES=500` added 2,486 films and 7 series, every one TMDB has; 5,155 films). Run the same for another language to fill it.
 
 ## Repo layout
 
-- `src/` — the website: `pages/`, `components/` (the pieces of the bigger screens in subfolders: `player/` for the movie/TV player's hooks, `title/` for the title popup, `home/` for Home's cards, stats, Surprise me and its spotlight and Continue Watching hooks, `catalog/` for the Movies/Series grid, `sports/` for the Sports page), `hooks/`, `contexts/`, `utils/` (data access in `utils/data/`), stylesheets in `styles/` (imported once from `App.js`/`index.js`, see below).
+- `src/` — the website: `pages/`, `components/` (the pieces of the bigger screens in subfolders: `player/` for the movie/TV player's hooks, `title/` for the title popup, `home/` for Home's cards, stats, Surprise me and its spotlight and Continue Watching hooks, `catalog/` for the Movies/Series grid, `sports/` for the Sports page, `calendar/` for the Release Calendar), `hooks/`, `contexts/`, `utils/` (data access in `utils/data/`), stylesheets in `styles/` (imported once from `App.js`/`index.js`, see below).
 - `server/` + `api/` — the Express backend and its Vercel function entry points.
 - `scripts/` — catalog sync, checks and one-off migrations.
 - `supabase/` — accounts/user-data schema (`migrations/`, `repeatable_schema.sql`, `manual/`); `turso/schema.sql` — the media catalog schema.
@@ -140,7 +141,7 @@ Whether the **frontend** may fall through to Express is gated by `REACT_APP_ENAB
   - Approving emails a 14-day invite, `/signup?invite=…`, which opens the regular sign-up form for that address. The **server creates the account** (`POST /api/account/signup`, service role, email confirmed) and the page signs in; an uploaded avatar is saved after that, as before.
   - **Public sign-ups are off in Supabase** (Authentication → "Allow new users to sign up"), so `supabase.auth.signUp` from the browser no longer works. That also closes the hole where a raw sign-up could set `is_admin` metadata, which `handle_auth_user_changed` trusts. Admin → Users → New user goes through `POST /api/admin/users`.
   - **Email** is SMTP (`server/mailer.js`, `SMTP_*`). Without it nothing is sent: requests still list in Admin → Requests, and approving returns the invite link to pass on. Links use `SITE_URL` / Vercel's production domain, never the request's Origin.
-- **Password reset.** `/forgot-password` → email → `/reset-password` (`docs/password-reset.md`; the redirect URLs must be listed in Supabase).
+- **Password reset** (`docs/password-reset.md`). `/forgot-password` → `POST /api/account/password-reset` (`server/routes/passwordReset.js`): the service role makes the recovery token (`auth.admin.generateLink`, nothing sent) and `server/mailer.js` emails `/reset-password?token_hash=…&type=recovery`, which signs in with `verifyOtp`. Supabase's own sender only reaches the Supabase team's addresses. Same answer whether or not the account exists; one email a minute per account (`recovery_sent_at`). Without SMTP or the service role the route says `{ fallback: true }` and the page uses Supabase's `resetPasswordForEmail`, whose redirect URL must be listed in Supabase.
 - `src/contexts/AuthContext.js` wraps Supabase auth-state changes. It exposes `user` (with `isAdmin`/`isDev` resolved via `src/utils/userAccess.js`), `signIn`, `signUp`, `logout`, etc.
 - `src/components/ProtectedRoute.js` gates routes, and `allowedUserTypes` restricts them by role (see `/admin` in `src/App.js`).
 
@@ -158,10 +159,10 @@ Whether the **frontend** may fall through to Express is gated by `REACT_APP_ENAB
   - Catalog filters take `kidsSafe` = `false` or the level (`maturityRestriction(profile)`, `ratingsFor`).
   - Only Toddler/Kids get the kids-only rows (`isChildLevel`).
   - The website lets unrated Family/Animation/Kids titles through. The TV apps leave out every unrated title on a restricted level (see TV apps).
-  - **Every TMDB list goes through `resolveTmdbItems(…, { kidsSafe })`.** That covers browse rows, More Like This, search's "More like {title}", franchise lists, the calendar's Coming Soon row and person pages. A new call that shows titles must pass the level too; leaving it out shows everything.
+  - **Every TMDB list goes through `resolveTmdbItems(…, { kidsSafe })`.** That covers browse rows, More Like This, search's "More like {title}", franchise lists, the calendar's releases for everyone and person pages. A new call that shows titles must pass the level too; leaving it out shows everything.
   - **Website search applies them too** (2026-11-10): title and related matches through `filterSearchPayload` (`utils/searchMaturity.js`: ratings looked up by id, unrated left out, a failed lookup shows nothing); Ask binge. picks and person search pass `kidsSafe` to `resolveTmdbItems`.
 - **Profile settings** (`/settings`, `src/utils/profileSettings.js`):
-  - Autoplay next, previews, data saver, haptics and captions-first live in `account_profiles.settings` (jsonb) + localStorage.
+  - Autoplay next, previews, data saver, haptics, captions-first, spoiler-free episodes and the calendar view live in `account_profiles.settings` (jsonb) + localStorage. Components that must follow a change read them with `hooks/useProfileSetting`.
   - Audio/subtitle prefs live in `audio_pref`/`subtitle_pref`.
   - `AuthContext` hydrates both from the profile row on load. The row wins, because it's written on every change.
 
@@ -256,6 +257,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
 - **Release window** (`src/utils/releaseWindow.js`): released → shown; releasing within 30 days → shown with a "Coming Soon" badge; later → hidden. Apply it to any new browse surface.
   - **Dates for TMDB queries and the calendar are the viewer's local calendar date** (`todayIso`, `daysAgoIso`, `daysAheadIso`, `localIsoDate`). Never `toISOString().slice(0, 10)`: that's the UTC date, which made tonight's episodes vanish from the calendar from about 7pm Eastern and put tomorrow's movies in no row.
   - **Dates that move with the calendar are worked out when a row loads,** not when the module loads (a row's `fallback` and a kids row's params may be functions). A tab can stay open for days.
+  - **The title popup offers Play only once a title is out** (`titleRelease`): it judges with TMDB's own date from its details request, since many new series have no date in the catalog (which counted as released), and with TMDB's production status when neither has a date. Until then it shows "Coming {date}", with the year when it's past the 30-day window.
   - **A catalog lookup that fails is never remembered** (`catalogLookup`; `fetchCatalogByTmdbIds` rejects instead of answering "nothing found"). It once hid those titles from every TMDB row until a reload.
 - **Watched titles are never recommended** (`src/utils/watchedTitles.js`). Watched means rated, marked Watched/Watching, in Continue Watching, or any episode watched.
   - **Where they're left out:** every row and the spotlight on Movies/TV (`BrowseView`); Home's spotlight, Top Picks, Because you watched, Top 10, taste rows and New Movies; More Like This; search's "More like {title}"; Surprise me.
@@ -266,7 +268,16 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
   - **Logo headline.** The headline is the title's logo art (`fetchTitleLogo`, using the popup's own cached TMDB request, for the slide on screen and the next one). The text title shows if there's no logo or it takes over 0.9s.
   - **States and motion.** `items={null}` means loading (a placeholder, no empty-headline flash). It rotates every 35s, even during trailers, and swipes on phones.
   - **Home's spotlight** mixes picks with trending titles on every visit.
+  - **Its bottom melts into the page.** The art, trailer and scrim sit in `.st-hero-media`, which a mask fades out at the bottom, so whatever is behind the spotlight shows through. Never give the spotlight a solid background or a bottom scrim to a fixed colour: the page's background glows (lighter in the middle), so that left a dark band where the spotlight ended.
 - **Trailers** (`src/utils/trailers.js`): hover previews (`HoverPreview.js`: 900ms hover, fine pointers only, no reduced-motion/saveData) and the spotlight billboard use muted YouTube embeds with `pointer-events: none`. They're revealed only after the YouTube JS API reports "playing" + ~2s (`whenTrailerPlaying`); otherwise YouTube's start-up chrome shows.
+
+### Collections
+
+`/collections` (and a Collections tab on both TV apps): ready-made sets to scroll through instead of searching, 140 in 10 groups (Malayalam, Franchises, Holidays, Around the world, Top lists, Moods & themes, Studios, Directors, Stars, Decades).
+- **One list for every app:** `public/collections.json`, written by `scripts/generate-collections.js` (edit the script, then `node scripts/generate-collections.js public/collections.json`). The website (`utils/collections.js`), Apple TV (`Data/Collections.swift`) and Fire TV (`data/Collections.kt`), both fetching it from the site, read the same file, so a new set needs no app update.
+- **Always current:** every set is live TMDB queries, never a stored list. Sources are `discover` (params; `{today+30}`-style tokens are filled with the viewer's local date), `list`, `collection` (a franchise's TMDB collections, release order), `titles` and `person` (a director's credits, `minVotes` drops shorts). Titles go through `resolveTmdbItems` / `Catalog.match` like every row (release window, maturity level); `mature: true` sets are hidden on restricted profiles.
+- **Paging:** a set is a feed (`createCollectionFeed` / `CollectionFeed`) that loads the next pages as the grid's end comes near, reading on past pages with nothing on binge. Feeds are kept for the tab, so a card's first page is what the set opens with. `limit` caps a list (All-time top 100).
+- Ids were checked against TMDB when added (2026-11-19). Marvel is "Marvel Studios" (company 420, no animation, 80+ min, from 2008): TMDB has no MCU-only filter.
 
 ### Home
 
@@ -281,6 +292,10 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
   - The title comes from the profile's Top Picks / "Because you watched" rows, which `buildPersonalizedRows` has already filtered for maturity and the release window. Picks lean toward the top and skip Coming Soon titles, watched titles (`exclude`) and the last 6 surprises.
   - A profile with no history gets the spotlight's trending titles of that type. A type with nothing to offer loses its button.
   - Styled like the title popup's Trailer button (`st-btn td-resume-control td-play--compact`).
+  - **Watching together.** On an account with other profiles, the button first asks "Just you?" (`home/WatchingWith.js`, an `AskDialog`): "Just me" is the usual surprise; choosing other profiles ("Surprise Alex and me" / "Surprise all 3 of us") picks from `buildGroupPicks` (`personalization.js`). The choice is kept for the next surprise on that visit.
+    - **Picks.** Each chosen profile with a history brings its own candidates, and every candidate is scored with each profile's taste: the group score is the average less half the spread (`groupScore`), so what one would love and another dislike sinks. Anything any of them has watched (`fetchWatchedTitleKeys`) or hidden is left out. No reasons are attached ("Because you watched …" would tell one what another watched).
+    - **Rating.** The picks keep to the youngest viewer's rating, the strictest maturity level in the group (`strictestRestriction` in `kidsMode.js`), for movies and series alike; the dialog says whose rating when it's stricter than yours. Home's trending titles stand in when nobody has a history, but only if the group's level is yours (they were filtered for it).
+    - **Reading another profile.** The history reads (`fetchSupabaseRatings`, `fetchSupabaseWatchlist`, `fetchSupabaseContinueWatching`, `fetchEpisodeProgressCounts`, `fetchHiddenRecommendations`, `fetchWatchedTitleKeys`) take an optional `profile: { id, ownsLegacy }`; without it they read the active profile, as everywhere else. `ownsLegacy` is the default-profile rule of `scopeToProfile`.
 - **Sent to you** — the household queue (`profile_shares`; RLS requires both profiles to belong to the account). Sent with `SendToProfileButton` on the title popup (`utils/profileShares.js`); the TV apps have "Send to…" and the same row.
 
 ### Title popup (movies, series)
@@ -299,6 +314,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
   - When a title lists only a variant, the plain service's logo is fetched from TMDB's movie + TV provider lists. Paramount+ has no plain TMDB entry in the US, so its mark comes from `utils/brandMarks.js`.
   - See *Where-to-watch logos* below for how the logos are drawn.
 - **Cast row** (`CastRow`, heading "Cast"): director/creators first, then the cast, with ‹ › to scroll. Each photo links to `/person/:id` (see People). It replaced the Cast/Director lines in the facts list.
+- **Episode numbers.** TMDB numbers some shows' episodes from the start of the series (One Piece's season 22 is 1089–1155), and the servers take those numbers. So the next episode comes from the season's own list, never "+1", and a number that isn't in its season but fits its place (the 40th, a row saved by position) is played as that place (`realEpisodeNumber`/`followingInSeason` in `utils/episodeMarking.js`, `EpisodeOrder` on Apple TV, `EpisodeNumbers` on Fire TV). "Season 22, episode 40" used to play an episode from 1999. "Watched up to here" on such a show marks every earlier season's real episodes from their own lists (`episodesUpToNumbered`, `EpisodeOrder.upTo`, `EpisodeNumbers.upTo`); a normal show keeps counting, with no extra requests.
 - **Episodes** (`EpisodeList`):
   - **Marking by hand** (logic in `utils/episodeMarking.js`).
     - **Controls.** "Mark season watched" sits left of the season picker and toggles off when the season is done. A check per episode means "Watched up to here" (earlier seasons too); on a watched episode it unmarks just that one.
@@ -306,6 +322,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
     - **Resume point.** When marking catches you up past the resume point, Continue Watching + the library row move to the next aired episode.
     - **Undo.** Every change shows a note with Undo, which restores the resume point and the original watch times.
     - **Timing.** Marking waits for the episode progress to load (`progressLoaded`).
+  - **Spoiler-free episodes** (Settings › Browsing, off by default; `utils/spoilers.js`). An episode past the profile's progress (the later of its furthest watched episode and the resume point; a show not started has none) gets a blurred still and "Summary hidden", until the eye button on its picture shows them (and hides them again). Showing animates: the picture eases out of its blur (a transition on the still) and the summary fades up (`td-episode-overview--revealed`); reduced motion ends both at once. The eye sits in `td-episode-overlay`, a click-through layer over the row with the row's own grid columns (a button can't hold another), so keep the two grids in step. Watched episodes and those behind the progress show as usual. The player's Up Next card blurs the next episode's still too. Episode titles stay.
   - **Previously on…** — Resume on a show after ≥14 days away first shows the last 3 TMDB episode summaries.
   - **Episode heatmap** (`EpisodeHeatmap`): all seasons via one TMDB call per 20 seasons (`append_to_response=season/N`), plus IMDb episode ratings via `/api/extras/episodes` (cached in `episode_ratings_cache`) when OMDb is configured.
 - **Franchise order** (`utils/franchises.js`, `FranchiseOrder`):
@@ -319,7 +336,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
   - OMDb (IMDb/RT/Metacritic) is looked up server-side and cached in `title_ratings` (shared; public read).
   - Cards only read that cache, in batches (`useCachedImdb`). Never spend OMDb quota per card.
   - Needs `OMDB_API_KEY`; falls back to the TMDB score.
-- **Remind me** (`RemindButton`) and **Send to profile** (`SendToProfileButton`) sit with the actions.
+- **The alerts bell** (`AlertsBell`, series only) and **Send to profile** (`SendToProfileButton`) sit with the actions. Movies have no bell, by decision.
 - Image sizing goes through `src/utils/imageQuality.js` (TMDB srcsets).
 
 ### Where-to-watch logos
@@ -349,6 +366,7 @@ The logos are TMDB's app tiles with the tile removed in a canvas (`utils/provide
   - most widely known first.
 
   A credit listed as a TV "Director" isn't a creator credit.
+- **"Where you've seen {name}"**: the person page's first row, the titles of theirs this profile has watched (`onlyWatched` in `utils/watchedTitles.js` over `fetchPerson`'s `work`, best known first, so only `workCredits` count). It's on the person page only, by decision: the title popup's Cast row doesn't say where you've seen someone.
 
 ### Search
 
@@ -377,6 +395,7 @@ The logos are TMDB's app tiles with the tile removed in a canvas (`utils/provide
 ### Library, ratings & stats
 
 - **A rated title counts as watched** and belongs in "Ratings & Reviews", **not** the watchlist/library. `saveSupabaseRating` (`src/utils/data/library.js`) deletes the matching watchlist row after saving a rating. That delete is best-effort: if it fails, the save must still succeed.
+- **Starting a title puts it on the list as Watching** (`markStartedWatching` in `data/library.js`, called by the player's `usePositionSync` once per title, when Continue Watching is first written: after the player has stayed open `CONTINUE_WATCHING_DELAY_SECONDS`). Not on the list: added as Watching (a series with its episode). Plan to Watch: moved to Watching. Already Watching or Watched, or rated: left alone (a rewatch doesn't undo Watched; a rated title stays in Ratings & Reviews). It announces `binge:historyChanged` only when it changed something, which also reloads the title popup's own list entry (`MediaOverlay`). Movies have the Watching status too (`getStatusOptions`). The TV apps do the same (`AppModel.markStartedWatching`, see `docs/tv-apps.md`).
 - **The Profile page has three tabs:**
   - **My List** — still to watch, or in progress.
   - **Watched** — finished (`watched`) but not rated, newest first (`isFinished` / `splitFinished` in `libraryStats.js`). Rating a watched title moves it on to Ratings & Reviews.
@@ -393,7 +412,7 @@ The logos are TMDB's app tiles with the tile removed in a canvas (`utils/provide
   - **Reloads.** Pages leave out items whose removal is still pending (`isRemovalPending`).
   - History removes for the profile it was removed from.
 - **History** (`/history`): remove from history (deletes continue_watching + episode_progress), and hide from recommendations (`recommendation_hidden`, honored by `personalization.js`).
-- **Download my data** (Profile page, bottom right of the hero: `DownloadDataButton` → `src/utils/dataExport.js`):
+- **Download my data** (Settings › Your history, under Import: `DownloadDataButton` → `src/utils/dataExport.js`):
   - **Contents.** The active profile's ratings (stars + categories), My List, watch history and episode progress, as a zip.
   - **Files.** `binge-data.json` (`format: "binge-export"`) plus `letterboxd/{ratings,watched,watchlist}.csv`: films only, Letterboxd's columns + `tmdbID`, half stars, also importable into Letterboxd.
   - **Reading.** Reads page through Supabase's 1000-row limit and enrich titles in batches of 400.
@@ -413,13 +432,30 @@ The logos are TMDB's app tiles with the tile removed in a canvas (`utils/provide
   2. community reports in `stream_reports`, aggregated by the `stream_report_summary` RPC;
   3. the default order.
 
-  Server health (see Admin) and the admin's on/off switches also apply.
+  Server health (see Admin) and the admin's on/off switches also apply. So does **language coverage** (`LANGUAGE_COVERAGE` in `streamPreferences.js`, measured 2026-11-19): a server that misses most titles in the title's original language ranks lower (Vidy and VixSrc had none of 10 Malayalam films), one that has nearly all a little higher. Re-measure when servers change.
 - **Code layout.** `EmbedPlayer.js` is wiring only. The logic is hooks in `src/components/player/` (`useServerChoice`, `useFailover`, `usePlaybackMessages`, `useUpNext`, `useIntroMarkers`, `usePositionSync`…) and the layouts `MobilePlayer`/`DesktopPlayer`. Behaviour is pinned by `EmbedPlayer.test.js` snapshots.
 - **Reports and prefs.** It auto-reports "works" after 60s on a server and asks once "Hearing Korean audio?". The Servers panel (`PlaybackOptions.js`) switches server without leaving the video; audio and subtitle languages are set in Settings (the ranking follows them). It's called Servers, not "Audio & Subtitles", because most servers have their own menu by that name inside the video. The subtitle language is passed to servers that support it (`subtitles: true`, only where that's documented).
+- **Anime: AniXo, sub or dub** (2026-11-25). For anime, the player adds **AniXo** (`anixo` in `embedServers.js`, `anime: true`), which plays by AniList id (`anixo.buzz/embed/ani/{anilistId}/{episode}/{sub|dub}`), and ranks it first unless another server last worked for the title. The website, Apple TV and Fire TV all have it.
+  - **Which AniList episode.** `public/anime-map.json` (`node scripts/generate-anime-map.js public/anime-map.json`, from Fribb's anime-lists) maps TMDB ids, seasons and episode offsets to AniList entries; `utils/animeMap.js` / `player/useAnimeMatch.js` (Fire TV `data/AnimeMap.kt`). A season split over AniList entries (Frieren's season 1 holds three) is matched by offset; One Piece's series-wide entry keeps TMDB's series-wide numbers. Regenerate it now and then for new shows.
+  - **Sub or dub.** The profile's default is Settings › Anime (`settings.animeTrack`, synced, so the TV reads it too); switching in the player's Servers panel (Sub / Dub) or the TV's "Sub or dub" row reloads the episode in the other version from the same second and is remembered for that show (localStorage / Fire TV Prefs).
+  - **No hard sub.** AniXo relays megaplay.buzz / anikototv and has no burned-in version. ani.pm has sub, dub and hard sub but was left out by decision: it opens an ad tab on a click (at most every 5 minutes) and can't be sandboxed. Of the 13 anime sites checked (2026-11-25), only these two had an embeddable player.
+  - AniXo refuses the sandbox, reports `{ source: 'jwplayer', event: 'timeupdate', currentTime, duration }` (and play/pause/ended), and takes `t=`.
+  - **On the TVs** (Fire TV `data/AnimeMap.kt`, Apple TV `Data/AnimeMap.swift`; both read the same map): AniXo leads the race, a "Sub or dub" row in the player's options switches version. On Apple TV it plays through native HLS (1080p in the simulator, 2026-11-30); the race waits up to 5s for it when another server plays first, and Best quality never swaps it for a "sharper" server, which wouldn't be the version picked.
+- **Captions for titles in another language** (`utils/foreignCaptions.js`; a Malayalam film for an English viewer, 2026-11-19). When a title's original language isn't the profile's subtitle language:
+  - **VidLink** gets binge.'s own OpenSubtitles file through its documented `sub_file` + `sub_label` (`/api/extras/subtitles?…&format=vtt`, the file itself with `Access-Control-Allow-Origin: *`, cached once for everyone in `subtitle_cache`).
+  - **VidRift** starts with subtitles off; `player/useVidriftCaptions.js` reads its track list from `vidrift:state` and switches it on with `vidrift:set { subtitle }`, re-sent until it sticks (a set before the video is ready is dropped). It stops once captions are on and never turns them back on after the viewer turns them off.
+  - **CineSrc** takes the language in its URL, as before. VidSpark and VidCore find subtitles themselves (OpenSubtitles) and remember the viewer's choice.
+  - Same-language titles are left alone: OpenSubtitles allows a few downloads a day.
+  - Measured on 10 Malayalam films (1989–2025): every one has human-made English subtitles on OpenSubtitles (1–9 files each, none machine-translated).
 - **Failover.**
   - Servers that post playback messages to the parent (`events: true`: vidsrc.ru/.su `MEDIA_DATA`, VidLink/Videasy/VixSrc `PLAYER_EVENT`, VidSpark's `source: 'vidspark-player'`) are confirmed working by real playback rather than a timer.
   - Server catalogs differ per title: a server can load fine but not have that episode, identical on the provider's own site. So if an automatically chosen `events` server reports no playback time within `FAILOVER_SECONDS`, it's marked dead for that title and the next ranked server loads, with a notice and a "try it anyway" undo.
   - **Wrong video.** `utils/runtimeCheck.js` compares the stream's length with TMDB's runtime. Off by more than max(4 min, 20%) counts as the wrong title, and the player fails over (event servers only).
+    - **Judged once, when settled** (`createRuntimeWatch`, 2026-11-19, after false alarms): after 30s of playback and the same length 10s apart, so a pre-roll's or a part-loaded stream's length doesn't count.
+    - **A guessed runtime** (an episode TMDB has no runtime for, so the season's typical one) only catches a video under half or over 1.8× its length, so a long finale passes.
+    - **Two servers with the same "wrong" length** (within 3% or a minute) are both right and TMDB is off: the player stays (`lengthsAgree`, as the Apple TV app's `ExpectedRuntime.agree`).
+    - The notice says what it measured ("15 min long; this episode runs 45 min").
+    - The TV apps read the real video's length (more reliable than messages) and use the same guessed-runtime ratio and agreement check (`ExpectedRuntime`).
   - **Manually picked servers are never skipped.**
   - **VidSpark never starts by itself.** `handleFrameLoad` sends it `{ action: 'play' }` until that load reports play or pause. Some of its episodes still wait for a real click, so it ranks below the servers that autoplay: an automatically chosen one only gets `FAILOVER_SECONDS`.
 - **Buffering** can't be controlled inside a cross-origin player, so it's handled around it.
@@ -468,24 +504,38 @@ The website can only learn and use markers on `PAUSE_AWARE` servers, and can onl
 
 ### Reminders, alerts & calendar
 
-- **New-episode alerts** (`sendNewEpisodeAlerts`, a daily Vercel cron at `GET /api/cron/new-episodes` in `server/routes/cron.js`):
-  - **For every profile**, notifications on or not. Each show on a profile's list (unless finished) or in its Continue Watching with an episode aired in the last 2 days goes into that profile's notification inbox. A row saved without a profile counts as the default profile's.
+- **New-episode and new-season alerts** (`sendNewEpisodeAlerts`, a daily Vercel cron at `GET /api/cron/new-episodes` in `server/routes/cron.js`):
+  - **Who follows a show** (`showFollowers`): a profile with it on its list (unless finished) or in its Continue Watching, unless the profile turned the bell off for it; or any profile that turned the bell on for it (`show_alerts`, migration `20261118150000_show_alerts.sql`, NOT applied yet). A row saved without a profile counts as the default profile's.
+  - **For every follower**, notifications on or not, into its notification inbox: an episode aired in the last 2 days, and a newly announced season. A season is "announced" when the highest season TMDB lists (specials aside) goes up since the last run (`show_seasons_seen`, server only; a show seen for the first time is only recorded). It reads "New season: Severance" / "Season 4 starts March 4, 2027." (or "is confirmed. No date yet." / "is out now."), inbox kind `episode`. Each show's TMDB details are fetched once per run.
   - **Push.** Web Push (`push_subscriptions`) goes to the devices of those profiles; a device saved without a profile counts as the default profile's. The `push`/`notificationclick` handlers are in `public/sw.js`. iPhones need the site installed to the Home Screen.
-  - **Once per account.** `push_notified` claims each episode before anything is sent, so a re-run never repeats it.
+  - **Once per account.** `push_notified` claims each episode (`S2E5`) and each announced season (`announce:S3`) before anything is sent, so a re-run never repeats one.
   - **Needs** `CRON_SECRET`, the service-role key and `TMDB_API_KEY`. `VAPID_*` is needed only for the push part.
-- **Reminders** (`watch_reminders`, `src/utils/reminders.js`, `RemindButton`, `ReminderWatcher`):
-  - Delivered in the app when due, and by push via `GET /api/cron/reminders`.
+- **The bell on a series** (`AlertsBell` in the title popup, `utils/showAlerts.js`) is one tap, no menu: the switch for new-episode and new-season alerts (`aria-pressed`, rings while on, and the icon swings each time it's turned on: `td-bell--ring` in `title.css`). It's on already for a show the profile follows (list or Continue Watching); tapping it off saves a mute, tapping it on follows any show (`show_alerts`, one row per profile and show), and the daily job above applies the same rule. The website sets no "remind me to watch" reminders any more, for movies or series, by decision; movies have no bell.
+- **Reminders** (`watch_reminders`, `src/utils/reminders.js`, `ReminderWatcher`). Only the TV apps set them now; the website lists them in Settings and delivers them:
+  - Delivered in the app when due, and by push and email (see Email alerts) via `GET /api/cron/reminders`. The route runs with push or SMTP set up; game alerts and the uptime probe need push.
   - Vercel Hobby crons are daily, so frequent delivery needs Supabase pg_cron: `supabase/manual/schedule_reminders.sql` (fill in the site URL + CRON_SECRET, run once).
   - That job also runs the server uptime probe and the followed-team alerts.
-- **Notification inbox** (`notifications`, migration `20261116120000_notifications_inbox.sql`; `utils/notificationsInbox.js`, `hooks/useNotifications.js`, `NotificationBell`):
+- **Email alerts** (`email_alerts`, migration `20261118140000_email_alerts.sql`, NOT applied yet; `utils/emailAlerts.js`, `EmailRemindersPrompt`; server `emailRecipients` / `sendEmailDigests` in `server/routes/cron.js`, words in `server/alertEmails.js`, sent by `server/mailer.js`):
+  - **Opt-in per account, off until chosen.** One row per account (owner-only RLS; its own table because `profiles` is readable by every signed-in user). No row = never asked; `enabled = false` = said no or turned off. Settings › Notifications › "Email alerts" switches it.
+  - **Asked once.** The first time an account turns a series' alerts on (`AlertsBell`, not on kids profiles), a dialog asks "Email you about new episodes too?" (`EmailRemindersPrompt`). "Email me" turns it on; "Not now", Escape or a click outside saves no. It's portaled above the title popup and keeps Escape from closing the popup too.
+  - **What's sent.** Reminders, by email when due (`sendDueReminders`). Once a day, after the new-episode run, one digest per account of its unread new episodes and announcements from the last 48 hours not yet emailed (`emailed_at` on `notifications`), one per alert across profiles, at most 20 listed. Game alerts aren't emailed (stale by then). Every email links to Settings to turn them off.
+  - **Needs** `SMTP_*`; without it nothing is sent and nothing is marked. Addresses come from `profiles.email`.
+- **Notification inbox** (`notifications`, migrations `20261116120000_notifications_inbox.sql` and `20261118130000_notifications_realtime.sql`, the second NOT applied yet; `utils/notificationsInbox.js`, `hooks/useNotifications.js`, `NotificationBell`):
   - **Where.** A bell in the header, left of the profile; on phones, the top right, opening a bottom sheet. A gold dot on the bell while anything is unread, and on each unread alert. Opening an alert marks it read and follows its link; "Mark all read" does them all.
   - **What's kept.** Every alert binge. sends: new episodes (every profile, notifications on or not), due reminders, followed-team game alerts, admin broadcasts and server alerts to admins. Server code writes rows with `recordNotifications` (`server/routes/cron.js`), which never stops the push itself: a failed insert only logs.
   - **Who sees what.** A row with a `profile_id` belongs to that profile. A null one (broadcasts, server alerts) belongs to the whole account, and every profile sees it. Broadcasts go into every account's inbox, notifications on or not.
   - **Access.** RLS lets a user read their own rows and change only `read_at`; the service role writes them. The daily new-episodes cron deletes rows past 30 days.
   - **Empty or missing.** No alerts reads "All caught up". So does a Supabase without the table yet (`PGRST205`, before the migration runs), with a console hint naming the migration. Any other failed load shows "Couldn't load" with Try again.
-  - **Freshness.** The list reloads on a profile switch, every 5 minutes while visible, and when the tab returns or the bell opens, unless the last load is under a minute old.
-  - **On the TV apps** (`Data/Inbox.swift`, `data/Inbox.kt`): Me → Notifications, first in the list, with a dot on the Me tab while anything is unread. Same query and read marks as the website, so an alert read on one is read on all. Opening one plays or opens what its link names (`/movie/…`, `/tv-show/…?play=1&season=&episode=`) or switches to Sports for `/sports`; other links (admin pages, announcements') only mark it read.
-- **Release calendar** (`/calendar`, `utils/releaseCalendar.js`): next episodes and premieres of My List + Continue Watching shows, upcoming list movies, and Coming Soon. The `.ics` export uses the share sheet on phones and downloads a file on computers.
+  - **Freshness.** New alerts arrive at once through Supabase Realtime (`subscribeToInbox`: one channel per account, inserts and read marks, each reloading the list). That needs the table in the `supabase_realtime` publication (the realtime migration). Every (re)connection reloads, so nothing sent while it was down is missed. While the channel isn't connected, the list reloads every 5 minutes the tab is visible (every 30 while it is, as a safety net). It also reloads on a profile switch, and when the tab returns or the bell opens, unless the last load is under a minute old. The split client passes `channel`/`removeChannel` to Supabase (`mediaDatabase.js`).
+  - **Opening a push marks it read.** `recordNotifications` returns the kept rows with their ids, and `pushPayload` gives each device the id of its own row: its profile's (a device saved without one counts as the default profile's), else the account's. So keep the rows before pushing. The service worker has no Supabase session, so `notificationclick` adds the id to the link as `?notif=`. `PushOpenedWatcher` (in `AppShell`, on every page) marks it read, takes it out of the address with `replaceState` (not a navigation, so `play=1` isn't acted on twice) and announces `INBOX_READ_EVENT`, which reloads a bell on screen.
+  - **On the TV apps** (`Data/Inbox.swift`, `data/Inbox.kt`): Me → Notifications, first in the list, with a dot on the profile tab (an icon on the right of the tab bar, after Search's magnifying glass) while anything is unread. Same query and read marks as the website, so an alert read on one is read on all. Opening one plays or opens what its link names (`/movie/…`, `/tv-show/…?play=1&season=&episode=`) or switches to Sports for `/sports`; other links (admin pages, announcements') only mark it read.
+- **Release calendar** (`/calendar`, `utils/releaseCalendar.js`). It's everything coming to binge., not only your shows, so it's never empty:
+  - **Yours** (`followedEvents`, `mine: true`): next episodes and dated seasons of My List + Continue Watching shows, upcoming list movies, and "Renewed — date not announced". First in each day.
+  - **Everyone's** (`bingeEvents`), from today to the end of the coming-soon window (30 days), matched to the catalog at the profile's maturity level, most popular first: movies (two pages of TMDB discover), new series premieres, and season premieres of the 20 most popular returning shows (one `/tv/{id}` request each; never their weekly episodes). News, soaps and talk shows are left out (`DAILY_TV`): they air every weekday. Titles you follow only come from your side, so nothing shows twice.
+  - **Export.** "Add my releases to my calendar" exports only yours; every release has its own `.ics` button. The `.ics` export uses the share sheet on phones and downloads a file on computers.
+  - **Month grid by default** (`components/calendar/MonthView.js`). It opens on the first month with a release, and the arrows step from this month to the last release's. Each release day is a button; the picked day's releases are listed beside the grid, below it on phones, where days draw their releases as dots. The week starts on the locale's first day (`firstDayOfWeek`).
+  - **The list of dates** is a per-profile setting: Settings › Browsing › "Release Calendar as a list" (`calendarList`). Both views share `ReleaseList`.
+  - The TV apps show only your releases, as a list (`DIFF.md`).
 
 ### Wrapped & ticket book
 
@@ -506,7 +556,7 @@ The website can only learn and use markers on `PAUSE_AWARE` servers, and can onl
 
 **Merging and servers.** `src/utils/sportsProviders.js` holds the single copy of the one-entry-per-game merge: fuzzy team matching across "vs"/"at"/"@"/"-", category normalization, a ±3h window and league inference. The feed fetchers + normalizers are one ES module, `src/utils/sportsFeeds.js`. The browser imports it, and `server/routes/sports.js` `require`s it with its own timeout and PPV User-Agent, returning `{ raw }` for the client to merge. It must stay a `.js` (Vercel's build compiles that to CommonJS) and be required inside the route, not at startup: on 2026-11-06, loaded at startup as an `.mjs`, it took every `/api` route down (`sports.test.js` checks this). Each game's provider feeds are its selectable servers:
 - **PPV:** `substreams` mirrors are extra servers.
-- **StreamFree:** `sources` (filled near game time) gives one server per quality. Since 2026-11 its entries are `{ quality, url, live }` objects (plain URLs before that; the old `embed_url` is gone), and the normalizer takes both. Entries with embeds and a timestamp more than 2 days old are 24/7 channels (RedZone, Sky Sports F1, Willow).
+- **StreamFree:** its embed has changed shape more than once, and every reader (web `sportsFeeds.js`, Fire TV `Sports.kt`, Apple TV `SportsFeed.swift`) takes all of them. Since 2026-11-26 it's one `iframe` per game plus `additional_sources`; before that `sources` (`{ quality, url, live }` objects, plain URLs before 2026-11), and `embed_url` before that. Reading only `sources` gave 0 games that day. Entries with embeds and a timestamp more than 2 days old are 24/7 channels (RedZone, Sky Sports F1, Willow).
 - **TimStreams** (`tim-streams.com/api`, CORS `*`): `/live-upcoming` lists events (NBA, NFL, NHL incl. its ESPN+ games, soccer), with times in US Eastern and no offset (`easternToUnix`). VIP streams need a login and are skipped.
 - **College games on TV channels** (`fetchTvChannelGamesNormalized`). Most college games are on no feed's schedule. ESPN's scoreboards (every D-I game, men's and women's basketball and FBS football) are joined with TimStreams' `/channels`: a game on a carried national network (ESPN/2/U, SEC Network, ACC Network, BTN, CBSSN, FS1/2, truTV, TNT, TBS, USA, CW, ABC, CBS, Fox, NBC) gets that channel's live stream as a server, and joins the game's listing when another feed has it. Football is listed a week ahead, like PPV (ESPN's scoreboard without a date is the current week, one request; a date range with the division filter returns nothing). Basketball is today and tomorrow.
   - **Over-the-air networks** split the country on busy Saturdays and TimStreams carries one feed of each, so their games are only listed when nothing else of ours is on that network within 3 hours.
@@ -585,7 +635,7 @@ Rules that apply every time:
   - **Subtitles** are drawn by the app (`SubtitleLine`), not by WebKit. OpenSubtitles allows only a few downloads a day, so files are cached in `subtitle_cache`.
   - **Verify Multiview and sports on hardware.** The tvOS simulator draws one web video at a time, and sports embeds flag the Android emulator as a bot.
 - **Apple TV** (`tv-apple/`, SwiftUI, no dependencies):
-  - **Playback** uses tvOS's private WKWebView: sideload-only, never App Store. tvOS has no MSE, so only VidRift, Vidy and CineSrc work.
+  - **Playback** uses tvOS's private WKWebView: sideload-only, never App Store. tvOS has no MSE, so only servers that fall back to native HLS work: VidRift, Vidy, CineSrc, and since 2026-11-19 VidSpark and Atlantic, plus AniXo for anime (2026-11-30) (checked with `-BingeProbe` in the simulator; VidCore and EmbedWave play too but lower, so they're left out). Films race four at once, the rest wait as backups; Vidy goes last for a Malayalam title (`StreamServer.byLanguage`).
   - **Project file.** `BingeTV.xcodeproj` is hand-written with a folder-synced `BingeTV/` group, so new files need no project edits. If Xcode has the project open while you edit `project.pbxproj` by hand, re-check the file afterwards.
   - **Images.** Every picture goes through `RemoteImage`/`ImageStore`, never `AsyncImage`.
   - **Keys:** `Config/Secrets.xcconfig`, built by `tv-apple/scripts/make-secrets.sh` (public keys only).
@@ -623,6 +673,7 @@ Both apps are the website's phone layout in a full-screen web view (no native sc
 All UI follows [impeccable](https://github.com/pbakaus/impeccable) (`skill/reference/craft-floor.md`, `operate.md`, `ios.md`):
 - **No small labels above headings.** Context goes in a subtitle under the heading (`.st-page-sub`) or the hero's meta row (`.st-hero-context`).
 - **No emoji or text characters as icons.** Use `@phosphor-icons/react` SVG components on the web (e.g. the Sports `CatIcon`) and SF Symbols on tvOS. A glyph like `+`/`✕` in a round button isn't reliably centered by the font, so close/add/remove buttons render `<Plus>` / `<X>` inside a flex-centered button (`td-round-btn` on the popups). Arrows inside written instructions and keyboard-key labels are fine.
+- **Poster cards print no title under the poster** (by decision, 2026-12-03). The title is the first line of the card's hover/focus overlay (`.st-card-hover-title`; the calendar's renewed tiles show it in their caption), and a card without art shows it on its placeholder. Lines that aren't the title (Continue Watching's episode, "From Alex") stay under the poster. Poster sizes are the `--st-card-w` token (rows) and `.st-grid`'s column minimum.
 - **No big-number / small-label stat tiles.** Profile and Home stats are one line of facts (`.pf-stats`, with Time watched as `pf-stat--time`). The admin overview is a table (`.adm-facts`).
 - **Wrapped is the one exception, a deliberate showpiece: your year as movie tickets** (web `.wp-*` in `Wrapped.js`/`styles/wrapped.css`, TV `WrappedView.swift`). The user rejected an editorial-serif version, so keep it tickets.
   - Each stat is a ticket: a gold ADMIT ONE stub with a ticket number, a perforation with real notches, and a paper body.
@@ -634,12 +685,22 @@ All UI follows [impeccable](https://github.com/pbakaus/impeccable) (`skill/refer
 - **Gold only marks actions, selection or state** (never taglines, section icons or captions).
 - **No purple/blue gradients or frosted glass as decoration.**
 - **Text fields are pills, like the search box.** What goes in them is the placeholder, plus a matching `aria-label` (no label above). One global rule near the end of `src/styles/streaming.css` styles every text-type input/textarea; inputs inside their own pill wrapper opt out with `.field-bare`. Checkboxes are one global custom style there too (white fill + dark tick when checked); never restyle them per page.
+- **Every gradient eases on one curve,** from its clear (or lighter) end: 54% of the way to its other end at 26% of its length, 82% at 63%. So a fade from clear to black is `rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.54) 26%, rgba(0, 0, 0, 0.82) 63%, #000 100%`. Keep each gradient's own colours, end strengths, direction and span (a scrim that ends at 38% keeps ending there, with the stops scaled into it), and write the in-between stops out, since stops can't be shared through a variable. The sports cards' team glows do it in JS (`fadeOut` in `sports/GameCard.js`). The native `select` caret's hard-stop gradients are shapes, not fades.
+- **Buttons share one set of tokens:** the `--btn-*` custom properties in the `:root` of `src/styles/App.css`. Change a button's shape or colour there and every button of that kind follows. Never hard-code a button's radius, fill, border or text colour; use the tokens (state colours, like gold for a followed team or green for watched, are the exception). The kinds:
+  - **default** (`--btn-bg`, `--btn-border-*`): dark fill, thin border. `.st-btn`, genre chips, the closed search, the player's pills, sports server buttons, round arrows (`st-hero-nav`, `genre-scroll-btn`, `hs-arrow`). The poster rows' `st-row-arrow` is the exception: a bare caret with no circle, by decision (2026-12-03).
+  - **outline** (`--btn-outline-*`): 2px bright border. Dropdowns (`themed-select-control`, native `select`) and the title popup's controls (`td-round-btn`, `td-status`, `td-mark-season`, `td-resume-control`).
+  - **ring** (`--btn-ring-*`): round actions over artwork (`st-hero-play`, `st-preview-icon`, `st-card-playnow`, `st-skip-intro`), white on hover.
+  - **primary** (`--btn-primary-*`): white. `.st-btn--primary`, and anything selected: the active chip, tab or toggle.
+  - **danger** (`--btn-danger-*`): red-tinted, `.st-btn--danger`.
+  - **quiet** (`--btn-quiet-*`): icon buttons in rows and menus (`pf-icon-btn`, remove/close ×), no chrome until hovered.
+  - Shape: `--btn-radius` (pills) and `--btn-icon-radius` (round icon buttons). `.btn-primary` / `.btn-ghost` / `.btn-danger` / `.btn-sm` are aliases of the `.st-btn` variants (same rules in `streaming.css`); there's no `.st-btn--secondary`, use `--ghost`.
 - **Reuse the existing control styles:**
-  - two-way toggles are `SlidingTabs` (`st-tabs st-tabs--sm` for small ones);
+  - two-way toggles and tab bars are `SlidingTabs` with `st-tab` buttons (`st-tabs st-tabs--sm` for small ones): Profile, the episode heatmap's IMDb / TMDB, Multiview's Focus / Grid, the live score panel;
   - filter chips are `GenreScrollBar` + `genre-chip` (`role="group"` + `aria-pressed`, not tablists);
   - small pill actions are `td-mark-season`;
   - secondary play-style buttons are `st-btn td-resume-control td-play--compact`.
 - **Every control has its states.** Loading uses `LoadingBar` in place, not page-centered spinners. Empty states explain what to do next.
+- **Dropdowns unroll with `dropdown-in`** (`streaming.css`): `animation: dropdown-in var(--exp-dropdown-time) var(--exp-dropdown-ease)`, a clip opening from the edge the menu hangs from plus a 10px slide. A menu that opens upward also sets `--dropdown-from: 10px; --dropdown-clip: inset(100% 0 0 0); --dropdown-clip-open: inset(0 -72px -72px -72px)`. It moves with the `translate` property, so a menu's own `transform` stays. Opening only: menus unmount on close. The always-mounted profile drawer does the same as a transition.
 - **Verify in one batched screenshot round:** desktop plus a phone on the web, the simulator on tvOS.
 
 ## Environment variables
@@ -659,7 +720,7 @@ All UI follows [impeccable](https://github.com/pbakaus/impeccable) (`skill/refer
     - `OMDB_API_KEY` — outside ratings;
     - `GROQ_API_KEY` — Ask binge.;
     - `OPENSUBTITLES_API_KEY` (+ optional `OPENSUBTITLES_USERNAME` / `PASSWORD`) — TV subtitles.
-  - **Invite-only accounts:** `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` (the request and approval emails), `ACCOUNT_REQUESTS_TO` (who gets requests; else every admin), `SITE_URL` (links in them; on Vercel the production domain by default).
+  - **Invite-only accounts:** `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` (the request and approval emails, password resets and email alerts), `ACCOUNT_REQUESTS_TO` (who gets requests; else every admin), `SITE_URL` (links in them; on Vercel the production domain by default).
   - **Optional:** `FANTASY_CREDENTIALS_KEY` (else derived from the service-role key), `ALERT_WEBHOOK_URL`, `CLIENT_URL` (extra CORS origins), `CATALOG_DEBUG=plan`.
   - **Admin → Databases (optional):**
     - `TURSO_PLATFORM_TOKEN` and `TURSO_ORG`: this month's rows read/written and the real plan. The token is a Turso Platform API token from `turso auth api-tokens mint`, not the database token.

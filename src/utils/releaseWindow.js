@@ -49,10 +49,27 @@ export function isComingSoon(item) {
   return releaseStatus(item) === 'coming_soon';
 }
 
+// "Dec 18"; a date past the coming-soon window carries its year ("Mar 4, 2027").
 export function formatReleaseDay(item) {
   const date = releaseDateOf(item);
   if (!date) return '';
-  return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const far = releaseStatus(item) === 'future';
+  return date.toLocaleDateString([], far ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
+}
+
+// TMDB statuses of a title that hasn't come out yet.
+const UNRELEASED_STATUSES = new Set(['Rumored', 'Planned', 'In Production', 'Post Production']);
+
+// The title popup's release date and verdict. TMDB's own date (from the
+// popup's details request) wins over the catalog's: the catalog row is an
+// import snapshot, and new series often have no date there at all, which
+// counted as released and offered Play months early. With no date anywhere,
+// TMDB's production status still says when it isn't out.
+export function titleRelease(item, details) {
+  const date = details?.releaseDate || item?.release_date || item?.releaseDate || item?.first_air_date || null;
+  if (date) return { status: releaseStatus({ release_date: date }), date };
+  if (UNRELEASED_STATUSES.has(details?.status)) return { status: 'future', date: null };
+  return { status: releaseStatus(item), date: null };
 }
 
 // ISO date strings for query filters: the viewer's own calendar date, like

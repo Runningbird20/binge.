@@ -87,7 +87,6 @@ export default function HoverPreview({ item, anchorRect, playTo, infoTo, linkSta
           {language && <span className="st-chip">{language}</span>}
         </div>
         {genres.length > 0 && <p className="st-preview-genres">{genres.join(' · ')}</p>}
-        {item._reason && <p className="st-preview-reason">{item._reason}</p>}
       </div>
     </div>,
     document.body
