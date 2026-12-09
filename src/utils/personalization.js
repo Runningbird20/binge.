@@ -260,23 +260,64 @@ function dailyShuffle(items, salt = '') {
     .map(({ item }) => item);
 }
 
+const BECAUSE_MIN_ITEMS = 5;
+// A row whose first 10 titles are mostly in an earlier row is the same row
+// again under another name (Divergent, then Allegiant: one franchise, one
+// set of TMDB recommendations), so it isn't shown at all.
+const LOOKALIKE_HEAD = 10;
+const LOOKALIKE_SHARE = 0.4;
+// Top Picks' first cards (what's on screen without scrolling): a "Because
+// you…" row doesn't open with them.
+const TOP_PICKS_LEAD = 10;
+
+const titleKey = (item) => `${item.media_type}:${item.id}`;
+
 // "Because you…" rows: the strongest seed always, then seeds that differ
 // from the ones already shown (language + main genre), rotating daily among
 // the strong ones so the same three rows don't sit there for weeks.
-export function pickBecauseRows(rows, limit) {
-  if (rows.length <= 1) return rows.slice(0, limit);
+// No title is in two of these rows, and a row that mostly repeats an
+// earlier one is skipped. Titles in `lead` (Top Picks' first cards) move to
+// the back of a row instead of opening it.
+export function pickBecauseRows(rows, limit, { lead = [] } = {}) {
+  if (!rows.length || limit <= 0) return [];
   const signature = (row) => `${row.seed.language || ''}|${splitGenres(row.seed.genre)[0] || ''}`;
   const [first, ...rest] = rows;
-  const pool = dailyShuffle(rest.slice(0, Math.max(limit * 2, 4)), getActiveProfileId() || '');
-  const picked = [first];
-  const used = new Set([signature(first)]);
+  const strong = Math.max(limit * 2, 4);
+  // The strong seeds rotate daily; weaker ones stand by in case the strong
+  // ones turn out to be look-alikes.
+  const pool = [first, ...dailyShuffle(rest.slice(0, strong), getActiveProfileId() || ''), ...rest.slice(strong)];
+  const leading = new Set(lead.map(titleKey));
+  const shown = new Set();
+  const flavours = new Set();
+  const picked = [];
+  const pickedIds = new Set();
+
+  const take = (row) => {
+    const items = row.items || [];
+    const head = items.slice(0, LOOKALIKE_HEAD);
+    const repeats = head.filter((item) => shown.has(titleKey(item))).length;
+    if (head.length && repeats / head.length > LOOKALIKE_SHARE) return;
+    const fresh = items.filter((item) => !shown.has(titleKey(item)));
+    if (fresh.length < BECAUSE_MIN_ITEMS) return;
+    fresh.forEach((item) => shown.add(titleKey(item)));
+    picked.push({
+      ...row,
+      items: [
+        ...fresh.filter((item) => !leading.has(titleKey(item))),
+        ...fresh.filter((item) => leading.has(titleKey(item))),
+      ],
+    });
+    pickedIds.add(row.id);
+    flavours.add(signature(row));
+  };
+
   for (const row of pool) {
     if (picked.length >= limit) break;
-    if (!used.has(signature(row))) { picked.push(row); used.add(signature(row)); }
+    if (!flavours.has(signature(row))) take(row);
   }
   for (const row of pool) {
     if (picked.length >= limit) break;
-    if (!picked.includes(row)) picked.push(row);
+    if (!pickedIds.has(row.id)) take(row);
   }
   return picked;
 }
@@ -405,8 +446,9 @@ async function candidatesForType(mediaType, history, taste, { kidsSafe, hidden =
         ...item,
         _seedScore: entry ? entry.seedScore / maxSeed : 0,
         _seed: entry?.bestSeed || null,
+        _nearDisliked: negativeIds.has(item._tmdb?.tmdbId),
       };
-      if (negativeIds.has(item._tmdb?.tmdbId)) candidate._seedScore -= 0.4;
+      if (candidate._nearDisliked) candidate._seedScore -= 0.4;
       candidate._score = scoreCandidate(candidate, taste);
       return candidate;
     });
@@ -434,11 +476,22 @@ function finalizeRow(items, taste) {
   }));
 }
 
+// Each row is about its own seed: its titles are ordered by where TMDB
+// ranks them for that title (plus taste and quality), not by their overall
+// score. A title several seeds recommend has the best overall score, so it
+// used to open every row, and the rows looked alike.
 function becauseRows(seedLists, scoredByTmdbId, taste, limit) {
   return seedLists
     .map(({ seed, list }) => {
+      const seen = new Set();
       const items = list
-        .map((result) => scoredByTmdbId.get(result.tmdbId))
+        .map((result, index) => {
+          const item = scoredByTmdbId.get(result.tmdbId);
+          if (!item || seen.has(result.tmdbId)) return null;
+          seen.add(result.tmdbId);
+          const candidate = { ...item, _seedScore: (1 - index / 40) - (item._nearDisliked ? 0.4 : 0) };
+          return { ...candidate, _score: scoreCandidate(candidate, taste) };
+        })
         .filter(Boolean);
       return {
         id: `because-${seed.key}`,
@@ -447,7 +500,7 @@ function becauseRows(seedLists, scoredByTmdbId, taste, limit) {
         items: finalizeRow(items, taste).map((item) => ({ ...item, _reason: seedReason(seed) })),
       };
     })
-    .filter((row) => row.items.length >= 5)
+    .filter((row) => row.items.length >= BECAUSE_MIN_ITEMS)
     .slice(0, limit);
 }
 
@@ -524,7 +577,7 @@ export async function buildPersonalizedRows({ mediaTypes = ['movie', 'tv_show'],
   const value = {
     hasHistory: true,
     topPicks,
-    becauseYouWatched: pickBecauseRows(because, becauseLimit),
+    becauseYouWatched: pickBecauseRows(because, becauseLimit, { lead: topPicks.slice(0, TOP_PICKS_LEAD) }),
     taste: {
       genres: rankedKeys(taste.genres, 8),
       languages: rankedKeys(taste.languages, 4).filter(Boolean),

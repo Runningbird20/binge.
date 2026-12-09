@@ -98,19 +98,47 @@ private func watching(_ title: Title, newEpisode: String? = nil) -> ContinueItem
         #expect(Set(rows.because.map(\.id)).count == rows.because.count)
     }
 
-    @Test func becauseRowsDontLeadWithTheSameTitles() {
-        // Two different-looking seeds whose TMDB recommendations overlap a lot:
-        // the second row shouldn't open with the same three posters.
-        let a = t(1, genre: "Drama"), b = t(2, genre: "Comedy")
-        let overlap = range(100...112)
-        let rows = Personal.assemble(watched: [watching(a), watching(b)], loved: [],
-                                     recommendations: [a.id: overlap, b.id: overlap.reversed().reversed() + range(200...203)],
+    @Test func oneFranchiseIsOneRow() {
+        // Divergent and Allegiant: TMDB recommends the same titles for both,
+        // and their genres are listed in a different order.
+        let divergent = t(1, genre: "Action, Science Fiction"), allegiant = t(2, genre: "Science Fiction, Action")
+        let arrival = t(3, genre: "Drama")
+        let franchise = range(100...119)
+        let rows = Personal.assemble(watched: [watching(divergent), watching(allegiant), watching(arrival)], loved: [],
+                                     recommendations: [divergent.id: franchise, allegiant.id: franchise, arrival.id: range(200...219)],
                                      exclude: [], name: nil)
-        #expect(rows.because.count == 2)
-        let first = Set(rows.because[0].items.prefix(3).map(\.id))
-        let second = Set(rows.because[1].items.prefix(3).map(\.id))
-        #expect(first.isDisjoint(with: second))
-        #expect(rows.because[1].items.count == overlap.count + 4, "titles move back, they aren't dropped")
+        #expect(rows.because.map(\.id) == ["because-\(divergent.id)", "because-\(arrival.id)"])
+    }
+
+    @Test func noTitleIsInTwoBecauseRows() {
+        let a = t(1, genre: "Drama"), b = t(2, genre: "Comedy"), c = t(3, genre: "Horror")
+        let rows = Personal.assemble(watched: [watching(a), watching(b), watching(c)], loved: [],
+                                     recommendations: [a.id: range(100...110),
+                                                       b.id: range(100...102) + range(200...207),
+                                                       c.id: range(103...104) + range(300...303)],
+                                     exclude: [], name: nil)
+        #expect(rows.because.count == 2, "the third row would have only 4 new titles")
+        #expect(rows.because[1].items.map(\.id).sorted() == range(200...207).map(\.id).sorted())
+        let all = rows.because.flatMap(\.items).map(\.id)
+        #expect(Set(all).count == all.count)
+    }
+
+    @Test func aLaterSeedTakesASkippedSeedsPlace() {
+        let lookalikes = (1...4).map { t($0, genre: "Genre \($0)") }
+        let other = t(11, genre: "Drama")
+        var recs: [String: [Title]] = [other.id: range(300...315)]
+        for seed in lookalikes { recs[seed.id] = range(100...115) }
+        let rows = Personal.assemble(watched: lookalikes.map { watching($0) }, loved: [other], recommendations: recs,
+                                     exclude: [], name: nil)
+        #expect(rows.because.map(\.id) == ["because-\(lookalikes[0].id)", "because-\(other.id)"])
+    }
+
+    @Test func topPicksFirstCardsGoLastInBecauseRows() {
+        let a = t(1)
+        let rows = Personal.assemble(watched: [watching(a)], loved: [], recommendations: [a.id: range(100...130)],
+                                     exclude: [], name: nil)
+        #expect(rows.topPicks?.items.prefix(10).map(\.id) == range(100...109).map(\.id))
+        #expect(rows.because.first?.items.map(\.id) == (range(110...130) + range(100...109)).map(\.id))
     }
 
     @Test func topPicksMixLanguages() {
