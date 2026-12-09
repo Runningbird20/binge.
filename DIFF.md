@@ -103,6 +103,7 @@ Checked against the code on 2026-11-05. **When a feature ships on only some apps
 | Swipe to scrub with picture previews | — | — | ✓ | ◐ | Apple TV: swipe on the Siri Remote's touch surface; previews from a second low-bitrate player when Apple's player is on (`Scrub.swift`). Fire TV: hold ◀ ▶ to scrub (no touch surface), without the picture: a second player froze the stick's video (2026-11-20). |
 | Skip intros automatically (per show), binge mode | ◐ | ◐ | ✓ | ✓ | Apple TV: Options › Skip intros automatically (offered after you skip two episodes' intros); Settings › Binge mode starts the next episode at the credits. The website does the same, but can only skip on servers that can jump (VidRift and the resumable ones). Only intros with a known timing are skipped. |
 | Movies and episodes in a corner while you browse | — | — | ✓ | — | Apple TV: Options › Keep watching in the corner; Home's bar goes back to full screen without a reload. Live games could already. Not on Fire TV, *by decision* (2026-11-22). |
+| Watch parties (Watch together) | ◐ | ◐ | — | — | Website only for now (2026-12-08; `useWatchParty`, `utils/watchParty.js`). A link anyone signed in can open; play, pause, jumps and episode changes go to everyone over Supabase Realtime. In a browser only VidRift and CineSrc can be moved by the party: on other servers the player says what the others did, with Catch up and Switch to VidRift. In the phone apps every server keeps in step (the frame bridge). |
 | Surround sound and Spatial Audio | — | — | ✓ | — | Apple TV: multichannel passes to the receiver, Spatial Audio for AirPods (`allowedAudioSpatializationFormats`). |
 
 ## Sports
@@ -171,6 +172,7 @@ None right now.
 - **TV apps vs website**:
   - Where to watch, search filters, detailed ratings.
   - Creating and editing profiles, and account tools.
+  - Watch parties.
 - **Website vs TV apps**:
   - OpenSubtitles subtitles and subtitle styling; quality choice.
   - Ambient mode; Larger text and audio description.

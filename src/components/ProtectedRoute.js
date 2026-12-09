@@ -2,6 +2,7 @@ import LoadingBar from './LoadingBar';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { canAccessUserType, getDefaultRouteForUserType } from '../utils/userAccess';
+import { rememberPartyLink } from '../utils/watchParty';
 
 export default function ProtectedRoute({ children, allowedUserTypes }) {
   const { isAuthenticated, authLoading, user, canUseAdminFeatures, canUseDevFeatures } = useAuth();
@@ -9,6 +10,10 @@ export default function ProtectedRoute({ children, allowedUserTypes }) {
   if (authLoading) return <LoadingBar label="Loading your account…" />;
 
   if (!isAuthenticated) {
+    // A watch party link survives signing in and choosing a profile.
+    if (typeof window !== 'undefined' && /[?&]party=/.test(window.location.search)) {
+      rememberPartyLink(window.location.pathname + window.location.search);
+    }
     return <Navigate to="/login" replace />;
   }
 

@@ -16,6 +16,7 @@ import { normalizeUserType } from '../utils/userAccess';
 import { signUpWithInvite } from '../utils/accountRequests';
 
 import { getActiveProfileId, setActiveProfileId, loadStoredActiveProfileId, clearActiveProfileId, setActiveProfileOwnsLegacyRows } from '../utils/activeProfile';
+import { takePartyLink } from '../utils/watchParty';
 import { hydratePlaybackPrefs } from '../utils/streamPreferences';
 import { hydrateSettings } from '../utils/profileSettings';
 
@@ -254,7 +255,8 @@ export function AuthProvider({ children }) {
     const next = profiles.find((p) => p.id === profileId);
     if (next) setActiveProfileOwnsLegacyRows(next.is_default || profiles.length <= 1);
     setActiveProfileId(profileId);
-    window.location.assign('/home');
+    // A watch party link opened while signed out opens now (ProtectedRoute kept it).
+    window.location.assign(takePartyLink() || '/home');
   }, [profiles]);
 
   const addProfile = useCallback(async ({ name, isKids, avatarUrl, avatarColor }) => {

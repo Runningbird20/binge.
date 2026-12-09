@@ -4,7 +4,7 @@ Ideas for binge., roughly in priority order within each section. Each item names
 
 ## Features
 
-- [ ] **Watch party / shared queue.** `profile_shares` already sends titles between profiles in an account; a "watch together" link that syncs play/pause through Supabase Realtime would build on it.
+- [ ] **Watch parties on the TV apps.** The website has them (`src/utils/watchParty.js`, `src/components/player/useWatchParty.js`): a private Realtime channel `party:{uuid}`, broadcast `action` messages (`hello`, `state`, `play`, `pause`, `seek`, `tick`, `episode`) and presence. The TVs drive their own `<video>`, so they could keep in step on every server: join from a party link (a QR code, as the handoff does) and follow the same messages from the player (Apple TV `PlayerView`, Fire TV `player/`).
 - [ ] **"I've got 90 minutes."** A time limit on Surprise me: a movie that fits, or a series whose episodes do. The catalog has no runtimes, so ask TMDB discover with `with_runtime.lte`, or check each candidate with the popup's TMDB details (`src/hooks/useTitleDetails.js`): `src/utils/surprise.js`, `SurpriseButtons` in `src/pages/Home.js`.
 - [ ] **Smarter "Because you watched"** (on hold until binge. has enough users with overlapping ratings). Mix in the existing `collaborative_*_candidates` RPCs ("people who liked X also liked") as a lightly weighted extra source next to TMDB `/recommendations` (which already covers this from TMDB's audience) in `src/utils/personalization.js`.
 

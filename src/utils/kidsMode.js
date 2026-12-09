@@ -54,6 +54,15 @@ export function ratingsFor(kidsSafe) {
   return MATURITY_LEVELS.find((level) => level.value === kidsSafe)?.ratings || KIDS_SAFE_RATINGS;
 }
 
+// Whether one catalog title fits a `kidsSafe` level, by the rule the rows use
+// (catalogLookup): its rating when it has one, else only a title tagged
+// Family, Animation or Kids.
+export function titleFitsLevel(item, kidsSafe) {
+  if (!kidsSafe) return true;
+  if (item?.age_rating) return ratingsFor(kidsSafe).includes(item.age_rating);
+  return /\b(Family|Animation|Kids)\b/i.test(String(item?.genre || ''));
+}
+
 // Toddler and Kids get the kids-only rows; Teens browse the normal rows,
 // filtered by rating.
 export function isChildLevel(kidsSafe) {

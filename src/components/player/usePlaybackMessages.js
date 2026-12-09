@@ -9,15 +9,18 @@ import { readFrameMessage } from '../../utils/frameBridge';
 // Each reading also confirms the server, feeds intro learning and failover,
 // and saves the position locally (every 10s) and for other devices (30s).
 // Returns saveNow: the same save as closing the player (the sleep timer).
+// A watch party (useWatchParty) gets every reading with the state before it.
 export default function usePlaybackMessages({
   provider, item, mediaType, season, episode, iframeRef, playbackRef,
-  confirmServer, failover, intro, syncPosition, bridge,
+  confirmServer, failover, intro, syncPosition, bridge, party,
 }) {
   const lastRemoteSaveRef = useRef(0);
   // In the phone apps every server reports through the frame bridge
   // (useAppBridge); the latest one is read here.
   const bridgeRef = useRef(bridge);
   bridgeRef.current = bridge;
+  const partyRef = useRef(party);
+  partyRef.current = party;
 
   useEffect(() => {
     if (!EVENT_PROVIDERS.has(provider) && !bridgeRef.current?.enabled) return undefined;
@@ -31,6 +34,7 @@ export default function usePlaybackMessages({
       if (bridged) current.noteReading(bridged);
       const now = Date.now();
       const state = playbackRef.current;
+      const before = { time: state.time, playing: state.playing };
 
       if (reading.state === 'pause' || reading.state === 'ended') state.playing = false;
       state.ended = reading.state === 'ended' ? true : (reading.state === 'play' ? false : state.ended);
@@ -59,6 +63,7 @@ export default function usePlaybackMessages({
           syncPosition(reading.time, state.duration);
         }
       }
+      partyRef.current?.noteReading(reading, before);
     }
     window.addEventListener('message', onMessage);
     return () => {

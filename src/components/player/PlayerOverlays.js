@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MoonStars, SkipForward, X } from '@phosphor-icons/react';
+import { LockSimple, MoonStars, SkipForward, X } from '@phosphor-icons/react';
 import LoadingBar from '../LoadingBar';
 import { formatClock } from '../../utils/playbackPositions';
 import { formatLength } from '../../utils/runtimeCheck';
@@ -14,7 +14,17 @@ const label = (id) => SERVER_LABELS[id]?.label || id;
 // `sandbox` changes): a new key remounts the iframe. `sandbox` blocks the
 // player's pop-ups (usePopupSandbox). `asleep` ({ reason, at, onResume }):
 // the sleep timer stopped playback, so the player is gone until Resume.
-export function EmbedFrame({ embedUrl, frameRef, title, onLoad, sandbox, className, emptyClassName, emptyText, loading, asleep }) {
+// `blocked`: why this profile can't watch here (a watch party for a title
+// above its rating), in place of the player.
+export function EmbedFrame({ embedUrl, frameRef, title, onLoad, sandbox, className, emptyClassName, emptyText, loading, asleep, blocked }) {
+  if (blocked) {
+    return (
+      <div className={`${emptyClassName} player-asleep`} role="status">
+        <LockSimple size={30} weight="bold" aria-hidden="true" />
+        <p>{blocked}</p>
+      </div>
+    );
+  }
   if (asleep) {
     return (
       <div className={`${emptyClassName} player-asleep`} role="status">

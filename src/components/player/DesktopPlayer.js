@@ -3,9 +3,10 @@ import PlaybackOptions from '../PlaybackOptions';
 import { EmbedFrame } from './PlayerOverlays';
 import { EpisodeSelector } from './EpisodePickers';
 import { SleepTimerMenu } from './SleepTimer';
+import { PartyNotice, WatchPartyMenu } from './WatchParty';
 
-// Desktop layout: a full-window black stage. Our bar (title, episode, sleep
-// timer, Servers, close) sits above the video, never over it: the server's own
+// Desktop layout: a full-window black stage. Our bar (title, episode, watch
+// party, sleep timer, Servers, close) sits above the video, never over it: the server's own
 // controls live inside its iframe, along its top and bottom edges, so anything
 // of ours on the video covers them. The video is as big as fits at 16:9, and
 // notices get one quiet line under it. Only in our fullscreen (F) does the bar
@@ -13,7 +14,7 @@ import { SleepTimerMenu } from './SleepTimer';
 export default function DesktopPlayer({
   item, isTV, season, episode, onClose, modalRef, frameWrapRef, frame, frameKey, overlays,
   failoverBar, lookupState, lookupError, metadataWarning, episodes, watchedNow, canTrackEpisodes,
-  markingWatched, onMarkWatched, playbackOptionProps, fullscreen, controls, episodeSelector, sleep,
+  markingWatched, onMarkWatched, playbackOptionProps, fullscreen, controls, episodeSelector, sleep, party,
 }) {
   const { isFullscreen, toggleFullscreen } = fullscreen;
   const bar = (
@@ -43,6 +44,7 @@ export default function DesktopPlayer({
         )}
       </div>
       <div className="player-bar-actions">
+        <WatchPartyMenu party={party} />
         <SleepTimerMenu sleep={sleep} />
         <PlaybackOptions {...playbackOptionProps} />
         {isFullscreen && (
@@ -93,6 +95,7 @@ export default function DesktopPlayer({
       <div className="player-notices">
         {problem && <p className="player-notice player-notice--warn">{problem}</p>}
         {failoverBar}
+        <PartyNotice party={party} />
       </div>
     </div>
   );

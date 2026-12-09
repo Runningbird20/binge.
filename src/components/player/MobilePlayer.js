@@ -6,6 +6,7 @@ import { popupsBlocked } from '../../utils/popupSandbox';
 import { EmbedFrame } from './PlayerOverlays';
 import { MobileEpisodeRows } from './EpisodePickers';
 import { SleepTimerRow } from './SleepTimer';
+import { PartyNotice, WatchPartyRow } from './WatchParty';
 
 // Phone layout, on the same black stage as the desktop one: a slim header,
 // the video at 16:9 (filling the screen in landscape, with corner buttons and
@@ -14,7 +15,7 @@ import { SleepTimerRow } from './SleepTimer';
 export default function MobilePlayer({
   item, isTV, isLandscape, season, episode, onClose, modalRef, frame, frameKey, overlays,
   failoverBar, lookupState, lookupError, episodes, watchedNow, canTrackEpisodes, markingWatched,
-  onMarkWatched, servers, provider, onSelectServer, playbackOptionProps, fullscreen, sleep,
+  onMarkWatched, servers, provider, onSelectServer, playbackOptionProps, fullscreen, sleep, party,
 }) {
   const [lsControlsOpen, setLsControlsOpen] = useState(false);
   useEffect(() => {
@@ -134,6 +135,7 @@ export default function MobilePlayer({
           <p className="player-notice player-notice--warn">{lookupError || `Couldn't find a stream ID for "${item.title}".`}</p>
         )}
         {failoverBar}
+        <PartyNotice party={party} />
       </div>
 
       {/* Controls */}
@@ -170,6 +172,8 @@ export default function MobilePlayer({
         <MobilePlaybackPickers {...playbackOptionProps} />
 
         <SleepTimerRow sleep={sleep} />
+
+        <WatchPartyRow party={party} />
       </div>
     </div>
   );
