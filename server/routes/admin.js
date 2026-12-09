@@ -136,6 +136,38 @@ router.patch('/users/:id/toggle-admin', async (req, res) => {
 });
 
 // ─────────────────────────────────────────────────────────────
+// PATCH /admin/users/:id/password { password }
+// A new password for someone who can't sign in: an account invited from
+// Supabase's dashboard has none until the invite is accepted, and a browser
+// can put a generated password of its own into New user's field. The email
+// counts as confirmed, as on create (the admin vouches for it), so an invited
+// account can sign in at once. Not your own: Account Settings changes that.
+// ─────────────────────────────────────────────────────────────
+function createSetPasswordHandler({ getAdmin = requireAdmin, getClient = requireServiceRoleClient } = {}) {
+  return async (req, res) => {
+    const admin = await getAdmin(req, res); if (!admin) return undefined;
+    const id = String(req.params?.id || '');
+    if (id === admin.id) return res.status(400).json({ error: 'Change your own password in Account Settings.' });
+    const password = String(req.body?.password ?? '');
+    if (password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+    const sb = getClient(res); if (!sb) return undefined;
+    try {
+      const { data, error } = await sb.auth.admin.updateUserById(id, { password, email_confirm: true });
+      if (error) {
+        if (error.status === 404 || error.code === 'user_not_found') return res.status(404).json({ error: 'User not found' });
+        if (error.code === 'weak_password') return res.status(400).json({ error: error.message || 'Choose a stronger password.' });
+        throw error;
+      }
+      return res.json({ id: data?.user?.id || id, email: data?.user?.email || null });
+    } catch (err) {
+      return res.status(500).json({ error: err.message || "Couldn't set the password." });
+    }
+  };
+}
+
+router.patch('/users/:id/password', createSetPasswordHandler());
+
+// ─────────────────────────────────────────────────────────────
 // DELETE /admin/users/:id — permanently delete an account
 // (service role required; cascades to profile/ratings/watchlist/etc.
 // via `on delete cascade` foreign keys to auth.users)
@@ -158,3 +190,4 @@ router.delete('/users/:id', async (req, res) => {
 });
 
 module.exports = router;
+module.exports.createSetPasswordHandler = createSetPasswordHandler;

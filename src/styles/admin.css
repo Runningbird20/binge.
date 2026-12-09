@@ -150,7 +150,7 @@
 
 .adm-field--wide { grid-column: 1 / -1; }
 
-.adm-field input, .adm-field select, .adm-field textarea {
+.adm-field input, .adm-field select, .adm-field textarea, .adm-set-password input {
   min-height: 42px; padding: 0.55rem 0.7rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18);
   background: #12151d; color: #fff; font: inherit; font-weight: 500;
 }
@@ -237,9 +237,16 @@
 
 .adm-users tr.confirming { background: rgba(255, 90, 80, 0.06); }
 
+.adm-row-actions { display: inline-flex; align-items: center; gap: 0.25rem; }
+
+/* Set a new password: the row's actions become the field and its buttons. */
+.adm-set-password { flex-wrap: wrap; justify-content: flex-end; }
+
+.adm-set-password input { width: 16rem; max-width: 100%; min-height: 34px; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+
 @media (max-width: 700px) {
   .adm-users tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.6rem; padding: 0.9rem 0; }
-  .adm-users tr > th { flex: 1 1 calc(100% - 34px - 44px - 1.5rem); min-width: 0; } /* leaves exactly room for the switch + delete, so the meta wraps below */
+  .adm-users tr > th { flex: 1 1 calc(100% - 34px - 34px - 44px - 1.75rem); min-width: 0; } /* leaves exactly room for the switch, set password + delete, so the meta wraps below */
   .adm-users tr > td, .adm-users tr > th { padding: 0; }
   .adm-users tr > td { white-space: nowrap; font-size: 0.8rem; color: rgba(255, 255, 255, 0.7); }
   .adm-users tr > td:nth-of-type(4) { order: 1; }
@@ -247,7 +254,10 @@
   .adm-users tr > td:nth-of-type(1) { order: 3; }
   .adm-users tr > td:nth-of-type(2) { order: 4; }
   .adm-users tr > td:nth-of-type(3) { order: 5; }
-  .adm-users tr.confirming > td.adm-actions { order: 6; flex-basis: 100%; text-align: left; }
+  .adm-users tr.confirming > td.adm-actions,
+  .adm-users tr.setting > td.adm-actions { order: 6; flex-basis: 100%; text-align: left; }
+  .adm-set-password { justify-content: flex-start; }
+  .adm-set-password input { flex: 1 1 100%; width: auto; }
   .adm-users td:nth-of-type(1)::before { content: 'Joined '; color: rgba(255, 255, 255, 0.45); }
   .adm-users td:nth-of-type(2)::before { content: '· Seen '; color: rgba(255, 255, 255, 0.45); }
   .adm-user-email { max-width: 100%; }

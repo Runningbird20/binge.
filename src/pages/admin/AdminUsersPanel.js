@@ -1,7 +1,7 @@
 import LoadingBar from '../../components/LoadingBar';
 import SlidingTabs from '../../components/SlidingTabs';
-import { useEffect, useMemo, useState } from 'react';
-import { MagnifyingGlass, Plus, ShieldCheck, Trash, X } from '@phosphor-icons/react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Key, MagnifyingGlass, Plus, ShieldCheck, Trash, X } from '@phosphor-icons/react';
 import { api } from '../../api';
 import { useAuth } from '../../contexts/AuthContext';
 import { timeAgo } from '../../utils/timeAgo';
@@ -13,6 +13,69 @@ const FILTERS = [
   { id: 'active', label: 'Active this week' },
   { id: 'never', label: 'Never signed in' },
 ];
+
+// A password the admin picks for someone else: shown as typed (it has to be
+// passed on), and marked so browsers and password managers leave it alone. A
+// field marked as a new password invites the browser to fill in a generated
+// password of its own, which leaves an account nobody can sign in to.
+function PasswordInput({ value, onChange, inputRef }) {
+  return (
+    <input
+      ref={inputRef}
+      aria-label="Password (at least 6 characters)"
+      placeholder="Password (at least 6 characters)"
+      type="text"
+      value={value}
+      onChange={onChange}
+      required
+      minLength={6}
+      autoComplete="off"
+      autoCapitalize="none"
+      autoCorrect="off"
+      spellCheck={false}
+      data-1p-ignore="true"
+      data-lpignore="true"
+    />
+  );
+}
+
+// Set a new password for someone who can't sign in (PATCH
+// /admin/users/:id/password, service role). It also confirms their email, so
+// an account invited from Supabase's dashboard works at once.
+function SetPassword({ target, onDone, onCancel }) {
+  const [password, setPassword] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const inputRef = useRef(null);
+  useEffect(() => { inputRef.current?.focus(); }, []);
+
+  async function submit(event) {
+    event.preventDefault();
+    setSaving(true);
+    setError('');
+    try {
+      await api.patch(`/admin/users/${target.id}/password`, { password });
+      onDone(`New password set for @${target.username}. They can sign in with it now.`);
+    } catch (err) {
+      setError(err.message);
+      setSaving(false);
+    }
+  }
+
+  return (
+    <form
+      className="adm-confirm adm-set-password"
+      onSubmit={submit}
+      onKeyDown={(event) => { if (event.key === 'Escape') onCancel(); }}
+      aria-label={`New password for ${target.username}`}
+    >
+      <PasswordInput inputRef={inputRef} value={password} onChange={(event) => setPassword(event.target.value)} />
+      <button type="submit" className="st-btn st-btn--primary" disabled={saving}>{saving ? 'Saving…' : 'Set password'}</button>
+      <button type="button" className="st-btn st-btn--ghost" onClick={onCancel} disabled={saving}>Cancel</button>
+      {error && <span className="adm-error-inline" role="alert">{error}</span>}
+    </form>
+  );
+}
 
 function CreateUser({ onCreated, onCancel }) {
   const [form, setForm] = useState(NEW_USER);
@@ -46,7 +109,7 @@ function CreateUser({ onCreated, onCancel }) {
         <input aria-label="Email" placeholder="Email" type="email" value={form.email} onChange={update('email')} required autoComplete="off" />
       </label>
       <label className="adm-field">
-        <input aria-label="Password (at least 6 characters)" placeholder="Password (at least 6 characters)" type="password" value={form.password} onChange={update('password')} required minLength={6} autoComplete="new-password" />
+        <PasswordInput value={form.password} onChange={update('password')} />
       </label>
       <label className="adm-field">
         <input aria-label="Bio (optional)" placeholder="Bio (optional)" type="text" value={form.bio} onChange={update('bio')} />
@@ -64,8 +127,8 @@ function CreateUser({ onCreated, onCancel }) {
 }
 
 // User management, inside the admin panel: search, filters, create,
-// promote/demote and delete — all through the existing service-role
-// /api/admin/users routes.
+// promote/demote, set a new password and delete — all through the
+// service-role /api/admin/users routes.
 export default function AdminUsersPanel() {
   const { user: me } = useAuth();
   const [users, setUsers] = useState(null);
@@ -75,6 +138,7 @@ export default function AdminUsersPanel() {
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
+  const [settingPassword, setSettingPassword] = useState(null);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -181,8 +245,9 @@ export default function AdminUsersPanel() {
             {visible.map((u) => {
               const isMe = u.id === me?.id;
               const confirming = confirmDelete === u.id;
+              const setting = settingPassword === u.id;
               return (
-                <tr key={u.id} className={confirming ? 'confirming' : ''}>
+                <tr key={u.id} className={confirming ? 'confirming' : setting ? 'setting' : ''}>
                   <th scope="row">
                     <span className="adm-user">
                       <span className="adm-avatar" aria-hidden="true">{(u.username || u.email || '?').charAt(0).toUpperCase()}</span>
@@ -220,10 +285,27 @@ export default function AdminUsersPanel() {
                         <button type="button" className="st-btn st-btn--danger" onClick={() => remove(u)} disabled={busy === u.id}>{busy === u.id ? 'Deleting…' : 'Delete'}</button>
                         <button type="button" className="st-btn st-btn--ghost" onClick={() => setConfirmDelete(null)}>Cancel</button>
                       </span>
+                    ) : setting ? (
+                      <SetPassword
+                        target={u}
+                        onCancel={() => setSettingPassword(null)}
+                        onDone={(note) => { setSettingPassword(null); setMessage(note); }}
+                      />
                     ) : (
-                      <button type="button" className="pf-icon-btn pf-icon-btn--danger" onClick={() => setConfirmDelete(u.id)} aria-label={`Delete ${u.username}`} title="Delete account">
-                        <Trash size={15} weight="bold" />
-                      </button>
+                      <span className="adm-row-actions">
+                        <button
+                          type="button"
+                          className="pf-icon-btn"
+                          onClick={() => { setConfirmDelete(null); setMessage(''); setSettingPassword(u.id); }}
+                          aria-label={`Set a new password for ${u.username}`}
+                          title="Set a new password"
+                        >
+                          <Key size={15} weight="bold" />
+                        </button>
+                        <button type="button" className="pf-icon-btn pf-icon-btn--danger" onClick={() => { setSettingPassword(null); setConfirmDelete(u.id); }} aria-label={`Delete ${u.username}`} title="Delete account">
+                          <Trash size={15} weight="bold" />
+                        </button>
+                      </span>
                     ))}
                   </td>
                 </tr>

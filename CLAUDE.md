@@ -181,7 +181,9 @@ Whether the **frontend** may fall through to Express is gated by `REACT_APP_ENAB
   - **Errors.**
   - **Announcements** — `site_announcements` → `AnnouncementBanner` on every page.
   - **Notifications** — `POST /api/ops/broadcast`, a push to every device.
-  - **Users** (`AdminUsersPanel.js`) — search/filter, create, promote and delete through the service-role `/api/admin/users*` routes. The old `/admin/users` page is gone; that path redirects to `/admin?tab=users`.
+  - **Users** (`AdminUsersPanel.js`) — search/filter, create, promote, set a new password and delete through the service-role `/api/admin/users*` routes. The old `/admin/users` page is gone; that path redirects to `/admin?tab=users`.
+    - **Set a new password** (the key on a row; `PATCH /api/admin/users/:id/password`) is for someone who can't sign in. It also confirms the email, so an account invited from Supabase's dashboard (no password until the invite is accepted) works at once. Not for your own account (Account Settings).
+    - **Passwords the admin types are shown as typed** (`PasswordInput`: a text field marked for browsers and password managers to leave alone). A field marked as a new password invites the browser to fill in a generated password of its own, which leaves an account nobody can sign in to.
 
   Admin-only server actions use `adminOnly()` from `server/middleware/supabaseAdmin.js`. Admin-only tables use the `public.is_admin()` RLS helper.
 - **Error tracking** (our own, no third party). `src/utils/monitoring.js` posts ErrorBoundary crashes and uncaught errors/rejections (production only, noise-filtered, 1/min per error) to `POST /api/ops/errors` (`server/routes/ops.js`, rate-limited), which writes `error_events`. The Express error handler logs 5xx errors there too. Admins read and resolve them in the panel.
