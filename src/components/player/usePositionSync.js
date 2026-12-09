@@ -4,10 +4,11 @@ import { getResumePosition, mergeRemotePosition, positionKey } from '../../utils
 import { CONTINUE_WATCHING_DELAY_SECONDS, RESUMABLE, buildUrl } from '../../utils/embedProviders';
 
 // Keeps Continue Watching and the synced playback position (other devices)
-// up to date, and jumps to a newer position saved on another device.
+// up to date, and jumps to a newer position saved on another device, except
+// in a watch party (`partyRef.current`), which decides where the player is.
 export default function usePositionSync({
   item, mediaType, isTV, season, episode, provider, externalId, subtitleLang,
-  playbackRef, iframeRef, pendingStartRef, frozenStartRef, setResumeNonce,
+  playbackRef, iframeRef, pendingStartRef, frozenStartRef, setResumeNonce, partyRef,
 }) {
   const startedRef = useRef(null); // the title already put on the list this session
   function syncPosition(seconds, duration) {
@@ -30,7 +31,7 @@ export default function usePositionSync({
       if (isTV && (Number(remote.season) !== Number(season) || Number(remote.episode) !== Number(episode))) return;
       const key = positionKey(mediaType, item.id, season, episode);
       const adopted = mergeRemotePosition(key, remote.position, remote.duration, remote.updatedAt);
-      if (!adopted || playbackRef.current.time > 10) return;
+      if (!adopted || playbackRef.current.time > 10 || partyRef?.current) return;
       const target = getResumePosition(key);
       if (!target || Math.abs(target - (frozenStartRef.current.value || 0)) < 30) return;
       if (provider === 'vidrift' && iframeRef.current?.contentWindow) {

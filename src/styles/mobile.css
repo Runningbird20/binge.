@@ -397,6 +397,13 @@
   margin-bottom: 0.5rem;
 }
 
+.mp-party-note {
+  margin: -0.2rem 0 0.55rem;
+  color: var(--exp-text-dim);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 .mp-chips {
   display: flex;
   flex-direction: row;

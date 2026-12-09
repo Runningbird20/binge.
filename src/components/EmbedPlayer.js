@@ -25,6 +25,10 @@ import { AutoSkipOffer, FailoverBar, PreloadFrame, SkipIntroButton } from './pla
 import useAppBridge from './player/useAppBridge';
 import useAnimeMatch from './player/useAnimeMatch';
 import useVidriftCaptions from './player/useVidriftCaptions';
+import useWatchParty from './player/useWatchParty';
+import { useAuth } from '../contexts/AuthContext';
+import { maturityRestriction, titleFitsLevel } from '../utils/kidsMode';
+import { partyFromAddress } from '../utils/watchParty';
 import { foreignCaptionLang, subtitleFileUrl, titleTmdbId } from '../utils/foreignCaptions';
 import MobilePlayer from './player/MobilePlayer';
 import DesktopPlayer from './player/DesktopPlayer';
@@ -42,6 +46,7 @@ setCaptionCapableServers(PROVIDERS.filter((entry) => entry.subtitles).map((entry
 // TV remote's Back (onBack, onClose when not given) steps back one layer.
 export default function EmbedPlayer({ item, mediaType, onClose, onBack = onClose, initialSeason, initialEpisode, initialPosition }) {
   const { isMobile, isLandscape } = useDeviceType();
+  const { activeProfile } = useAuth() || {};
   const isTV = mediaType === 'tv_show';
   // Per-title state resets when the title (or the episode it opens on) changes.
   const resetKey = `${item?.id}|${item?.title}|${mediaType}|${initialSeason}|${initialEpisode}`;
@@ -87,6 +92,9 @@ export default function EmbedPlayer({ item, mediaType, onClose, onBack = onClose
   const epSelectorRef = useRef(null);
   const frameWrapRef = useRef(null);
   const iframeRef = useRef(null);
+  // A watch party link opens the player in that party (useWatchParty).
+  const [initialPartyId] = useState(() => (typeof window !== 'undefined' ? partyFromAddress(window.location, mediaType, item?.id) : null));
+  const partyActiveRef = useRef(Boolean(initialPartyId));
 
   const { externalId, lookupState, lookupError } = useEmbedId(item, mediaType);
   const tmdbId = externalId?.kind === 'tmdb' ? externalId.value : null;
@@ -151,15 +159,24 @@ export default function EmbedPlayer({ item, mediaType, onClose, onBack = onClose
   });
   const { syncPosition } = usePositionSync({
     item, mediaType, isTV, season, episode, provider, externalId, subtitleLang,
-    playbackRef, iframeRef, pendingStartRef, frozenStartRef, setResumeNonce,
+    playbackRef, iframeRef, pendingStartRef, frozenStartRef, setResumeNonce, partyRef: partyActiveRef,
   });
   const failover = useFailover({
     item, mediaType, tmdbId, season, episode, externalId, playbackRef, pendingStartRef, servers: serverChoice,
     paused: Boolean(asleep),
   });
+  // Watching together: anyone in the party plays, pauses and jumps for all.
+  // A profile with a maturity level can't join a party for a title above it.
+  const party = useWatchParty({
+    initialPartyId, allowed: titleFitsLevel(item, maturityRestriction(activeProfile)), profileName: activeProfile?.name,
+    item, mediaType, isTV, season, episode, setSeason, setEpisode, provider, loadKey,
+    rankedServers: serverChoice.rankedServers, switchServer: failover.switchServer,
+    iframeRef, playbackRef, pendingStartRef, setResumeNonce, bridged: bridge.active,
+  });
+  partyActiveRef.current = party.active;
   const playback = usePlaybackMessages({
     provider, item, mediaType, season, episode, iframeRef, playbackRef,
-    confirmServer: serverChoice.confirmServer, failover, intro, syncPosition, bridge,
+    confirmServer: serverChoice.confirmServer, failover, intro, syncPosition, bridge, party,
   });
   useServerEpisode({ isTV, tmdbId, season, episode, iframeRef, onEpisode: followPlayerEpisode });
   // Pop-ups blocked by sandboxing the player, where the server allows it. One
@@ -304,10 +321,12 @@ export default function EmbedPlayer({ item, mediaType, onClose, onBack = onClose
   const layout = {
     item, isTV, season, episode, onClose, modalRef,
     frame: {
-      embedUrl: asleep ? null : embedUrl, frameRef: iframeRef, title: `Watch ${item.title}`, onLoad: handleFrameLoad,
+      embedUrl: asleep || party.refused ? null : embedUrl, frameRef: iframeRef, title: `Watch ${item.title}`, onLoad: handleFrameLoad,
       sandbox: popups.sandbox, asleep: asleep && { ...asleep, onResume: wakeUp },
+      blocked: party.refused ? `This watch party is for a title above ${activeProfile?.name ? `${activeProfile.name}'s` : "this profile's"} rating, so it can't be watched here.` : null,
     },
     sleep: sleepTimer,
+    party,
     frameKey: `${provider}-${externalId?.kind}-${externalId?.value}-${frameSeason}-${frameEpisode}-${resumeNonce}-${popups.sandboxed ? 'sb' : 'open'}-${provider === 'anixo' ? anime.track : ''}`,
     overlays, failoverBar, lookupState, lookupError, episodes,
     watchedNow: watched.has(currentEpisodeKey),
