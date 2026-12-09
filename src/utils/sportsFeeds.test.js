@@ -141,6 +141,24 @@ describe('college games on TV channels', () => {
     expect(items[0]).toMatchObject({ category: 'American Football', tag: 'College Football', teams: { home: 'Buffalo', away: 'Kent State' } });
   });
 
+  test('a channel address missing the "/" after its host gets it back', async () => {
+    // TimStreams' /channels, 2026-12-08: "https://prodigyliquise.ddns.netaqwidk96-2985".
+    // The host comes from the list's well-formed addresses (ABC here), or is the known one.
+    serve({
+      '/api/channels': { channels: [
+        { name: 'ABC', streams: [{ name: 'TimStreams', url: 'https://player.example/abc-1', vip: false }] },
+        { name: 'ESPNU', streams: [{ name: 'TimStreams', url: 'https://player.exampleespnu-2', vip: false }] },
+        { name: 'SEC Network', streams: [{ name: 'TimStreams', url: 'https://prodigyliquise.ddns.netsecn-3', vip: false }] },
+      ] },
+      'college-football': { events: [
+        game('1', saturday + 3600, ['ESPNU'], ['Kent State', 'Buffalo']),
+        game('2', saturday + 3600, ['SEC Network'], ['Auburn', 'Alabama']),
+      ] },
+    });
+    const items = await fetchTvChannelGamesNormalized();
+    expect(items.map((item) => item.provider.embedUrl)).toEqual(['https://player.example/espnu-2', 'https://prodigyliquise.ddns.net/secn-3']);
+  });
+
   test('football is listed a week ahead from ESPN’s current week: Saturday’s CW game shows on Monday', async () => {
     const monday = saturday - 5 * 86400;
     at(monday * 1000);

@@ -217,9 +217,38 @@ object SportsFeed {
     private fun easternMillis(local: String?): Long? = runCatching {
         java.time.LocalDateTime.parse(local!!.take(16)).atZone(eastern).toInstant().toEpochMilli()
     }.getOrNull()
-    private fun timStreams(streams: JsonElement?, label: (JsonObject, Int, Int) -> String): List<SportStream> {
+    // TimStreams' /channels lists nearly every stream without the "/" after
+    // the host (2026-12-08: 222 of 223, "https://prodigyliquise.ddns.netaqwidk96-2985"),
+    // an address that can't be found, so every college game on a TV channel
+    // failed to play. Same repair as the website's sportsFeeds.js: a broken one
+    // is a known host run into the path, the host its well-formed addresses
+    // use (every event, the odd channel), or this one.
+    private val timEmbedHosts = listOf("prodigyliquise.ddns.net")
+    private val urlParts = Regex("^(https?://)([^/?#]+)(.*)$", RegexOption.IGNORE_CASE)
+
+    private fun timHosts(streamLists: List<JsonElement?>): List<String> {
+        val hosts = LinkedHashSet(timEmbedHosts)
+        for (streams in streamLists) for (stream in streams.arr()) {
+            val parts = urlParts.find(stream.obj()?.get("url").str() ?: continue) ?: continue
+            if (Regex("^/[^?#]").containsMatchIn(parts.groupValues[3])) hosts += parts.groupValues[2]
+        }
+        return hosts.toList()
+    }
+
+    // "https://host.netabc-1" → "https://host.net/abc-1" when "host.net" is
+    // known and what follows it has no dot or port (so it isn't another host).
+    private fun repairTimUrl(url: String, hosts: List<String>): String {
+        val (scheme, authority, rest) = urlParts.find(url)?.destructured ?: return url
+        val host = hosts.firstOrNull { known ->
+            val after = authority.drop(known.length)
+            authority.startsWith(known, ignoreCase = true) && after.isNotEmpty() && after.none { it == '.' || it == ':' }
+        } ?: return url
+        return "$scheme${authority.take(host.length)}/${authority.drop(host.length)}$rest"
+    }
+
+    private fun timStreams(streams: JsonElement?, hosts: List<String>, label: (JsonObject, Int, Int) -> String): List<SportStream> {
         val free = streams.arr().mapNotNull { it.obj() }.filter { it["url"].str() != null && !it["vip"].truthy() }
-        return free.mapIndexed { index, s -> SportStream(label(s, index, free.size), embed = s["url"].str()) }
+        return free.mapIndexed { index, s -> SportStream(label(s, index, free.size), embed = s["url"].str()?.let { repairTimUrl(it, hosts) }) }
     }
 
     private suspend fun fetchTimStreams(): List<SportGame> {
@@ -230,6 +259,7 @@ object SportsFeed {
             for (sub in g["sub_categories"].arr()) { val o = sub.obj() ?: continue; leagueNames["${g["id"].str()}:${o["id"].str()}"] = o["name"].str() ?: continue }
         }
         val now = System.currentTimeMillis()
+        val hosts = timHosts(data["events"].arr().map { it.obj()?.get("streams") })
         val out = ArrayList<SportGame>()
         for (event in data["events"].arr()) {
             val e = event.obj() ?: continue
@@ -237,7 +267,7 @@ object SportsFeed {
             val starts = easternMillis(e["time"].str())
             val ends = starts?.plus(((durations[category] ?: 3.0) * 3_600_000).toLong())
             if (ends != null && now > ends) continue
-            val streams = timStreams(e["streams"]) { s, _, _ -> "TimStreams · ${s["name"].str() ?: "Live"}" }
+            val streams = timStreams(e["streams"], hosts) { s, _, _ -> "TimStreams · ${s["name"].str() ?: "Live"}" }
             if (streams.isEmpty()) continue
             val name = e["name"].str() ?: "Live"
             // "Away @ Home"
@@ -291,6 +321,7 @@ object SportsFeed {
         }
         val channels = channelsJob.await().mapNotNull { it.obj() }.associateBy { it["name"].str() ?: "" }
         if (channels.isEmpty()) return@coroutineScope emptyList<SportGame>()
+        val hosts = timHosts(channels.values.map { it["streams"] })
         val games = ArrayList<ChannelGame>()
         val seen = HashSet<String>()
         for ((schedule, events) in boardJobs.map { it.await() }) {
@@ -321,7 +352,7 @@ object SportsFeed {
             val homeName = name(game.home)
             val awayName = name(game.away)
             val streams = game.networks.filterNot { it in regionalNetworks && sharesRegionalWindow(game, it) }.flatMap { network ->
-                timStreams(channels[network]?.get("streams")) { _, index, count -> "$network${if (count > 1) " ${index + 1}" else ""} · TimStreams" }
+                timStreams(channels[network]?.get("streams"), hosts) { _, index, count -> "$network${if (count > 1) " ${index + 1}" else ""} · TimStreams" }
             }
             if (streams.isEmpty()) continue
             val homeColor = color(game.home)

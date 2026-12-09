@@ -191,12 +191,45 @@ async function fetchTimJson(path, { timeoutMs, headers }) {
   return res.json();
 }
 
+// TimStreams' /channels lists nearly every stream without the "/" after the
+// host (2026-12-08: 222 of 223, "https://prodigyliquise.ddns.netaqwidk96-2985"),
+// an address that can't be found, so every college game on a TV channel
+// failed to play. A broken one is a known host run into the path: the host
+// its well-formed addresses use (every event, the odd channel), or this one.
+const TIM_EMBED_HOSTS = ['prodigyliquise.ddns.net'];
+
+function timEmbedHosts(streamLists) {
+  const hosts = new Set(TIM_EMBED_HOSTS);
+  for (const streams of streamLists) {
+    for (const stream of Array.isArray(streams) ? streams : []) {
+      try {
+        const url = new URL(stream?.url);
+        if (url.pathname.length > 1) hosts.add(url.host);
+      } catch {
+        // Not an address at all.
+      }
+    }
+  }
+  return [...hosts];
+}
+
+// "https://host.netabc-1" → "https://host.net/abc-1" when "host.net" is known
+// and what follows it has no dot or port (so it isn't another host).
+function repairTimUrl(url, hosts) {
+  const match = /^(https?:\/\/)([^/?#]+)(.*)$/i.exec(String(url));
+  if (!match) return url;
+  const [, scheme, authority, rest] = match;
+  const host = hosts.find((known) => authority.toLowerCase().startsWith(known.toLowerCase())
+    && /^[^.:]+$/.test(authority.slice(known.length)));
+  return host ? `${scheme}${authority.slice(0, host.length)}/${authority.slice(host.length)}${rest}` : url;
+}
+
 // Free streams only: VIP ones need a TimStreams login.
-function timProviders(streams, label) {
+function timProviders(streams, label, hosts) {
   const free = (Array.isArray(streams) ? streams : []).filter((stream) => stream?.url && !stream.vip);
   return free.map((stream, index) => ({
     id: 'timstreams',
-    embedUrl: stream.url,
+    embedUrl: repairTimUrl(stream.url, hosts),
     label: label(stream, index, free.length),
   }));
 }
@@ -209,6 +242,7 @@ export async function fetchTimstreamsNormalized({ timeoutMs = 10000, headers = {
     for (const sub of genre.sub_categories || []) leagueNames.set(`${genre.id}:${sub.id}`, sub.name);
   }
   const now = Math.floor(Date.now() / 1000);
+  const hosts = timEmbedHosts(data.events.map((event) => event.streams));
   const out = [];
   for (const event of data.events) {
     const category = TIM_GENRES[event.genre] || 'Other';
@@ -218,7 +252,7 @@ export async function fetchTimstreamsNormalized({ timeoutMs = 10000, headers = {
     // "Away @ Home"
     const [away, home] = String(event.name || '').split(/\s+@\s+/);
     const league = leagueNames.get(`${event.genre}:${event.sub_genre}`);
-    const providers = timProviders(event.streams, (stream) => `TimStreams · ${stream.name || 'Live'}`);
+    const providers = timProviders(event.streams, (stream) => `TimStreams · ${stream.name || 'Live'}`, hosts);
     for (const provider of providers) {
       out.push({
         name: event.name,
@@ -312,6 +346,7 @@ export async function fetchTvChannelGamesNormalized({ timeoutMs = 10000, headers
   ]);
   const channels = new Map((channelData?.channels || []).map((channel) => [channel.name, channel]));
   if (channels.size === 0) throw new Error('tim-streams channels empty');
+  const hosts = timEmbedHosts([...channels.values()].map((channel) => channel.streams));
 
   const games = [];
   const seen = new Set();
@@ -345,7 +380,7 @@ export async function fetchTvChannelGamesNormalized({ timeoutMs = 10000, headers
     const { schedule, startsAt, home, away, conference } = game;
     for (const network of game.networks) {
       if (REGIONAL_NETWORKS.has(network) && sharesRegionalWindow(game, network)) continue;
-      const providers = timProviders(channels.get(network).streams, (stream, index, count) => `${network}${count > 1 ? ` ${index + 1}` : ''} · TimStreams`);
+      const providers = timProviders(channels.get(network).streams, (stream, index, count) => `${network}${count > 1 ? ` ${index + 1}` : ''} · TimStreams`, hosts);
       const homeName = home.location || home.shortDisplayName || home.displayName;
       const awayName = away.location || away.shortDisplayName || away.displayName;
       for (const provider of providers) {

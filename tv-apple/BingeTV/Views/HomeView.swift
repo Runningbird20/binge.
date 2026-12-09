@@ -242,29 +242,21 @@ enum Personal {
         guard !seeds.isEmpty else { return rows }
         let seedIds = Set(seeds.map(\.title.id))
 
-        var scores: [String: (title: Title, score: Double)] = [:]
-        var usedInBecause = Set<String>()
-        var usedFlavours = Set<String>()
-        for seed in seeds {
+        // Each seed's recommendations in TMDB's order, without excluded
+        // titles, the seeds themselves or repeats.
+        let lists: [(seed: Seed, titles: [Title])] = seeds.map { seed in
             var seen = Set<String>()
-            let candidates = (recommendations[seed.title.id] ?? []).filter {
+            let titles = (recommendations[seed.title.id] ?? []).filter {
                 !exclude.contains($0.id) && !seedIds.contains($0.id) && seen.insert($0.id).inserted
             }
+            return (seed, titles)
+        }
+
+        var scores: [String: (title: Title, score: Double)] = [:]
+        for (seed, candidates) in lists {
             for (position, title) in candidates.enumerated() {
                 let add = seed.weight * (1 - Double(position) / 25)
                 scores[title.id] = (title, (scores[title.id]?.score ?? 0) + add)
-            }
-            // Seeds that look alike (same language and main genre) share one
-            // "Because you…" row, so two recent K-dramas don't fill the page.
-            let flavour = "\(seed.title.originalLanguage ?? "")|\(seed.title.genre?.split(separator: ",").first.map(String.init) ?? "")"
-            if rows.because.count < 4, candidates.count >= 5, usedFlavours.insert(flavour).inserted {
-                // Titles leading an earlier row move to the back, so two rows
-                // don't open with the same posters.
-                let ordered = candidates.filter { !usedInBecause.contains($0.id) } + candidates.filter { usedInBecause.contains($0.id) }
-                rows.because.append(LoadedRow(id: "because-\(seed.title.id)",
-                                              title: "Because you \(seed.verb) \(seed.title.name)",
-                                              items: ordered))
-                ordered.prefix(3).forEach { usedInBecause.insert($0.id) }
             }
         }
         // After 4 titles in one non-English language, further ones are
@@ -282,6 +274,44 @@ enum Personal {
             .prefix(24)
         if picks.count >= 5 {
             rows.topPicks = LoadedRow(id: "top-picks", title: "Top Picks for \(name ?? "You")", items: Array(picks))
+        }
+        rows.because = becauseRows(lists, lead: Set(rows.topPicks?.items.prefix(topPicksLead).map(\.id) ?? []))
+        return rows
+    }
+
+    static let becauseLimit = 4
+    static let becauseMinTitles = 5
+    // A row whose first 10 titles are mostly in an earlier row is the same
+    // row again under another name (Divergent, then Allegiant: one franchise,
+    // one set of TMDB recommendations), so it isn't shown.
+    static let lookalikeHead = 10
+    static let lookalikeShare = 0.4
+    // Top Picks' first cards: a "Because you…" row doesn't open with them.
+    static let topPicksLead = 10
+
+    // "Because you…" rows, the same rules as the website's pickBecauseRows:
+    // no title is in two of them, a row that mostly repeats an earlier one is
+    // skipped (the next seed takes its place), and titles in `lead` move to
+    // the back of a row instead of opening it.
+    static func becauseRows(_ lists: [(seed: Seed, titles: [Title])], lead: Set<String>) -> [LoadedRow] {
+        var rows: [LoadedRow] = []
+        var shown = Set<String>()
+        var usedFlavours = Set<String>()
+        for (seed, candidates) in lists where rows.count < becauseLimit {
+            // Seeds that look alike (same language and main genre) share one
+            // row, so two recent K-dramas don't fill the page.
+            let flavour = "\(seed.title.originalLanguage ?? "")|\(seed.title.genre?.split(separator: ",").first.map(String.init) ?? "")"
+            guard !usedFlavours.contains(flavour) else { continue }
+            let head = candidates.prefix(lookalikeHead)
+            let repeats = head.filter { shown.contains($0.id) }.count
+            guard !head.isEmpty, Double(repeats) / Double(head.count) <= lookalikeShare else { continue }
+            let fresh = candidates.filter { !shown.contains($0.id) }
+            guard fresh.count >= becauseMinTitles else { continue }
+            usedFlavours.insert(flavour)
+            fresh.forEach { shown.insert($0.id) }
+            rows.append(LoadedRow(id: "because-\(seed.title.id)",
+                                  title: "Because you \(seed.verb) \(seed.title.name)",
+                                  items: fresh.filter { !lead.contains($0.id) } + fresh.filter { lead.contains($0.id) }))
         }
         return rows
     }
