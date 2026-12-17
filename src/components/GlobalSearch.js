@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ClockCounterClockwise, MagnifyingGlass, Sparkle, Trophy, User, X } from '@phosphor-icons/react';
+import { ClockCounterClockwise, MagnifyingGlass, Trophy, User, X } from '@phosphor-icons/react';
 import { api } from '../api';
 import { useAuth } from '../contexts/AuthContext';
 import { maturityRestriction } from '../utils/kidsMode';
@@ -135,7 +135,7 @@ export default function GlobalSearch() {
           disabled={!expanded}
           tabIndex={expanded ? 0 : -1}
           className="global-search-bar-input"
-          placeholder="Titles, people, teams…"
+          placeholder="Titles, people, moods, teams…"
           aria-label="Search titles, people and games (press / )"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -169,15 +169,7 @@ export default function GlobalSearch() {
 
           {query.trim().length >= 2 && (
             <>
-              <button type="button" className="global-search-dropdown-item gs-ask" onClick={() => { addRecentSearch(query); navigate(`/search?q=${encodeURIComponent(query.trim())}&ai=1`); close(); }}>
-                <span className="global-search-dropdown-item-icon"><Sparkle size={16} weight="fill" /></span>
-                <span className="global-search-dropdown-item-text">
-                  <span className="global-search-dropdown-item-title">Ask binge.</span>
-                  <span className="global-search-dropdown-item-sub">“{query.trim()}” — describe what you’re in the mood for</span>
-                </span>
-              </button>
               {loading && !results && <div className="global-search-dropdown-hint">Searching…</div>}
-              {results && !hasAny && !loading && <div className="global-search-dropdown-hint">No results for "{query}"</div>}
 
               {sections.map((section) => (
                 <div key={section.key} className={`global-search-dropdown-section${section.key === 'top' ? ' gs-top' : ''}`}>
@@ -228,11 +220,11 @@ export default function GlobalSearch() {
                 </div>
               )}
 
-              {hasAny && (
-                <button type="button" className="gs-all" onClick={() => searchFor(query.trim())}>
-                  See all results for “{query.trim()}”
-                </button>
-              )}
+              {/* Always there: the results page also reads requests like
+                  "funny heist movies" (Ask binge.), which match no title here. */}
+              <button type="button" className="gs-all" onClick={() => searchFor(query.trim())}>
+                {hasAny || loading ? `See all results for “${query.trim()}”` : `Search binge. for “${query.trim()}”`}
+              </button>
             </>
           )}
         </div>

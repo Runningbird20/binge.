@@ -1818,31 +1818,77 @@ kbd {
 
 /* ── Search ───────────────────────────────────────────────────── */
 
-.sr-box { margin: 0 0 1.5rem; }
+/* The search page: the box is the top of the page (the page's heading is
+   for screen readers only), then one line of context, one row of filters
+   and every result in one poster grid. */
 
-/* Type / decade / language chips (only on this page). They scroll with
-   the page, unlike the browse pages' sticky genre bar. */
+.sr-page { padding-top: 1.75rem; }
 
-.sr-filters { display: flex; flex-direction: column; gap: 0.1rem; margin: -0.75rem 0 1.25rem; }
-
-.sr-filters .genre-bar-outer { position: static; }
-
-.sr-filters .genre-bar-wrap { padding: 0.3rem 0; }
+.sr-box { margin: 0 0 0.9rem; }
 
 .sr-box form {
-  display: flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 0.6rem 0 1rem; border-radius: 12px;
-  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.7);
+  display: flex; align-items: center; gap: 0.75rem; min-height: 60px; padding: 0 0.6rem 0 1.4rem; border-radius: var(--btn-radius);
+  background: rgba(255, 255, 255, 0.08); border: var(--btn-outline-width) solid rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.75);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.sr-box form:focus-within { border-color: rgba(255, 255, 255, 0.5); }
+.sr-box form:focus-within { border-color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.1); }
 
-.st-search-input { flex: 1; min-width: 0; height: 50px; border: 0; background: none; color: #fff; font: inherit; font-size: 16px; outline: none; }
+.st-search-input { flex: 1; min-width: 0; height: 56px; border: 0; background: none; color: #fff; font: inherit; font-size: 1.25rem; font-weight: 600; outline: none; }
+
+.st-search-input::placeholder { color: rgba(255, 255, 255, 0.5); font-weight: 500; }
 
 .st-search-input::-webkit-search-cancel-button { display: none; }
 
-.sr-box-clear { flex: none; width: 36px; height: 36px; border-radius: var(--btn-icon-radius); border: 0; background: none; color: var(--btn-quiet-text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.sr-box-clear { flex: none; width: 40px; height: 40px; border-radius: var(--btn-icon-radius); border: 0; background: none; color: var(--btn-quiet-text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
 .sr-box-clear:hover { background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
+
+/* What the search found its way to: a person's page, or what Ask binge.
+   understood ("Cozy mystery movies under two hours"). */
+.sr-context { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 0.9rem 0.25rem; }
+
+.sr-context:empty { display: none; }
+
+.sr-understood { margin: 0; color: var(--exp-text-dim); font-size: 0.98rem; }
+
+.sr-understood::first-letter { text-transform: uppercase; }
+
+.sr-person-link {
+  display: inline-flex; align-items: center; gap: 0.55rem; min-height: 40px; padding: 0 0.9rem 0 0.3rem; border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color); background: var(--btn-bg); color: var(--btn-text); font-weight: 700; text-decoration: none;
+}
+
+.sr-person-link:hover, .sr-person-link:focus-visible { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
+
+.sr-person-link img, .sr-person-initial { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
+
+.sr-person-initial { display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.12); }
+
+/* Filters: type chips, then the decade and language dropdowns, one row. */
+.sr-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 0.5rem; }
+
+.sr-type { display: flex; gap: 0.4rem; }
+
+.sr-type .genre-chip { margin: 0; }
+
+.sr-filters .themed-select { width: auto; min-width: 150px; }
+
+/* A denser grid than the browse pages: results are for scanning. */
+.sr-page .st-grid { grid-template-columns: repeat(auto-fill, minmax(min(168px, 30vw), 1fr)); gap: 1.4rem 0.9rem; }
+
+.sr-page .loading-bar-state, .sr-page .empty-state { margin-top: 1.5rem; }
+
+@media (max-width: 768px) {
+  .sr-page { padding-top: 1rem; }
+  .sr-box form { min-height: 52px; padding-left: 1.1rem; }
+  .st-search-input { height: 48px; font-size: 1.05rem; }
+  .sr-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1rem; padding-right: 1rem; }
+  .sr-filters::-webkit-scrollbar { display: none; }
+  .sr-filters .themed-select { flex: none; min-width: 0; }
+  .sr-type { flex: none; }
+  .sr-page .st-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 0.6rem; }
+}
 
 .sr-recent { margin-top: 1rem; }
 
@@ -1859,14 +1905,6 @@ kbd {
 .sr-recent-remove { flex: none; width: 36px; height: 36px; border: 0; border-radius: var(--btn-icon-radius); background: none; color: var(--btn-quiet-text); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
 .sr-recent-remove:hover { background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
-
-.sr-person-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.25rem; }
-
-.sr-person-head img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
-
-.sr-person .st-row { margin-top: 0.5rem; }
-
-.sr-person .st-row-header { display: none; }
 
 .sr-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
 
@@ -2161,32 +2199,6 @@ kbd {
 
 .set-team-pick.on svg { color: #f5c451; }
 
-/* ── Ask binge. (AI search) ───────────────────────────────────── */
-
-.sr-ask {
-  display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 1.5rem; min-height: 40px; padding: 0 1rem; border-radius: var(--btn-radius);
-  border: var(--btn-border-width) solid var(--btn-border-color); background: var(--btn-bg); color: var(--btn-text); font: inherit; font-weight: 700; cursor: pointer;
-}
-
-.sr-ask:hover { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
-
-.sr-ai { margin: 0 0 2rem; padding: 1.1rem 1.1rem 0.6rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04); }
-
-.sr-ai-head { display: flex; align-items: flex-start; gap: 0.6rem; color: #fff; }
-
-.sr-ai-head .st-row-title { color: #fff; }
-
-.sr-ai .st-row-header { display: none; }
-
-.sr-ai .st-row { margin-top: 0.4rem; }
-
-.sr-ai-error { margin: 0.75rem 0; color: rgba(255, 255, 255, 0.7); }
-
-.sr-ai-error-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.6rem; }
-
-.sr-ai-error-row .sr-ai-error { margin: 0; }
-
-.gs-ask .global-search-dropdown-item-icon { color: #fff; }
 
 /* Horizontal scrollers with buttons (franchise strip, heatmap) */
 
@@ -2340,8 +2352,6 @@ input:is([type="search"], .global-search-bar-input, .catalog-search-input, .st-s
   outline: none !important;
   box-shadow: none !important;
 }
-
-.sr-box form:focus-within { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
 
 /* "Skip to content": first thing a keyboard / screen-reader user reaches. */
 
@@ -2874,13 +2884,6 @@ body input:is([type='text'], [type='email'], [type='password'], [type='number'],
   .person-head > .person-about { margin-top: 0.25rem; }
 }
 
-/* Search: the person match opens their page. */
-
-.sr-person-head { color: inherit; text-decoration: none; width: fit-content; border-radius: 12px; }
-
-.sr-person-head:hover .st-row-title, .sr-person-head:focus-visible .st-row-title { text-decoration: underline; text-underline-offset: 4px; }
-
-.sr-person-more { margin: 0.2rem 0 0; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.88rem; color: var(--exp-text-dim); }
 
 /* ═══════════════════════════════════════════════════════════════
    COLLECTIONS (/collections, /collections/:id; pages/Collections.js)
