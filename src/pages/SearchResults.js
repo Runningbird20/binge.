@@ -1,99 +1,20 @@
 import LoadingBar from '../components/LoadingBar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, ClockCounterClockwise, MagnifyingGlass, Sparkle, Trophy, X } from '@phosphor-icons/react';
+import { ArrowRight, ClockCounterClockwise, MagnifyingGlass, Trophy, X } from '@phosphor-icons/react';
 import { askBinge } from '../utils/aiSearch';
 import Navbar from '../components/Navbar';
 import { api } from '../api';
-import TitleRow from '../components/TitleRow';
-import GenreScrollBar from '../components/GenreScrollBar';
-import { filterItems, filterOptions, hasFilters, readFilters } from '../utils/searchFilters';
+import ThemedSelect from '../components/ThemedSelect';
+import { filterItems, filterOptions, hasFilters, mediaTypeOf, readFilters } from '../utils/searchFilters';
+import { blendSearch, resultKey } from '../utils/searchBlend';
 import TitleCard from '../components/TitleCard';
-import { fetchTmdbRecommendations, tmdbIdFromItem } from '../utils/tmdb';
-import { resolveTmdbItems } from '../utils/catalogLookup';
 import { maturityRestriction } from '../utils/kidsMode';
 import { useAuth } from '../contexts/AuthContext';
 import { filterSearchPayload } from '../utils/searchMaturity';
 import {
-  addRecentSearch, clearRecentSearches, getRecentSearches, groupResults, isGameLive, removeRecentSearch, searchGames, searchPerson,
+  addRecentSearch, clearRecentSearches, getRecentSearches, isGameLive, removeRecentSearch, searchGames, searchPerson,
 } from '../utils/searchExtras';
-
-// "Ask binge." picks for a natural-language request, with reasons.
-// filters: the page's chips (applied to the picks too); onItems hears every
-// pick (before filtering) so the chips can offer their languages and decades.
-function AiPicks({ query, auto, filters, onItems, kidsSafe }) {
-  const [state, setState] = useState(auto ? 'loading' : 'idle');
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState('');
-  const shown = filterItems(result?.items, filters);
-  // The latest callback, without re-asking the AI when it changes.
-  const onItemsRef = useRef(onItems);
-  onItemsRef.current = onItems;
-
-  useEffect(() => {
-    setResult(null);
-    setError('');
-    setState(auto ? 'loading' : 'idle');
-  }, [query, auto]);
-
-  useEffect(() => {
-    if (state !== 'loading') return undefined;
-    let cancelled = false;
-    askBinge(query, { kidsSafe })
-      .then((next) => { if (!cancelled) { setResult(next); setState('done'); onItemsRef.current?.(next.items || []); } })
-      .catch((err) => { if (!cancelled) { setError(err.message || 'The AI search didn’t respond.'); setState('error'); onItemsRef.current?.([]); } });
-    return () => { cancelled = true; };
-  }, [state, query, kidsSafe]);
-
-  if (state === 'idle') {
-    return (
-      <button type="button" className="sr-ask" onClick={() => setState('loading')}>
-        <Sparkle size={16} weight="fill" /> Ask binge. for picks like “{query}”
-      </button>
-    );
-  }
-  return (
-    <section className="sr-ai" aria-label="Ask binge. picks" aria-busy={state === 'loading'}>
-      <div className="sr-ai-head">
-        <Sparkle size={18} weight="fill" aria-hidden="true" />
-        <div>
-          <h2 className="st-row-title">binge. picks</h2>
-          <p className="st-row-subtitle">{state === 'loading' ? 'Thinking about what fits…' : result?.summary || `For “${query}”`}</p>
-        </div>
-      </div>
-      {state === 'error' && (
-        <div className="sr-ai-error-row">
-          <p className="sr-ai-error">{error}</p>
-          <button type="button" className="sr-ask" onClick={() => setState('loading')}>Try again</button>
-        </div>
-      )}
-      {state === 'done' && result.items.length === 0 && <p className="sr-ai-error">Nothing in the binge. catalog fit that — try wording it differently.</p>}
-      {state === 'done' && result.items.length > 0 && shown.length === 0 && <p className="sr-ai-error">None of these picks match your filters.</p>}
-      {(state === 'loading' || shown.length > 0) && (
-        <TitleRow title="binge. picks" loading={state === 'loading'} items={state === 'done' ? shown : undefined} />
-      )}
-    </section>
-  );
-}
-
-const MEDIA_TYPE = { movie: 'movie', tv: 'tv_show' };
-
-// "More … like X" rows: a normal horizontal row, with a row-shaped skeleton
-// while loading (a stacked grid skeleton made the page jump on phones).
-function ResultRow({ heading, items, loading }) {
-  if (!loading && !items.length) return null;
-  return (
-    <TitleRow
-      title={heading}
-      loading={loading}
-      items={loading ? undefined : items.map((item) => ({ ...item, media_type: MEDIA_TYPE[item._type] || item._type }))}
-    />
-  );
-}
-
-function GridSkeleton() {
-  return <LoadingBar label="Loading results…" />;
-}
 
 function GameTile({ game }) {
   const live = isGameLive(game);
@@ -111,15 +32,15 @@ function GameTile({ game }) {
   );
 }
 
-function ResultGrid({ title, items }) {
+// Every result in one grid, in the order searchBlend.js decides.
+function ResultsGrid({ items }) {
   if (!items.length) return null;
   return (
-    <section className="st-search-section" aria-label={title}>
-      <h2 className="st-row-title">{title}</h2>
+    <section className="st-search-section" aria-label="Results">
       <div className="st-grid">
         {items.map((item, index) => (
-          <div className="st-grid-cell" key={`${item.media_type}:${item.id}`}>
-            <TitleCard item={item} priority={index < 6} showMatch={false} />
+          <div className="st-grid-cell" key={resultKey(item)}>
+            <TitleCard item={{ ...item, media_type: mediaTypeOf(item) }} priority={index < 6} showMatch={false} />
           </div>
         ))}
       </div>
@@ -127,39 +48,44 @@ function ResultGrid({ title, items }) {
   );
 }
 
-// One chip bar (the genre chips' bar): an "any" chip, then each value.
-// Choosing the chosen chip again clears it.
-function FilterBar({ name, label, anyLabel, options, value, onChange }) {
-  if (!options.length) return null;
-  return (
-    <GenreScrollBar ariaLabel={label}>
-      <button type="button" className={`genre-chip${!value ? ' active' : ''}`} aria-pressed={!value} onClick={() => onChange(name, '')}>
-        {anyLabel}
-      </button>
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          className={`genre-chip${value === option.value ? ' active' : ''}`}
-          aria-pressed={value === option.value}
-          onClick={() => onChange(name, value === option.value ? '' : option.value)}
-        >
-          {option.label}
-        </button>
-      ))}
-    </GenreScrollBar>
-  );
-}
-
-// Type, decade and language. Only on this page (not the header's dropdown,
-// not the Movies / Series pages).
+// Type as chips, decade and language as dropdowns: one row, so the
+// results start high on the page. Each only shows when the results differ
+// on it (filterOptions).
 function SearchFilters({ options, filters, onChange }) {
   if (!options.type.length && !options.decade.length && !options.lang.length) return null;
   return (
-    <div className="sr-filters">
-      <FilterBar name="type" label="Filter by type" anyLabel="All types" options={options.type} value={filters.type} onChange={onChange} />
-      <FilterBar name="decade" label="Filter by decade" anyLabel="Any decade" options={options.decade} value={filters.decade} onChange={onChange} />
-      <FilterBar name="lang" label="Filter by language" anyLabel="Any language" options={options.lang} value={filters.lang} onChange={onChange} />
+    <div className="sr-filters" role="group" aria-label="Filter results">
+      {options.type.length > 0 && (
+        <div className="sr-type">
+          {[{ value: '', label: 'All' }, ...options.type].map((option) => (
+            <button
+              key={option.value || 'all'}
+              type="button"
+              className={`genre-chip${filters.type === option.value ? ' active' : ''}`}
+              aria-pressed={filters.type === option.value}
+              onClick={() => onChange('type', option.value)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {options.decade.length > 0 && (
+        <ThemedSelect
+          aria-label="Decade"
+          value={filters.decade}
+          options={[{ value: '', label: 'Any decade' }, ...options.decade]}
+          onChange={(event) => onChange('decade', event.target.value)}
+        />
+      )}
+      {options.lang.length > 0 && (
+        <ThemedSelect
+          aria-label="Language"
+          value={filters.lang}
+          options={[{ value: '', label: 'Any language' }, ...options.lang]}
+          onChange={(event) => onChange('lang', event.target.value)}
+        />
+      )}
     </div>
   );
 }
@@ -197,7 +123,7 @@ function SearchBox({ query }) {
           className="st-search-input"
           value={value}
           onChange={(event) => setValue(event.target.value)}
-          placeholder="Titles, actors, directors, teams…"
+          placeholder="Titles, people, moods, teams…"
           aria-label="Search"
         />
         {value && <button type="button" className="sr-box-clear" onClick={() => { setValue(''); inputRef.current?.focus(); }} aria-label="Clear search"><X size={16} weight="bold" /></button>}
@@ -223,6 +149,10 @@ function SearchBox({ query }) {
 }
 const tagType = (list, type) => (list || []).map((item) => ({ ...item, _type: type }));
 
+// How long the page waits for Ask binge. before showing the other results
+// without it (its picks then go at the end, so nothing on screen moves).
+const AI_WAIT_MS = 5000;
+
 export default function SearchResults() {
   const [searchParams, setSearchParams] = useSearchParams();
   const kidsSafe = maturityRestriction(useAuth()?.activeProfile);
@@ -238,131 +168,129 @@ export default function SearchResults() {
     }, { replace: true });
   }, [setSearchParams]);
   const clearFilters = () => ['type', 'decade', 'lang'].forEach((key) => setFilter(key, ''));
-  // Ask binge.'s picks (every one, before the filters): null while it thinks.
-  const [aiItems, setAiItems] = useState(null);
-  useEffect(() => { setAiItems(null); }, [query]);
 
-  // Primary (title match) and related (theme/synopsis match) are fetched as
-  // two fully independent requests — related scans the overview/synopsis
-  // text columns, which has no supporting index and can take several
-  // seconds on this catalog size. Keeping them decoupled means the primary
-  // results render immediately instead of waiting on the slow one.
+  // Title matches show at once; description matches take longer (a word
+  // index over the overviews), and Ask binge. a second or two.
   const [primaryState, setPrimaryState] = useState('idle');
   const [primary, setPrimary] = useState(null);
   const [relatedState, setRelatedState] = useState('idle');
   const [related, setRelated] = useState(null);
   const [games, setGames] = useState([]);
   const [person, setPerson] = useState(null);
+  // Ask binge.: { summary, items } once it answers (items [] if it failed).
+  const [ai, setAi] = useState(null);
+  const [aiLate, setAiLate] = useState(false);
 
   useEffect(() => {
+    setPrimary(null);
+    setRelated(null);
+    setGames([]);
+    setPerson(null);
+    setAi(null);
+    setAiLate(false);
     if (!query.trim()) {
-      setPrimary(null);
       setPrimaryState('idle');
-      setRelated(null);
       setRelatedState('idle');
       return undefined;
     }
 
     let cancelled = false;
+    const guard = (fn) => (value) => { if (!cancelled) fn(value); };
 
     setPrimaryState('loading');
     // A restricted profile only sees what its level allows (searchMaturity.js).
     api.get(`/search?q=${encodeURIComponent(query)}&types=movies,tv`)
       .then((data) => filterSearchPayload(data, kidsSafe))
-      .then((data) => {
-        if (cancelled) return;
-        setPrimary(data);
-        setPrimaryState('done');
-      })
-      .catch(() => { if (!cancelled) setPrimaryState('error'); });
-
-    setGames([]);
-    setPerson(null);
-    searchGames(query).then((list) => { if (!cancelled) setGames(list); }).catch(() => {});
-    searchPerson(query, { kidsSafe }).then((match) => { if (!cancelled) setPerson(match); }).catch(() => {});
-    addRecentSearch(query);
+      .then(guard((data) => { setPrimary(data); setPrimaryState('done'); }))
+      .catch(guard(() => setPrimaryState('error')));
 
     setRelatedState('loading');
     api.get(`/search-related?q=${encodeURIComponent(query)}&types=movies,tv`)
       .then((data) => filterSearchPayload(data, kidsSafe))
-      .then((data) => {
-        if (cancelled) return;
-        setRelated(data);
-        setRelatedState('done');
-      })
-      .catch(() => { if (!cancelled) setRelatedState('error'); });
+      .then(guard((data) => { setRelated(data); setRelatedState('done'); }))
+      .catch(guard(() => setRelatedState('error')));
 
-    return () => { cancelled = true; };
+    searchGames(query).then(guard(setGames)).catch(() => {});
+    searchPerson(query, { kidsSafe }).then(guard(setPerson)).catch(() => {});
+    addRecentSearch(query);
+
+    if (query.trim().length >= 2) {
+      askBinge(query, { kidsSafe })
+        .then(guard(setAi))
+        .catch(guard(() => setAi({ summary: '', items: [] })));
+    } else {
+      setAi({ summary: '', items: [] });
+    }
+    const late = setTimeout(guard(() => setAiLate(true)), AI_WAIT_MS);
+
+    return () => { cancelled = true; clearTimeout(late); };
   }, [query, kidsSafe]);
 
-  const primaryMovies = tagType(primary?.movies, 'movie');
-  const primaryTv = tagType(primary?.tv, 'tv');
-
-  // Related rows exclude anything already shown in the matching primary row.
-  const primaryMovieIds = new Set(primaryMovies.map((r) => r.id));
-  const primaryTvIds = new Set(primaryTv.map((r) => r.id));
-  const allRelatedMovies = tagType(related?.moviesRelated, 'movie').filter((r) => !primaryMovieIds.has(r.id));
-  const allRelatedTv = tagType(related?.tvRelated, 'tv').filter((r) => !primaryTvIds.has(r.id));
-  const relatedMovies = filterItems(allRelatedMovies, filters);
-  const relatedTv = filterItems(allRelatedTv, filters);
-  const personItems = filterItems(person?.items, filters);
+  const titles = [...tagType(primary?.movies, 'movie'), ...tagType(primary?.tv, 'tv')]
+    .sort((a, b) => (Number(b.relevance) || 0) - (Number(a.relevance) || 0));
+  const relatedItems = [...tagType(related?.moviesRelated, 'movie'), ...tagType(related?.tvRelated, 'tv')];
+  const blend = blendSearch({
+    query,
+    titles,
+    person: person?.items?.length ? person : null,
+    ai: ai ? ai.items : null,
+    aiLate,
+    related: relatedItems,
+  });
+  const results = filterItems(blend.items, filters);
   const filtering = hasFilters(filters);
 
-  // The single best video match drives a "More like X" row — searching
-  // for a show you like should also answer "what else is like this?".
-  const topMatch = [...primaryMovies, ...primaryTv]
-    .filter((item) => tmdbIdFromItem(item))
-    .sort((a, b) => (Number(b.relevance) || 0) - (Number(a.relevance) || 0))[0] || null;
-  const topMatchType = topMatch?._type === 'tv' ? 'tv_show' : 'movie';
-  const topMatchTmdbId = topMatch ? tmdbIdFromItem(topMatch) : null;
-  const loadMoreLike = useCallback(async () => {
-    if (!topMatchTmdbId) return [];
-    const list = await fetchTmdbRecommendations(topMatchType, topMatchTmdbId);
-    return filterItems(await resolveTmdbItems(list || [], topMatchType, { kidsSafe }), filters);
-  }, [topMatchType, topMatchTmdbId, filters, kidsSafe]);
+  // The chips offer what's in the results (before filtering).
+  const options = filterOptions(blend.items, filters);
 
-  // The grids come from the filtered title matches, the best match first in
-  // its own section (the page has no separate "top result" card).
-  const best = groupResults({
-    movies: filterItems(primaryMovies, filters),
-    tv: filterItems(primaryTv, filters),
-  });
-  const leadWithBest = (list, mediaType) => (best.top?.media_type === mediaType ? [best.top, ...list] : list);
-  const grouped = {
-    movies: leadWithBest(best.movies, 'movie'),
-    series: leadWithBest(best.series, 'tv_show'),
-  };
-
-  // The chips offer what's in the results (every section, before filtering).
-  const options = filterOptions([
-    ...primaryMovies, ...primaryTv,
-    ...allRelatedMovies, ...allRelatedTv,
-    ...(person?.items || []), ...(aiItems || []),
-  ], filters);
-
-  const primaryTotal = primaryMovies.length + primaryTv.length;
-  const relatedTotal = allRelatedMovies.length + allRelatedTv.length;
-  const nothingFound = primaryState === 'done' && relatedState === 'done' && primaryTotal === 0 && relatedTotal === 0 && !games.length && !person?.items?.length;
-  // Filters set and, once everything has arrived, nothing left to show.
-  const shownCount = grouped.movies.length + grouped.series.length
-    + personItems.length + relatedMovies.length + relatedTv.length + filterItems(aiItems, filters).length;
-  const filteredAway = filtering && !nothingFound && primaryState === 'done' && relatedState !== 'loading' && aiItems !== null && shownCount === 0;
+  const settled = primaryState !== 'loading' && relatedState !== 'loading' && (ai !== null || aiLate);
+  const waiting = blend.waiting || (!settled && blend.items.length === 0);
+  const nothingFound = settled && blend.items.length === 0 && !games.length;
+  const filteredAway = filtering && settled && blend.items.length > 0 && results.length === 0;
+  // What Ask binge. understood, for a request ("funny heist movies") rather
+  // than a name: no title or person matched, and it's three words or more.
+  const isRequest = query.trim().split(/\s+/).length >= 3;
+  const understood = isRequest && !blend.leadsWithTitle && !person?.items?.length && ai?.items?.length ? ai.summary : '';
 
   return (
     <div className="app-layout">
       <Navbar />
       <main className="page-content sr-page">
-        <header className="st-page-head">
-          <div>
-            <h1 className="st-page-title">{query ? `“${query}”` : 'Search'}</h1>
-          </div>
-        </header>
+        <h1 className="sr-only">{query ? `Search results for “${query}”` : 'Search'}</h1>
         <SearchBox query={query} />
-        <SearchFilters options={options} filters={filters} onChange={setFilter} />
-        {/* Every search goes through Ask binge. (it puts exact title matches first,
-            and understands requests like "new Malayalam movies"); the plain
-            title results below show instantly while it thinks. */}
-        {query.trim().length >= 2 && <AiPicks kidsSafe={kidsSafe} key={query} query={query} auto filters={filters} onItems={setAiItems} />}
+
+        {query && (
+          <div className="sr-context">
+            {person?.items?.length > 0 && (
+              <Link to={`/person/${person.person.id}`} className="sr-person-link">
+                {person.person.photo
+                  ? <img src={person.person.photo} alt="" referrerPolicy="no-referrer" />
+                  : <span className="sr-person-initial" aria-hidden="true">{person.person.name.charAt(0)}</span>}
+                <span>{person.person.name}</span>
+                <ArrowRight size={14} weight="bold" aria-hidden="true" />
+              </Link>
+            )}
+            {understood && <p className="sr-understood">{understood}</p>}
+          </div>
+        )}
+
+        {query && <SearchFilters options={options} filters={filters} onChange={setFilter} />}
+
+        {games.length > 0 && !filtering && (
+          <section className="st-search-section" aria-label="Live games">
+            <div className="sr-games">{games.map((game) => <GameTile key={game.id} game={game} />)}</div>
+          </section>
+        )}
+
+        <ResultsGrid items={results} />
+
+        {query && waiting && <LoadingBar label={results.length ? 'Finding more…' : 'Searching…'} />}
+
+        {primaryState === 'error' && relatedState === 'error' && settled && !results.length && (
+          <div className="empty-state">
+            <p>Something went wrong running that search.</p>
+          </div>
+        )}
 
         {filteredAway && (
           <div className="empty-state">
@@ -371,62 +299,11 @@ export default function SearchResults() {
           </div>
         )}
 
-        {primaryState === 'loading' && <GridSkeleton />}
-
-        {primaryState === 'error' && (
-          <div className="empty-state">
-            <p>Something went wrong running that search.</p>
-          </div>
-        )}
-
-        {nothingFound && (
+        {nothingFound && primaryState !== 'error' && (
           <div className="empty-state">
             <MagnifyingGlass size={28} weight="bold" aria-hidden="true" />
-            <p>No results for "{query}".</p>
-            <p className="empty-hint">Try a different search term.</p>
-          </div>
-        )}
-
-        {primaryState === 'done' && (
-          <div className="home-sections">
-            {person && personItems.length > 0 && (
-              <section className="st-search-section sr-person" aria-label={`Titles with ${person.person.name}`}>
-                <Link to={`/person/${person.person.id}`} className="sr-person-head">
-                  {person.person.photo && <img src={person.person.photo} alt="" referrerPolicy="no-referrer" />}
-                  <div>
-                    <h2 className="st-row-title">{person.person.department === 'Director' ? `Directed by ${person.person.name}` : `Starring ${person.person.name}`}</h2>
-                    <p className="sr-person-more">See all of {person.person.name}’s work <ArrowRight size={14} weight="bold" aria-hidden="true" /></p>
-                  </div>
-                </Link>
-                <TitleRow title={`${person.person.name} on binge.`} items={personItems} />
-              </section>
-            )}
-            <ResultGrid title="Movies" items={grouped.movies} />
-            <ResultGrid title="Series" items={grouped.series} />
-            {games.length > 0 && !filtering && (
-              <section className="st-search-section" aria-label="Live games">
-                <h2 className="st-row-title">Live games</h2>
-                <div className="sr-games">{games.map((game) => <GameTile key={game.id} game={game} />)}</div>
-              </section>
-            )}
-
-            {topMatch && !personItems.length && (
-              <TitleRow
-                key={`${topMatchType}:${topMatchTmdbId}:${filterKey}`}
-                title={`More like ${topMatch.title}`}
-                subtitle="Titles people who watched it went on to watch"
-                load={loadMoreLike}
-                minItems={3}
-                hideWatched
-              />
-            )}
-
-            {((relatedState === 'loading' && filters.type !== 'tv_show') || relatedMovies.length > 0) && (
-              <ResultRow heading={`More movies like "${query}"`} items={relatedMovies} loading={relatedState === 'loading'} />
-            )}
-            {((relatedState === 'loading' && filters.type !== 'movie') || relatedTv.length > 0) && (
-              <ResultRow heading={`More TV shows like "${query}"`} items={relatedTv} loading={relatedState === 'loading'} />
-            )}
+            <p>Nothing on binge. for “{query}”.</p>
+            <p className="empty-hint">Try a title, an actor, or what you’re in the mood for, like “funny heist movies”.</p>
           </div>
         )}
       </main>
