@@ -27,6 +27,30 @@ struct DebugProbeView: UIViewRepresentable {
                 reported = true
                 timer.invalidate()
                 print("[probe] STARTED after \(String(format: "%.1f", Date().timeIntervalSince(began)))s (t=\(state.t), live=\(state.d == 0))")
+                // -BingeProbeSubs N: the server's English track on, jump to N
+                // seconds, then log each line shown for 40s (checking a
+                // server's subtitles against a known-good file).
+                let subsAt = UserDefaults.standard.double(forKey: "BingeProbeSubs")
+                if subsAt > 0 {
+                    print("[probe] tracks text=\(state.text.map { "\($0.index)|\($0.label)|\($0.language)|cues=\($0.cues)" })")
+                    if let en = state.text.first(where: { PlaybackPrefs.baseLanguage($0.language) == "en" || $0.label.lowercased().hasPrefix("english") }) {
+                        web.send(.textTrack(en.index))
+                        print("[probe] subtitles on: \(en.label)")
+                    } else { print("[probe] no English track") }
+                    web.send(.seekTo(subsAt))
+                    var last = ""
+                    var ticks = 0
+                    Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { t in MainActor.assumeIsolated {
+                        ticks += 1
+                        if ticks > 90 { t.invalidate(); print("[probe] subs done"); return }
+                        web.poll { s in
+                            guard let s else { return }
+                            if ticks == 1 { web.send(.play) }
+                            let cue = s.cue.replacingOccurrences(of: "\n", with: " / ")
+                            if cue != last { last = cue; print("[probe] cue t=\(String(format: "%.1f", s.t)) \(cue)") }
+                        }
+                    } }
+                }
                 if UserDefaults.standard.bool(forKey: "BingeProbeSeek") {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
                         web.send(.seekBy(30))
