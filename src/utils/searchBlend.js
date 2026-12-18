@@ -59,20 +59,87 @@ export function strongMatches(query, titles) {
     .map((entry) => entry.item);
 }
 
+// How each source's titles rank against each other below the name matches
+// (the second stage, as Prime Video and Spotify do it: gather widely, then
+// order). The AI's picks are its own judgement of fit; recommendations for
+// the top title are TMDB's "people who watched it watched"; the rest only
+// share words with the search.
+export const SOURCE_WEIGHT = { ai: 1, recs: 0.8, discover: 0.72, weak: 0.62, related: 0.55 };
+// For a genre or request, sharing a word with it says little (The Lord of
+// the Rings for "scary movies"), so those count for less than a pick.
+const REQUEST_WEIGHT = { ...SOURCE_WEIGHT, weak: 0.4, related: 0.3 };
+
+function genresOf(item) {
+  const names = String(item?.genre || '').split(',').map((g) => g.trim()).filter(Boolean);
+  if (names.length) return names;
+  return item?._genreNames || [];
+}
+
+// 0–1: how well a title fits this profile (its genres and language),
+// less what it tends to dislike. No taste (a new profile) is neutral.
+export function tasteFit(item, taste) {
+  if (!taste) return 0;
+  const genres = genresOf(item);
+  let fit = 0;
+  genres.forEach((genre) => {
+    fit += (taste.genres?.get?.(genre) || 0) - (taste.dislikedGenres?.get?.(genre) || 0) * 0.8;
+  });
+  if (genres.length) fit /= Math.sqrt(genres.length);
+  const language = item?.original_language || item?._tmdb?.originalLanguage;
+  if (language) fit += (taste.languages?.get?.(language) || 0) * 0.7;
+  return Math.max(-1, Math.min(1, fit));
+}
+
+// YouTube's three signals, for a streaming catalog: relevance (the source
+// and its place in it), quality (the rating) and popularity, plus taste.
+export function searchScore(item, { weight = 0.5, rank = 0, total = 1, taste = null } = {}) {
+  // Relevance leads (up to 1.4); quality, popularity and taste (up to 0.5
+  // together) settle close calls and reorder within a source.
+  const relevance = 1.4 * weight * (1 - (0.3 * rank) / Math.max(total, 1));
+  const vote = Number(item?._tmdb?.voteAverage ?? item?.vote_average) || 0;
+  const popularity = Number(item?._tmdb?.popularity ?? item?.popularity) || 0;
+  const quality = Math.min(vote, 9) / 9;
+  const buzz = Math.min(1, Math.log10(1 + popularity) / 3);
+  return relevance + quality * 0.18 + buzz * 0.12 + tasteFit(item, taste) * 0.2;
+}
+
+// Titles from several sources in one order, each once (its best score).
+export function rankPool(sources, taste, weights = SOURCE_WEIGHT) {
+  const best = new Map();
+  Object.entries(sources).forEach(([source, list]) => {
+    const items = list || [];
+    items.forEach((item, rank) => {
+      const score = searchScore(item, { weight: weights[source] ?? 0.5, rank, total: items.length, taste });
+      const key = resultKey(item);
+      if (!best.has(key) || best.get(key).score < score) best.set(key, { item, score });
+    });
+  });
+  return [...best.values()].sort((a, b) => b.score - a.score).map((entry) => entry.item);
+}
+
 // titles: the catalog's title matches (best first); person: { items } when
 // the search is someone's name; ai: Ask binge.'s picks, or null while it
-// thinks; related: description matches. Returns { items, waiting }: waiting
-// means only the leading titles are in and the AI's are still to come.
-export function blendSearch({ query, titles = [], person = null, ai = null, aiLate = false, related = [], limit = 80 }) {
+// thinks; recs: TMDB's recommendations for the top title; related:
+// description matches; taste: fetchTasteProfile(). Returns { items, waiting,
+// leadsWithTitle }: waiting means only the leading titles are in.
+export function blendSearch({ query, titles = [], person = null, ai = null, aiLate = false, intent = null, recs = [], related = [], taste = null, limit = 120 }) {
   const strong = strongMatches(query, titles);
   const strongKeys = new Set(strong.map(resultKey));
   const weak = titles.filter((item) => !strongKeys.has(resultKey(item)));
   const exact = strong.filter((item) => titleStrength(query, item) === 3);
   const prefix = strong.filter((item) => titleStrength(query, item) < 3);
-  const head = [...exact, ...(person?.items || []), ...prefix];
-
   const waiting = ai === null && !aiLate;
-  const tail = waiting ? [] : aiLate ? [...weak, ...related, ...(ai || [])] : [...ai, ...weak, ...related];
+  // A genre or request ("anime", "funny heist movies") is answered by Ask
+  // binge.'s picks; titles that merely have the words in their name
+  // ("Anime Manga Explosion") are ranked among the rest, not put first.
+  const byName = !waiting && !aiLate && (intent === 'genre' || intent === 'request');
+  const head = byName ? [...(person?.items || [])] : [...exact, ...(person?.items || []), ...prefix];
+
+  let tail = [];
+  if (!waiting && !aiLate) tail = rankPool({ ai, recs, weak: byName ? [...strong, ...weak] : weak, related }, taste, byName ? REQUEST_WEIGHT : SOURCE_WEIGHT);
+  // Past the wait: what was shown stays put, and the AI's picks (whenever
+  // they come) go after it.
+  if (aiLate) tail = [...rankPool({ recs, weak, related }, taste), ...rankPool({ ai: ai || [] }, taste)];
 
   const seen = new Set();
   const items = [];

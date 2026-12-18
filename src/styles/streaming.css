@@ -1818,52 +1818,80 @@ kbd {
 
 /* ── Search ───────────────────────────────────────────────────── */
 
-/* The search page: the box is the top of the page (the page's heading is
-   for screen readers only), then one line of context, one row of filters
-   and every result in one poster grid. */
+/* ── Search (/search, pages/SearchResults.js) ─────────────────────
+   The box leads; under it, the thing the search is about gets a spotlight
+   (the top title, the person, a title binge. doesn't have, or what Ask
+   binge. understood), then related searches, filters and one grid that
+   keeps loading. Before typing: recent searches, moods and top searches. */
 
 .sr-page { padding-top: 1.75rem; }
 
-.sr-box { margin: 0 0 0.9rem; }
+.sr-box { margin: 0 0 1.5rem; }
 
 .sr-box form {
-  display: flex; align-items: center; gap: 0.75rem; min-height: 60px; padding: 0 0.6rem 0 1.4rem; border-radius: var(--btn-radius);
-  background: rgba(255, 255, 255, 0.08); border: var(--btn-outline-width) solid rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.75);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  display: flex; align-items: center; gap: 0.85rem; min-height: 68px; padding: 0 0.75rem 0 1.6rem; border-radius: var(--btn-radius);
+  background: rgba(255, 255, 255, 0.07); border: var(--btn-outline-width) solid rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.8);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.sr-box form:focus-within { border-color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.1); }
+.sr-box form:focus-within { border-color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.1); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
 
-.st-search-input { flex: 1; min-width: 0; height: 56px; border: 0; background: none; color: #fff; font: inherit; font-size: 1.25rem; font-weight: 600; outline: none; }
+.st-search-input { flex: 1; min-width: 0; height: 64px; border: 0; background: none; color: #fff; font: inherit; font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 650; letter-spacing: -0.01em; outline: none; }
 
-.st-search-input::placeholder { color: rgba(255, 255, 255, 0.5); font-weight: 500; }
+.st-search-input::placeholder { color: rgba(255, 255, 255, 0.45); font-weight: 500; }
 
 .st-search-input::-webkit-search-cancel-button { display: none; }
 
-.sr-box-clear { flex: none; width: 40px; height: 40px; border-radius: var(--btn-icon-radius); border: 0; background: none; color: var(--btn-quiet-text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.sr-box-clear { flex: none; width: 44px; height: 44px; border-radius: var(--btn-icon-radius); border: 0; background: none; color: var(--btn-quiet-text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
 .sr-box-clear:hover { background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
 
-/* What the search found its way to: a person's page, or what Ask binge.
-   understood ("Cozy mystery movies under two hours"). */
-.sr-context { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 0.9rem 0.25rem; }
+/* The top title: the Home spotlight, framed on this page. */
+.sr-spotlight { margin: 0 0 1.75rem; }
 
-.sr-context:empty { display: none; }
+.sr-spotlight .st-hero { margin: 0; min-height: clamp(320px, 34vw, 540px); border-radius: 22px; }
 
-.sr-understood { margin: 0; color: var(--exp-text-dim); font-size: 0.98rem; }
+.sr-spotlight .st-hero-content { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 
-.sr-understood::first-letter { text-transform: uppercase; }
-
-.sr-person-link {
-  display: inline-flex; align-items: center; gap: 0.55rem; min-height: 40px; padding: 0 0.9rem 0 0.3rem; border-radius: var(--btn-radius);
-  border: var(--btn-border-width) solid var(--btn-border-color); background: var(--btn-bg); color: var(--btn-text); font-weight: 700; text-decoration: none;
+/* The person: a large portrait and their name, the whole row a link. */
+.sr-person-spot {
+  display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 1.75rem); margin: 0 0 1.75rem; padding: clamp(1rem, 2.5vw, 1.5rem);
+  border-radius: 22px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.sr-person-link:hover, .sr-person-link:focus-visible { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
+.sr-person-spot:hover, .sr-person-spot:focus-visible { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
 
-.sr-person-link img, .sr-person-initial { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
+.sr-person-spot img, .sr-person-initial { flex: none; width: clamp(84px, 11vw, 132px); height: clamp(84px, 11vw, 132px); border-radius: 50%; object-fit: cover; }
 
-.sr-person-initial { display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.12); }
+.sr-person-initial { display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.1); font-size: 2.6rem; font-weight: 800; }
+
+.sr-person-text { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; flex: 1; }
+
+.sr-person-name { font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+
+.sr-person-meta { color: var(--exp-text-dim); font-size: 1rem; }
+
+.sr-person-go { flex: none; display: inline-flex; align-items: center; gap: 0.45rem; pointer-events: none; }
+
+/* A title binge. doesn't carry. */
+.sr-missing { display: flex; align-items: center; gap: 1.25rem; margin: 0 0 1.75rem; }
+
+.sr-missing img { flex: none; width: clamp(76px, 9vw, 108px); aspect-ratio: 2 / 3; border-radius: 12px; object-fit: cover; opacity: 0.55; filter: grayscale(0.6); }
+
+.sr-missing-title { margin: 0; font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+
+.sr-missing-sub { margin: 0.35rem 0 0; color: var(--exp-text-dim); font-size: 1.05rem; }
+
+/* What Ask binge. understood from a request or mood. */
+.sr-headline { margin: 0 0 1.25rem; max-width: 30ch; font-size: clamp(1.7rem, 3.6vw, 2.9rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; }
+
+/* Related searches (Netflix's "Explore titles related to"). */
+.sr-explore { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 1rem; }
+
+.sr-explore-lead { margin-right: 0.35rem; color: var(--exp-text-dim); font-weight: 700; }
+
+.sr-explore-chip { display: inline-flex; align-items: center; margin: 0; text-decoration: none; }
 
 /* Filters: type chips, then the decade and language dropdowns, one row. */
 .sr-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 0.5rem; }
@@ -1874,37 +1902,103 @@ kbd {
 
 .sr-filters .themed-select { width: auto; min-width: 150px; }
 
+.sr-more-title { margin: 1.25rem 0 0; }
+
 /* A denser grid than the browse pages: results are for scanning. */
 .sr-page .st-grid { grid-template-columns: repeat(auto-fill, minmax(min(168px, 30vw), 1fr)); gap: 1.4rem 0.9rem; }
 
+.sr-end { height: 1px; }
+
 .sr-page .loading-bar-state, .sr-page .empty-state { margin-top: 1.5rem; }
+
+/* Before typing. */
+.sr-landing-section { margin: 0 0 2.5rem; }
+
+.sr-landing-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+
+.sr-landing-sub { margin: 0.3rem 0 0; color: var(--exp-text-dim); }
+
+.sr-text-btn { border: 0; background: none; color: var(--btn-quiet-text); font: inherit; font-weight: 700; cursor: pointer; padding: 0.4rem 0.2rem; }
+
+.sr-text-btn:hover { color: var(--btn-text-hover); }
+
+.sr-recent-list { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0.9rem 0 0; padding: 0; }
+
+.sr-recent-list li { display: flex; align-items: center; }
+
+.sr-recent-chip { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; text-decoration: none; }
+
+.sr-recent-remove { flex: none; width: 32px; height: 32px; margin-left: 0.1rem; border: 0; border-radius: var(--btn-icon-radius); background: none; color: var(--btn-quiet-text); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+.sr-recent-remove:hover { background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
+
+.gs-recent-head button { border: 0; background: none; color: rgba(255, 255, 255, 0.7); font: inherit; font-size: 0.8rem; font-weight: 700; text-transform: none; letter-spacing: 0; cursor: pointer; }
+
+/* Moods: big pills of plain words, each a search. */
+.sr-moods { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+
+.sr-mood {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.25rem 0 1.4rem; border-radius: var(--btn-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color); background: var(--btn-bg); color: var(--btn-text);
+  font-size: 1.05rem; font-weight: 700; text-decoration: none; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sr-mood svg { opacity: 0.55; transition: transform 0.15s ease, opacity 0.15s ease; }
+
+.sr-mood:hover, .sr-mood:focus-visible { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
+
+.sr-mood:hover svg, .sr-mood:focus-visible svg { opacity: 1; transform: translateX(3px); }
+
+/* Top searches: a ranked list, the number set large beside the art. */
+.sr-top-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+
+.sr-top-item { display: flex; align-items: center; gap: 1rem; padding: 0.45rem; border-radius: 16px; color: #fff; text-decoration: none; transition: background-color 0.15s ease; }
+
+.sr-top-item:hover, .sr-top-item:focus-visible { background: rgba(255, 255, 255, 0.06); }
+
+.sr-top-rank {
+  flex: none; width: 2.6ch; text-align: center; font-size: 2.8rem; font-weight: 900; line-height: 1; letter-spacing: -0.05em;
+  color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
+}
+
+.sr-top-item:hover .sr-top-rank, .sr-top-item:focus-visible .sr-top-rank { -webkit-text-stroke-color: #fff; }
+
+.sr-top-art { flex: none; width: 168px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+
+.sr-top-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.sr-top-text { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+
+.sr-top-name { font-weight: 750; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.sr-top-meta { color: var(--exp-text-dim); font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .sr-top-list { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (max-width: 768px) {
   .sr-page { padding-top: 1rem; }
-  .sr-box form { min-height: 52px; padding-left: 1.1rem; }
-  .st-search-input { height: 48px; font-size: 1.05rem; }
+  .sr-box { margin-bottom: 1.1rem; }
+  .sr-box form { min-height: 56px; padding-left: 1.15rem; }
+  .st-search-input { height: 52px; font-size: 1.1rem; }
+  .sr-spotlight .st-hero { min-height: 380px; border-radius: 18px; }
+  .sr-person-go { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: var(--btn-icon-radius); }
+  .sr-person-go-label { display: none; }
+  .sr-explore { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1rem; padding-right: 1rem; }
+  .sr-explore::-webkit-scrollbar { display: none; }
+  .sr-explore-chip, .sr-explore-lead { flex: none; }
   .sr-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1rem; padding-right: 1rem; }
   .sr-filters::-webkit-scrollbar { display: none; }
   .sr-filters .themed-select { flex: none; min-width: 0; }
   .sr-type { flex: none; }
   .sr-page .st-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 0.6rem; }
+  .sr-moods { gap: 0.5rem; }
+  .sr-mood { min-height: 42px; font-size: 0.92rem; padding: 0 0.95rem; }
+  .sr-mood svg { display: none; }
+  .sr-top-rank { font-size: 2.1rem; }
+  .sr-top-art { width: 128px; }
 }
-
-.sr-recent { margin-top: 1rem; }
-
-.sr-recent-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.55); }
-
-.sr-recent-head button, .gs-recent-head button { border: 0; background: none; color: rgba(255, 255, 255, 0.7); font: inherit; font-size: 0.8rem; font-weight: 700; text-transform: none; letter-spacing: 0; cursor: pointer; }
-
-.sr-recent ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
-
-.sr-recent li { display: flex; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-
-.sr-recent-term { flex: 1; display: flex; align-items: center; gap: 0.6rem; min-height: 48px; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
-
-.sr-recent-remove { flex: none; width: 36px; height: 36px; border: 0; border-radius: var(--btn-icon-radius); background: none; color: var(--btn-quiet-text); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-
-.sr-recent-remove:hover { background: var(--btn-quiet-bg-hover); color: var(--btn-text-hover); }
 
 .sr-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
 

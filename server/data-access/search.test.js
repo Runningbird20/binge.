@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const catalogDb = require('../catalogDb');
 const { applySchema } = require('../catalogSchema');
-const { searchCatalog, searchNorm, similarity, wordSimilarity } = require('../catalogSearch');
+const { searchCatalog, searchNorm, similarity, typoGrams, wordSimilarity } = require('../catalogSearch');
 const { executeQuery } = require('./query');
 
 const NOW = new Date('2026-11-04T12:00:00Z');
@@ -81,4 +81,17 @@ test('search columns stay in step with title changes', async () => {
   assert.equal((await top('poulain', 'movie'))[0].title, 'Amélie Poulain');
   const rows = (await executeQuery({ table: 'movies', columns: '*', filters: [{ column: 'source_key', operator: 'eq', value: 'tmdb:movie:194' }] })).data;
   assert.equal(Object.keys(rows[0]).some((k) => k.startsWith('search_')), false, 'helper columns are not returned');
+});
+
+test('typo search leaves out the commonest trigrams, so it reads far fewer rows', () => {
+  const grams = typoGrams('the godfathr');
+  assert.ok(!grams.includes('the'));
+  assert.ok(grams.includes('odf') && grams.includes('dfa'));
+  // Nothing uncommon to go on: the least common of what's there.
+  assert.equal(typoGrams('the ing').length, 2);
+});
+
+test('a misspelt title is still found', async () => {
+  assert.equal((await top('brekaing bad', 'tv'))[0]?.title, 'Breaking Bad');
+  assert.equal((await top('stranger thngs', 'tv'))[0]?.title, 'Stranger Things');
 });
