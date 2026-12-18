@@ -120,7 +120,7 @@ const MAX = '\u{10FFFF}';
 // matches thousands of titles; exact and prefix matches are fetched
 // separately, so the cap only trims substring-only matches.
 const SUBSTRING_CAP = 2000;
-const TYPO_CAP = 300;
+const TYPO_CAP = 600;
 const phrase = (text) => `"${text.replace(/"/g, '""')}"`;
 
 const KINDS = [
@@ -170,17 +170,47 @@ function substringStatements(kind, { qn, qc, qs }, args) {
   return stmts;
 }
 
-// Pass 2 candidates: titles sharing the most trigrams with the query.
-function typoStatement(kind, qn, args) {
+// Trigrams in over 1% of titles, most common first (measured on TMDB's
+// 235k most popular films and 130k series, as many as the catalog holds).
+// "the" is in 13% of titles, "ing" 4%: a typo search over them ranked 15–40k
+// rows per table, 2–8s on Turso and billed per row read.
+const COMMON_TRIGRAMS = [
+  'the ing and ter ers est ent her ion der man ste sto ist les eri sta all tor',
+  'nde res ill ver ere lan hes lle ran ang ant ast ine tra int art per igh ate',
+  'ive oft ame one rea che ove ght ein cha ede era tio end our ell nte mar for',
+  'fth ris ela hel del mer ome ema nge str hem lin ati sho ess ies par nth des',
+  'ara ons rie ade hea ide sof men eat ero las und ear nce sin sch son ont tin',
+  'die ven ina ica kin ari mas con ama ith eli tur den ele ert ret ali heb ale',
+  'ana anc eve ain ind ins wit',
+].join(' ').split(' ');
+const COMMONNESS = new Map(COMMON_TRIGRAMS.map((gram, i) => [gram, COMMON_TRIGRAMS.length - i]));
+
+// The query's trigrams worth searching by: the uncommon ones, which find a
+// misspelt title among few candidates ("odf", "dfa" for "the godfathr"),
+// plus the two least common of the rest, so a typo whose only uncommon
+// trigrams are its own mistakes ("spfder man") still finds the title. The
+// 20 most common ("the", "ing", "and"…) only when nothing else is left.
+const VERY_COMMON = 20;
+function typoGrams(qn) {
   const grams = new Set();
   for (const word of qn.split(' ')) {
     const chars = Array.from(word);
     for (let i = 0; i + 3 <= chars.length; i += 1) grams.add(chars.slice(i, i + 3).join(''));
   }
-  if (!grams.size) return null;
+  const rare = [...grams].filter((gram) => !COMMONNESS.has(gram));
+  const common = [...grams].filter((gram) => COMMONNESS.has(gram)).sort((a, b) => COMMONNESS.get(a) - COMMONNESS.get(b));
+  const usable = common.filter((gram) => COMMONNESS.get(gram) <= COMMON_TRIGRAMS.length - VERY_COMMON);
+  const picked = rare.concat(usable.slice(0, 2));
+  return picked.length >= 2 ? picked : picked.concat(common.filter((gram) => !picked.includes(gram)).slice(0, 2 - picked.length));
+}
+
+// Pass 2 candidates: titles sharing the most trigrams with the query.
+function typoStatement(kind, qn, args) {
+  const grams = typoGrams(qn);
+  if (!grams.length) return null;
   return {
     sql: `SELECT ${kind.columns} FROM ${kind.table} WHERE id IN (SELECT rowid FROM ${kind.fts} WHERE ${kind.fts} MATCH :match ORDER BY rank LIMIT ${TYPO_CAP}) AND ${kind.filter}`,
-    args: { ...args, match: `search_norm : (${[...grams].map(phrase).join(' OR ')})` },
+    args: { ...args, match: `search_norm : (${grams.map(phrase).join(' OR ')})` },
   };
 }
 
@@ -281,5 +311,6 @@ module.exports = {
   similarity,
   wordSimilarity,
   searchCatalog,
+  typoGrams,
   SEARCHABLE,
 };
