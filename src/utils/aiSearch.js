@@ -15,15 +15,27 @@ export function isConversational(query) {
   return words.length >= 5 || (words.length >= 3 && REQUEST_WORDS.test(query));
 }
 
-// { summary, items } — items are catalog rows with `_reason`.
+// { summary, items, intent, related, discover, wanted }:
+//   items    catalog rows of the AI's picks, with `_reason`, best first;
+//   intent   'title' | 'person' | 'genre' | 'request';
+//   related  a few searches to try next ("caper comedies");
+//   discover TMDB discover params per type ({ movie, tv }) for endless results;
+//   wanted   the title they meant: { tmdb, item } (item null when binge.
+//            doesn't have it), only for a title search.
 // kidsSafe: the profile's maturity restriction (picks over it are dropped).
 export async function askBinge(query, { kidsSafe = false } = {}) {
   const result = await api.post('/extras/ai/picks', { q: query });
   const picks = result?.picks || [];
-  const normalized = picks.map((pick) => ({ pick, tmdb: normalizeTmdbResult({ ...pick.raw, media_type: pick.mediaType === 'tv_show' ? 'tv' : 'movie' }, pick.mediaType) }));
+  const toTmdb = (pick) => normalizeTmdbResult({ ...pick.raw, media_type: pick.mediaType === 'tv_show' ? 'tv' : 'movie' }, pick.mediaType);
+  const normalized = picks.map((pick) => ({ pick, tmdb: toTmdb(pick) }));
+  const wantedTmdb = result?.wanted?.raw ? toTmdb(result.wanted) : null;
+  const ofType = (type) => [
+    ...normalized.filter((entry) => entry.pick.mediaType === type).map((entry) => entry.tmdb),
+    ...(wantedTmdb && result.wanted.mediaType === type ? [wantedTmdb] : []),
+  ];
   const [movies, shows] = await Promise.all([
-    resolveTmdbItems(normalized.filter((entry) => entry.pick.mediaType === 'movie').map((entry) => entry.tmdb), 'movie', { kidsSafe }),
-    resolveTmdbItems(normalized.filter((entry) => entry.pick.mediaType === 'tv_show').map((entry) => entry.tmdb), 'tv_show', { kidsSafe }),
+    resolveTmdbItems(ofType('movie'), 'movie', { kidsSafe }),
+    resolveTmdbItems(ofType('tv_show'), 'tv_show', { kidsSafe }),
   ]);
   const byKey = new Map([...movies, ...shows].map((item) => [`${item.media_type}:${item._tmdb?.tmdbId}`, item]));
   const items = normalized
@@ -32,5 +44,15 @@ export async function askBinge(query, { kidsSafe = false } = {}) {
       return item ? { ...item, _reason: pick.why } : null;
     })
     .filter(Boolean);
-  return { summary: result?.summary || '', items };
+  const wanted = wantedTmdb
+    ? { tmdb: wantedTmdb, item: byKey.get(`${result.wanted.mediaType}:${result.wanted.tmdbId}`) || null }
+    : null;
+  return {
+    summary: result?.summary || '',
+    items,
+    intent: result?.intent || 'request',
+    related: Array.isArray(result?.related) ? result.related : [],
+    discover: result?.discover || null,
+    wanted,
+  };
 }

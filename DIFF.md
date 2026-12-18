@@ -54,6 +54,9 @@ Checked against the code on 2026-11-05. **When a feature ships on only some apps
 |---|:-:|:-:|:-:|:-:|---|
 | Type / decade / language filters | ✓ | ✓ | — | — | Results page only (`utils/searchFilters.js`). |
 | Search results as one blended list (title matches, then Ask binge.'s picks mixed in) | ✓ | ✓ | — | — | `utils/searchBlend.js`. The TV apps show Ask binge.'s picks first, then the title matches below. |
+| Search that keeps loading as you scroll (discover / recommendations / trending) | ✓ | ✓ | — | — | `utils/searchFeed.js`. |
+| Top result spotlight, "not on binge." answer, related searches, search as you type | ✓ | ✓ | — | — | `pages/SearchResults.js`. |
+| Search landing (moods, top searches) | ✓ | ✓ | — | — | `SearchLanding` in `pages/SearchResults.js`. |
 | People in search (with a link to their page) | ✓ | ✓ | ◐ | ◐ | TV apps mix an actor's best-known titles into the results; there's no person result. |
 | Recent searches | ✓ | ✓ | ✓ | ✓ | The TV apps keep the last 8 per profile, on that TV. |
 | Voice search | — | — | ✓ | ◐ | Apple TV: system dictation. Fire TV: only the Fire TV keyboard's mic. |

@@ -1,4 +1,4 @@
-import { blendSearch, normTitle, resultKey, strongMatches, titleStrength } from './searchBlend';
+import { blendSearch, normTitle, rankPool, resultKey, searchScore, strongMatches, tasteFit, titleStrength } from './searchBlend';
 
 const movie = (id, title, extra = {}) => ({ id, title, media_type: 'movie', ...extra });
 const show = (id, title, extra = {}) => ({ id, title, _type: 'tv', ...extra });
@@ -109,5 +109,77 @@ describe('blendSearch', () => {
   it('stops at the limit', () => {
     const many = Array.from({ length: 100 }, (_, i) => movie(i + 100, `Pick ${i}`));
     expect(blendSearch({ query: 'pick', titles: [], ai: many, limit: 80 }).items).toHaveLength(80);
+  });
+});
+
+describe('second-stage ranking', () => {
+  const taste = {
+    genres: new Map([['Comedy', 1], ['Crime', 0.6]]),
+    dislikedGenres: new Map([['Horror', 1]]),
+    languages: new Map([['ml', 0.5], ['en', 0.4]]),
+  };
+
+  it('scores how a title fits the profile, less what it dislikes', () => {
+    expect(tasteFit(movie(1, 'A', { genre: 'Comedy, Crime' }), taste)).toBeGreaterThan(0.5);
+    expect(tasteFit(movie(2, 'B', { genre: 'Horror' }), taste)).toBeLessThan(0);
+    expect(tasteFit(movie(3, 'C', { genre: 'Drama', original_language: 'ml' }), taste)).toBeCloseTo(0.35);
+    expect(tasteFit(movie(4, 'D', { genre: 'Comedy' }), null)).toBe(0);
+  });
+
+  it('weighs a better-rated, better-liked title above a weak one from the same place', () => {
+    const good = movie(1, 'Good', { vote_average: 8.4, popularity: 300, genre: 'Comedy' });
+    const poor = movie(2, 'Poor', { vote_average: 4.1, popularity: 2, genre: 'Horror' });
+    expect(searchScore(good, { weight: 0.7, taste })).toBeGreaterThan(searchScore(poor, { weight: 0.7, taste }));
+  });
+
+  it("keeps the AI's top picks above loose word matches", () => {
+    const ranked = rankPool({
+      ai: [movie(1, 'Pick one'), movie(2, 'Pick two')],
+      related: [movie(3, 'Word match', { vote_average: 9, popularity: 900 })],
+    }, null);
+    expect(titlesOf(ranked)).toEqual(['Pick one', 'Pick two', 'Word match']);
+  });
+
+  it('keeps a title once, at its best place', () => {
+    const ranked = rankPool({ related: [movie(1, 'Twice')], ai: [movie(1, 'Twice'), movie(2, 'Other')] }, null);
+    expect(titlesOf(ranked)).toEqual(['Twice', 'Other']);
+  });
+
+  it('lets taste reorder close calls among the picks', () => {
+    const ranked = rankPool({ recs: [movie(1, 'Scary', { genre: 'Horror' }), movie(2, 'Funny', { genre: 'Comedy' })] }, taste);
+    expect(titlesOf(ranked)).toEqual(['Funny', 'Scary']);
+  });
+
+  it('mixes the top title\'s recommendations in with the picks', () => {
+    const result = blendSearch({
+      query: 'interstellar',
+      titles: [movie(1, 'Interstellar')],
+      ai: [movie(2, 'Gravity')],
+      recs: [movie(3, 'The Martian')],
+    });
+    expect(titlesOf(result.items)).toEqual(['Interstellar', 'Gravity', 'The Martian']);
+  });
+});
+
+describe('a genre or request search', () => {
+  it("puts Ask binge.'s picks before titles that only have the words in their name", () => {
+    const named = [
+      { id: 1, title: 'Anime', media_type: 'movie' },
+      { id: 2, title: 'Anime Manga Explosion', media_type: 'movie' },
+    ];
+    const picks = [{ id: 10, title: 'Frieren', media_type: 'tv_show' }, { id: 11, title: 'Spirited Away', media_type: 'movie' }];
+    const { items } = blendSearch({ query: 'anime', titles: named, ai: picks, intent: 'genre' });
+    expect(items.slice(0, 2).map((item) => item.title)).toEqual(['Frieren', 'Spirited Away']);
+    expect(items.map((item) => item.title)).toEqual(expect.arrayContaining(['Anime', 'Anime Manga Explosion']));
+  });
+
+  it('keeps an exact title first for a title search', () => {
+    const { items } = blendSearch({
+      query: 'anime',
+      titles: [{ id: 1, title: 'Anime', media_type: 'movie' }],
+      ai: [{ id: 10, title: 'Frieren', media_type: 'tv_show' }],
+      intent: 'title',
+    });
+    expect(items[0].title).toBe('Anime');
   });
 });

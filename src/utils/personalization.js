@@ -504,6 +504,20 @@ function becauseRows(seedLists, scoredByTmdbId, taste, limit) {
     .slice(0, limit);
 }
 
+// The active profile's taste alone (genre and language weights, disliked
+// genres), without building any rows: search uses it to lean the order of
+// its results toward what this profile watches. Kept 10 minutes.
+const tasteCache = new Map();
+export async function fetchTasteProfile() {
+  const key = getActiveProfileId() || 'default';
+  const cached = tasteCache.get(key);
+  if (cached && Date.now() - cached.ts < CACHE_TTL_MS) return cached.value;
+  const { history } = await loadHistory();
+  const value = buildTaste(history);
+  tasteCache.set(key, { ts: Date.now(), value });
+  return value;
+}
+
 const resultCache = new Map();
 
 function cacheKeyFor(mediaTypes, kidsSafe) {

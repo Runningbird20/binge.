@@ -234,16 +234,25 @@ router.get('/subtitles', async (req, res) => {
 // ── Conversational search (Groq) ───────────────────────────────────────
 
 const AI_MODEL = 'openai/gpt-oss-120b';
+const AI_FALLBACK_MODEL = 'openai/gpt-oss-20b';
+const GENRE_NAMES = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Family', 'Fantasy', 'History',
+  'Horror', 'Music', 'Mystery', 'Romance', 'Science Fiction', 'Thriller', 'War', 'Western'];
 const aiSystem = () => `You are the search box of a streaming site (movies and TV). Today is ${new Date().toISOString().slice(0, 10)}.
-The viewer may type an exact title, a person, or a request in plain words. Reply with JSON only:
-{"media_type":"movie"|"tv"|"any","max_runtime":number|null,"summary":"one short sentence restating what they want",
+The viewer may type an exact title, a person, a genre or mood, or a request in plain words. Reply with JSON only:
+{"intent":"title"|"person"|"genre"|"request",
+ "title":{"title":"","year":0,"media_type":"movie"|"tv"}|null,
+ "media_type":"movie"|"tv"|"any","max_runtime":number|null,"summary":"one short sentence restating what they want",
  "languages":["ISO 639-1 codes the request implies, e.g. Malayalam/Mollywood→ml, Hindi/Bollywood→hi, Tamil→ta, Telugu→te, Korean/K-drama→ko, Japanese/anime→ja; [] if none"],
  "min_year":number|null,"max_year":number|null,
+ "genres":["0-2 of: ${GENRE_NAMES.join(', ')}"],
+ "keywords":["0-3 short TMDB-style themes, e.g. heist, time travel, small town, serial killer, coming of age"],
+ "related":["4-6 short searches the viewer might try next: close moods, a famous example title, a subgenre"],
  "suggestions":[{"title":"","year":0,"media_type":"movie"|"tv","why":"max 14 words, specific to their request"}]}
-Rules: If they typed a title (even partly or misspelled), the first suggestions are that title and its sequels/seasons, then close matches.
+Rules: intent "title" when they typed a title (even partly or misspelled): put it in "title", and the first suggestions are that title and its sequels/seasons, then titles like it.
+intent "person" for an actor or director: suggest their best-known work. "genre" for a genre or mood in a word or two ("anime", "cozy mystery"); "request" for anything longer.
 "new", "latest", "recent" or "this year" means released in the last 12 months: set min_year to ${new Date().getFullYear() - 1} and only suggest titles from then on.
 A named era ("90s", "from 2015") sets min_year/max_year. Only set "languages" when the viewer names a language, country or film industry; then every suggestion must be in it.
-Give 14 suggestions of real titles that genuinely fit (mood, pace, length, era, language). Never include a title they named as a reference.
+Give 20 suggestions of real titles that genuinely fit (mood, pace, length, era, language), the best fits first. Never include a title they named as a reference.
 Respect runtime limits (minutes) for movies.`;
 
 const aiHits = new Map(); // ip -> [timestamps]
@@ -305,10 +314,60 @@ async function titleMatches(q) {
     .filter((hit) => {
       const name = normalizeTitle(hit.title || hit.name);
       const original = normalizeTitle(hit.original_title || hit.original_name);
-      return name === wanted || original === wanted || name.startsWith(`${wanted} `) || (wanted.length >= 4 && name.includes(wanted));
+      // Exact or "starts with" only: a word inside a longer name ("the bear"
+      // → Masha and the Bear) is the catalog search's business.
+      return name === wanted || original === wanted || name.startsWith(`${wanted} `);
     })
     .slice(0, 6)
     .map((hit) => ({ tmdbId: hit.id, mediaType: hit.media_type === 'tv' ? 'tv_show' : 'movie', raw: hit, why: 'Title match' }));
+}
+
+// TMDB keyword ids for the themes the model named ("heist" → 10051), so
+// the page can page through every title with that theme.
+async function keywordIds(words) {
+  const ids = await Promise.all((words || []).slice(0, 3).map(async (word) => {
+    const params = new URLSearchParams({ api_key: tmdbKey(), query: String(word).slice(0, 40) });
+    const data = await getJson(`${TMDB}/search/keyword?${params}`).catch(() => null);
+    const wanted = normalizeTitle(word);
+    const hit = (data?.results || []).find((k) => normalizeTitle(k.name) === wanted) || (data?.results || [])[0];
+    return hit ? hit.id : null;
+  }));
+  return [...new Set(ids.filter(Boolean))];
+}
+
+const TMDB_GENRE_IDS = {
+  movie: { Action: 28, Adventure: 12, Animation: 16, Comedy: 35, Crime: 80, Documentary: 99, Drama: 18, Family: 10751, Fantasy: 14, History: 36, Horror: 27, Music: 10402, Mystery: 9648, Romance: 10749, 'Science Fiction': 878, Thriller: 53, War: 10752, Western: 37 },
+  // TV has no Horror, Thriller, Romance, History or Music genre on TMDB.
+  tv: { Action: 10759, Adventure: 10759, Animation: 16, Comedy: 35, Crime: 80, Documentary: 99, Drama: 18, Family: 10751, Fantasy: 10765, Mystery: 9648, 'Science Fiction': 10765, War: 10768, Western: 37 },
+};
+
+// A TMDB discover recipe per media type for the page's endless results:
+// the genres and themes of the search, its language, years and runtime.
+// Only for genre / request searches (a title or a person has its own lists).
+function discoverRecipe({ intent, mediaType, genres, keywords, languages, minYear, maxYear, maxRuntime }) {
+  if (intent !== 'genre' && intent !== 'request') return null;
+  if (!genres.length && !keywords.length && !languages.length && !minYear) return null;
+  const kinds = mediaType === 'any' ? ['movie', 'tv'] : [mediaType];
+  const recipe = {};
+  for (const kind of kinds) {
+    const params = { sort_by: 'popularity.desc', 'vote_count.gte': languages.length || minYear ? '5' : '40' };
+    const genreIds = [...new Set(genres.map((g) => TMDB_GENRE_IDS[kind][g]).filter(Boolean))];
+    // Nothing that narrows this type (a horror search has no TV genre):
+    // leave it out rather than list every popular series.
+    if (!genreIds.length && !keywords.length && !languages.length && !minYear) continue;
+    // Genres are all required (comma), so with themes only the main one is:
+    // "anime" is Animation + the anime theme, fantasy or not.
+    if (genreIds.length) params.with_genres = (keywords.length ? genreIds.slice(0, 1) : genreIds).join(',');
+    if (keywords.length) params.with_keywords = keywords.join('|');
+    if (languages.length) params.with_original_language = languages.join('|');
+    const dateField = kind === 'tv' ? 'first_air_date' : 'primary_release_date';
+    if (minYear) params[`${dateField}.gte`] = `${minYear}-01-01`;
+    if (maxYear) params[`${dateField}.lte`] = `${maxYear}-12-31`;
+    if (kind === 'movie' && maxRuntime) params['with_runtime.lte'] = String(maxRuntime);
+    if (kind === 'movie') params['with_runtime.gte'] = '60';
+    recipe[kind] = params;
+  }
+  return Object.keys(recipe).length ? recipe : null;
 }
 
 const LANGUAGE_NAMES = { ml: 'Malayalam', hi: 'Hindi', ta: 'Tamil', te: 'Telugu', ko: 'Korean', ja: 'Japanese', kn: 'Kannada', bn: 'Bengali', es: 'Spanish', fr: 'French' };
@@ -319,27 +378,35 @@ router.post('/ai/picks', async (req, res) => {
   if (!process.env.GROQ_API_KEY) return res.status(503).json({ error: 'AI search isn’t set up (GROQ_API_KEY).' });
   if (aiRateLimited(req.ip)) return res.status(429).json({ error: 'Too many searches at once — try again in a minute.' });
   try {
-    const result = await remember(`ai2:${new Date().toISOString().slice(0, 10)}:${q.toLowerCase()}`, 3600000, async () => {
+    const result = await remember(`ai3:${new Date().toISOString().slice(0, 10)}:${q.toLowerCase()}`, 3600000, async () => {
       const exact = titleMatches(q); // in parallel with the model
-      const completion = await getJson('https://api.groq.com/openai/v1/chat/completions', {
+      const ask = (model) => getJson('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: AI_MODEL,
+          model,
           response_format: { type: 'json_object' },
           reasoning_effort: 'low',
           temperature: 0.3,
           messages: [{ role: 'system', content: aiSystem() }, { role: 'user', content: q }],
         }),
-      });
-      let parsed = {};
-      try { parsed = JSON.parse(completion.choices?.[0]?.message?.content || '{}'); } catch { parsed = {}; }
+      }).then((completion) => JSON.parse(completion.choices?.[0]?.message?.content || ''));
+      // The smaller model when the big one fails or is rate limited (Groq's
+      // limits are per model), or its answer doesn't arrive as JSON.
+      const parsed = await ask(AI_MODEL).catch(() => ask(AI_FALLBACK_MODEL));
       const maxRuntime = Number(parsed.max_runtime) || null;
       const languages = (Array.isArray(parsed.languages) ? parsed.languages : []).map((l) => String(l).toLowerCase().slice(0, 2)).filter((l) => /^[a-z]{2}$/.test(l));
       const minYear = Number(parsed.min_year) || null;
       const maxYear = Number(parsed.max_year) || null;
       const mediaType = parsed.media_type === 'tv' || parsed.media_type === 'movie' ? parsed.media_type : 'any';
-      const suggestions = (Array.isArray(parsed.suggestions) ? parsed.suggestions : []).slice(0, 16);
+      const suggestions = (Array.isArray(parsed.suggestions) ? parsed.suggestions : []).slice(0, 22);
+      const intent = ['title', 'person', 'genre', 'request'].includes(parsed.intent) ? parsed.intent : 'request';
+      const genres = (Array.isArray(parsed.genres) ? parsed.genres : []).filter((g) => GENRE_NAMES.includes(g)).slice(0, 2);
+      const related = (Array.isArray(parsed.related) ? parsed.related : []).map((r) => String(r).trim().slice(0, 40)).filter(Boolean).slice(0, 6);
+      const keywordsLookup = keywordIds(Array.isArray(parsed.keywords) ? parsed.keywords : []);
+      // The title they meant, checked on TMDB, so the page can say when
+      // binge. doesn't have it and show what's like it instead.
+      const wantedLookup = intent === 'title' && parsed.title?.title ? verifyOnTmdb(parsed.title, null) : Promise.resolve(null);
       // Verify every title on TMDB so nothing made-up gets through, and keep
       // only those that fit the language and years the request asked for.
       const fits = (pick) => {
@@ -360,16 +427,25 @@ router.post('/ai/picks', async (req, res) => {
         }));
       }
       const seen = new Set();
-      const picks = [...(await exact), ...verified, ...extra].filter((pick) => {
+      // Exact-title hits only lead a title search ("anime" isn't asking for
+      // a film called Anime Supremacy, nor "tom hanks" for documentaries).
+      const picks = [...(intent === 'title' ? await exact : []), ...verified, ...extra].filter((pick) => {
         const key = `${pick.mediaType}:${pick.tmdbId}`;
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
       }).slice(0, 30);
-      return { summary: String(parsed.summary || '').slice(0, 200), maxRuntime, languages, minYear, picks };
+      const [keywords, wanted] = await Promise.all([keywordsLookup, wantedLookup]);
+      const discover = discoverRecipe({ intent, mediaType, genres, keywords, languages, minYear, maxYear, maxRuntime });
+      return {
+        summary: String(parsed.summary || '').slice(0, 200), maxRuntime, languages, minYear, picks,
+        intent, genres, related, discover,
+        wanted: wanted ? { tmdbId: wanted.tmdbId, mediaType: wanted.mediaType, raw: wanted.raw } : null,
+      };
     });
     res.json(result);
   } catch (error) {
+    console.error('[ai/picks]', error.message);
     res.status(502).json({ error: 'The AI search didn’t respond. Try again.' });
   }
 });
