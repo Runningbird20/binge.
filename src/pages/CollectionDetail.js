@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CaretLeft } from '@phosphor-icons/react';
+import BackToTop from '../components/BackToTop';
 import Navbar from '../components/Navbar';
 import TitleCard from '../components/TitleCard';
 import LoadingBar from '../components/LoadingBar';
@@ -9,7 +10,8 @@ import { maturityRestriction } from '../utils/kidsMode';
 import { loadCollections, sharedFeed, visibleCollections } from '../utils/collections';
 
 // /collections/:id: one set as a grid that keeps loading as you scroll. Its
-// back link goes to the set's topic (/collections?group=…).
+// back link goes to the set's topic (/collections?group=…); after a few
+// screens, BackToTop jumps back up to it.
 export default function CollectionDetail() {
   const { id } = useParams();
   const { activeProfile } = useAuth();
@@ -20,6 +22,7 @@ export default function CollectionDetail() {
   const [status, setStatus] = useState('loading'); // loading | more | idle | done | error
   const feedRef = useRef(null);
   const sentinelRef = useRef(null);
+  const topRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -69,7 +72,7 @@ export default function CollectionDetail() {
   return (
     <div className="app-layout">
       <Navbar />
-      <main className="page-content coll-page">
+      <main className="page-content coll-page" ref={topRef}>
         <Link to={topic ? `/collections?group=${encodeURIComponent(topic.id)}` : '/collections'} className="coll-back">
           <CaretLeft size={16} weight="bold" aria-hidden="true" /> {topic ? topic.title : 'Collections'}
         </Link>
@@ -111,6 +114,7 @@ export default function CollectionDetail() {
         {status === 'idle' && (
           <div className="coll-more"><button type="button" className="st-btn td-resume-control td-play--compact" onClick={loadMore}>Show more</button></div>
         )}
+        <BackToTop targetRef={topRef} />
       </main>
     </div>
   );

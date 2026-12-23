@@ -279,6 +279,37 @@
 
 .st-hero-nav--right { right: 1rem; }
 
+/* Back to top on long grids (BackToTop): the default round button, bottom
+   right, above the phone's bottom nav and under the title popup (1100). */
+.st-back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--btn-icon-radius);
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: background 0.15s, border-color 0.15s;
+  animation: st-back-to-top-in 0.2s ease-out;
+}
+
+.st-back-to-top:hover { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
+
+.st-back-to-top:focus-visible { outline: none; box-shadow: var(--st-focus); }
+
+html.has-bottom-nav .st-back-to-top { right: 16px; bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 16px); }
+
+@keyframes st-back-to-top-in { from { opacity: 0; translate: 0 8px; } }
+
 .st-hero-dots {
   position: absolute;
   right: var(--st-gutter);
