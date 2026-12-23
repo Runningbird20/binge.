@@ -1,15 +1,17 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import BrowseView from '../components/BrowseView';
 import MediaDetailsModal from '../components/MediaDetailsModal';
 import PullToRefresh from '../components/PullToRefresh';
 import CatalogView from '../components/catalog/CatalogView';
+import { isRemovalPending, removeWithUndo } from '../components/UndoToast';
 import { CATALOGS } from '../components/catalog/catalogs';
 import {
   addSupabaseWatchlistItem,
   fetchSupabaseRatingMap,
   fetchSupabaseWatchlistStatusMap,
+  removeSupabaseWatchlistItem,
   updateSupabaseWatchlistStatus,
   saveSupabaseRating,
 } from '../utils/supabaseData';
@@ -17,6 +19,14 @@ import {
 // The Movies and Series pages (Movies.js / TVShows.js): the rows landing
 // (BrowseView), the filterable grid (components/catalog/CatalogView) and the
 // title popup. What differs between the two is their CATALOGS entry.
+
+// The library rows whose removal is still waiting on its Undo popup stay off
+// the page when the list reloads (the Undo popup's key is the row id, as on
+// Profile).
+function withoutPendingRemovals(map) {
+  return Object.fromEntries(Object.entries(map || {}).filter(([, entry]) => !isRemovalPending(`watchlist:${entry?.id}`)));
+}
+
 export default function CatalogPage({ mediaType }) {
   const catalog = CATALOGS[mediaType];
   const [searchParams] = useSearchParams();
@@ -33,6 +43,12 @@ export default function CatalogPage({ mediaType }) {
   const [refreshKey, setRefreshKey] = useState(0);
   const [watchlistStatusMap, setWatchlistStatusMap] = useState({});
   const [addingWatchlistIds, setAddingWatchlistIds] = useState(() => new Set());
+  // media id -> { entry, undo } for removals waiting on their Undo popup.
+  const pendingRemovals = useRef(new Map());
+  const loadWatchlistStatuses = useCallback(
+    () => fetchSupabaseWatchlistStatusMap(mediaType).then(withoutPendingRemovals),
+    [mediaType],
+  );
 
   function handleRefresh() {
     setRefreshKey((key) => key + 1);
@@ -47,13 +63,54 @@ export default function CatalogPage({ mediaType }) {
 
   useEffect(() => {
     let cancelled = false;
-    fetchSupabaseWatchlistStatusMap(mediaType)
+    loadWatchlistStatuses()
       .then((map) => { if (!cancelled) setWatchlistStatusMap(map); })
       .catch(() => {});
     return () => { cancelled = true; };
-  }, [mediaType]);
+  }, [loadWatchlistStatuses]);
+
+  const handleQuickStatusChange = useCallback((item, entry, nextStatus) => {
+    setWatchlistStatusMap((prev) => ({ ...prev, [item.id]: { ...prev[item.id], status: nextStatus } }));
+    if (!entry?.id) return;
+    updateSupabaseWatchlistStatus(entry.id, nextStatus).catch(() => {
+      setWatchlistStatusMap((prev) => ({ ...prev, [item.id]: entry }));
+    });
+  }, []);
+
+  // Choosing a title's current status again on its grid tile: off the list
+  // at once (the "+" comes back), deleted when the Undo popup runs out.
+  const handleQuickRemove = useCallback((item, entry) => {
+    if (!entry?.id) return;
+    setWatchlistStatusMap((prev) => {
+      const next = { ...prev };
+      delete next[item.id];
+      return next;
+    });
+    const handle = removeWithUndo({
+      key: `watchlist:${entry.id}`,
+      message: `Removed “${item.title || 'that'}” from My List.`,
+      onUndo: () => {
+        pendingRemovals.current.delete(item.id);
+        setWatchlistStatusMap((prev) => ({ ...prev, [item.id]: entry }));
+      },
+      onCommit: () => {
+        pendingRemovals.current.delete(item.id);
+        return removeSupabaseWatchlistItem(entry.id);
+      },
+    });
+    pendingRemovals.current.set(item.id, { entry, undo: handle.undo });
+  }, []);
 
   const handleQuickAdd = useCallback(async (item) => {
+    // "+" again before the Undo popup ran out: the row is still there, so
+    // keep it (cancelling the delete) as Plan to Watch, like a new add.
+    const pending = pendingRemovals.current.get(item.id);
+    if (pending) {
+      pending.undo();
+      if (pending.entry.status !== 'plan_to_watch') handleQuickStatusChange(item, pending.entry, 'plan_to_watch');
+      setDetailMessage(`"${item.title}" added to your watchlist.`);
+      return;
+    }
     setAddingWatchlistIds((prev) => new Set(prev).add(item.id));
     setDetailMessage('');
     try {
@@ -69,15 +126,7 @@ export default function CatalogPage({ mediaType }) {
         return next;
       });
     }
-  }, [mediaType]);
-
-  const handleQuickStatusChange = useCallback((item, entry, nextStatus) => {
-    setWatchlistStatusMap((prev) => ({ ...prev, [item.id]: { ...prev[item.id], status: nextStatus } }));
-    if (!entry?.id) return;
-    updateSupabaseWatchlistStatus(entry.id, nextStatus).catch(() => {
-      setWatchlistStatusMap((prev) => ({ ...prev, [item.id]: entry }));
-    });
-  }, []);
+  }, [mediaType, handleQuickStatusChange]);
 
   useEffect(() => {
     if (!openId) return undefined;
@@ -168,6 +217,7 @@ export default function CatalogPage({ mediaType }) {
             addingWatchlistIds={addingWatchlistIds}
             onQuickAdd={handleQuickAdd}
             onQuickStatusChange={handleQuickStatusChange}
+            onQuickRemove={handleQuickRemove}
           />
           </>
           )}
@@ -187,7 +237,7 @@ export default function CatalogPage({ mediaType }) {
           isAddingWatchlist={addingWatchlistIds.has(selectedItem.id)}
           detailMessage={detailMessage}
           autoPlay={playImmediately}
-          onLibraryChange={() => fetchSupabaseWatchlistStatusMap(mediaType).then(setWatchlistStatusMap).catch(() => {})}
+          onLibraryChange={() => loadWatchlistStatuses().then(setWatchlistStatusMap).catch(() => {})}
         />
       )}
     </div>

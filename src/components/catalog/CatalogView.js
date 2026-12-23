@@ -87,6 +87,7 @@ export default function CatalogView({
   addingWatchlistIds,
   onQuickAdd,
   onQuickStatusChange,
+  onQuickRemove,
 }) {
   const catalog = CATALOGS[mediaType];
   const [items, setItems] = useState([]);
@@ -457,6 +458,7 @@ export default function CatalogView({
                 addingWatchlist={addingWatchlistIds.has(item.id)}
                 onAddWatchlist={onQuickAdd}
                 onStatusChange={onQuickStatusChange}
+                onRemoveWatchlist={onQuickRemove}
                 priority={index < EAGER_POSTER_COUNT}
               />
             ))}

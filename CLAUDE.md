@@ -425,7 +425,7 @@ The logos are TMDB's app tiles with the tile removed in a canvas (`utils/provide
   - `countCompleted` counts watched + rated titles.
   - **Time watched** is `formatWatchTime`: the units from the first non-zero one, plus `HH:MM:00`. For example `1y 0m 2w 0d 03:00:00` or `2d 14:30:00`; `d` always shows. It uses 365-day years, 30-day months and 7-day weeks. `describeWatchTime` spells it out for screen readers.
 - **Undo after removing** (`components/UndoToast.js`; `<UndoToaster />` in `App.js` is a second sonner Toaster with id `undo`, bottom right):
-  - **Where.** Removing from My List / Watched (Profile), Continue Watching (Home) or History takes the item off the page at once. There are no confirm dialogs on those removals.
+  - **Where.** Removing from My List / Watched (Profile), Continue Watching (Home) or History takes the item off the page at once. So does choosing a title's current status again in the status menu on a Movies/Series grid tile (`?view=all`; `WatchlistStatusControl`, whose corner shows "+" or the status symbol, `StatusIcon`: bookmark, eye, green check): its "+" comes back, and "+" before the toast runs out keeps the row as Plan to Watch. There are no confirm dialogs on those removals.
   - **The toast.** It shows "Removed … · Undo" for 10s with a bar running down. The bar is a JS timer, paused on hover/focus, because the reduced-motion rule makes CSS animations end at once.
   - **When the delete runs.** When the toast expires or is dismissed. Every pending delete also runs when the page is hidden or closed.
   - **Reloads.** Pages leave out items whose removal is still pending (`isRemovalPending`).
