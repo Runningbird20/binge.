@@ -344,8 +344,11 @@ body {
   font-weight: 800;
   text-decoration: none;
   margin-right: auto;
+  padding: 4px;
   transition: color 0.2s, text-shadow 0.2s;
 }
+
+.navbar-logo img { display: block; }
 
 .navbar-logo:hover {
   color: #f6e5b5;

@@ -19,7 +19,7 @@ function alertTime(iso) {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-// The bell in the header, left of the profile (on phones, the top right):
+// The bell in the desktop header, left of the profile:
 // the last 30 days of alerts (utils/notificationsInbox.js), a dot on each
 // unread one and on the bell while any are. Opening one marks it read and goes
 // to its link. A dropdown on computers and TVs, a bottom sheet on phones

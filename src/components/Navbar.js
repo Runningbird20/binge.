@@ -1,6 +1,8 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { CalendarBlank, FilmSlate, Gear, House, MonitorPlay, ShieldCheck, SlidersHorizontal, Stack, Trophy, UsersFour } from '@phosphor-icons/react';
+import { CalendarBlank, FilmSlate, Gear, House, MagnifyingGlass, MonitorPlay, ShieldCheck, SlidersHorizontal, Stack, Trophy, UsersFour } from '@phosphor-icons/react';
 import { useAuth } from '../contexts/AuthContext';
+import useDeviceType from '../hooks/useDeviceType';
+import { haptic } from '../utils/haptics';
 import UserAvatar from './UserAvatar';
 import ProfileAvatar from './ProfileAvatar';
 import GlobalSearch from './GlobalSearch';
@@ -17,6 +19,7 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const { user, logout, activeProfile, profiles, canUseAdminFeatures } = useAuth();
+  const { isMobile } = useDeviceType();
   const navigate = useNavigate();
   const isAdmin = canUseAdminFeatures;
 
@@ -33,12 +36,14 @@ export default function Navbar() {
   return (
     <>
       <nav className={`navbar${user ? ' navbar--stream' : ''}`}>
-        <Link to={user ? '/home' : '/'} className="navbar-logo">binge.</Link>
+        <Link to={user ? '/home' : '/'} className="navbar-logo" aria-label="binge. home">
+          <img src={`${process.env.PUBLIC_URL}/favicon.svg?v=4`} alt="" width={36} height={36} />
+        </Link>
 
         {user ? (
           <>
             <div className="navbar-left">
-              <NotificationBell />
+              {!isMobile && <NotificationBell />}
               <div className="navbar-profile-wrap">
                 <NavLink
                   to="/profile"
@@ -127,11 +132,22 @@ export default function Navbar() {
             </div>
 
             <div className="navbar-right">
-              {/* Phones only: the header's top right (search and profile move to the bottom nav). */}
               <InstallApp />
-              <div className="navbar-search-wrap">
-                <GlobalSearch />
-              </div>
+              {isMobile ? (
+                <NavLink
+                  to="/search"
+                  className={({ isActive }) => `navbar-mobile-search${isActive ? ' active' : ''}`}
+                  aria-label="Search"
+                  title="Search"
+                  onClick={() => haptic()}
+                >
+                  <MagnifyingGlass size={22} weight="bold" aria-hidden="true" />
+                </NavLink>
+              ) : (
+                <div className="navbar-search-wrap">
+                  <GlobalSearch />
+                </div>
+              )}
             </div>
           </>
         ) : (

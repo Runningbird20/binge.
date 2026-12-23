@@ -2,7 +2,7 @@ import LoadingBar from '../components/LoadingBar';
 import SlidingTabs from '../components/SlidingTabs';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FilmSlate, MonitorPlay, Star, PencilSimple, Users, ClockCounterClockwise, Sparkle, SlidersHorizontal, CalendarBlank } from '@phosphor-icons/react';
+import { FilmSlate, MonitorPlay, Star, PencilSimple } from '@phosphor-icons/react';
 import Navbar from '../components/Navbar';
 import UserAvatar from '../components/UserAvatar';
 import ProfileAvatar from '../components/ProfileAvatar';
@@ -538,11 +538,6 @@ export default function Profile() {
               {user?.bio && <p className="pf-bio">{user.bio}</p>}
               <div className="pf-actions">
                 <Link to="/account-settings" className="genre-chip pf-action-link"><PencilSimple size={16} weight="bold" /> Edit profile</Link>
-                <Link to="/settings" className="genre-chip pf-action-link"><SlidersHorizontal size={16} weight="bold" /> Settings</Link>
-                <Link to="/profiles" className="genre-chip pf-action-link"><Users size={16} weight="bold" /> Switch profile</Link>
-                <Link to="/calendar" className="genre-chip pf-action-link"><CalendarBlank size={16} weight="bold" /> Release calendar</Link>
-                <Link to="/history" className="genre-chip pf-action-link"><ClockCounterClockwise size={16} weight="bold" /> Watch history</Link>
-                <Link to="/wrapped" className="genre-chip pf-action-link"><Sparkle size={16} weight="bold" /> Your {new Date().getFullYear()} Wrapped</Link>
               </div>
             </div>
           </div>

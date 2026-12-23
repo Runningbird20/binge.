@@ -310,23 +310,49 @@ html.has-bottom-nav .st-back-to-top { right: 16px; bottom: calc(56px + env(safe-
 
 @keyframes st-back-to-top-in { from { opacity: 0; translate: 0 8px; } }
 
-.st-hero-dots {
+.st-hero-progress {
+  --carousel-progress: 0;
   position: absolute;
   right: var(--st-gutter);
   bottom: clamp(2.5rem, 7vh, 4.5rem);
-  display: flex;
-  gap: 0.4rem;
+  width: 45px;
+  height: 72px;
+  overflow: visible;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
 }
 
-.st-hero-dot {
-  width: 26px;
-  padding: 0;
-  border: none;
-  border-radius: 3px;
+.st-hero-progress-segment {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.st-hero-dot:focus-visible { outline: none; box-shadow: var(--st-focus); }
+.st-hero-progress-hit { fill: transparent; }
+
+.st-hero-progress-track,
+.st-hero-progress-fill {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.st-hero-progress-track { stroke: rgba(255, 255, 255, 0.3); }
+
+.st-hero-progress-fill { stroke: #fff; }
+
+.st-hero-progress-fill.is-active {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--carousel-progress));
+}
+
+.st-hero-progress .st-hero-progress-segment:focus-visible { outline: none; box-shadow: none; }
+
+.st-hero-progress-segment:hover .st-hero-progress-track,
+.st-hero-progress-segment:focus-visible .st-hero-progress-track { stroke: rgba(255, 255, 255, 0.8); stroke-width: 7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-hero-progress-fill.is-active { stroke-dashoffset: 0; }
+}
 
 /* ── Browse page ──────────────────────────────────────────────── */
 
@@ -575,18 +601,37 @@ html.has-bottom-nav .st-back-to-top { right: 16px; bottom: calc(56px + env(safe-
 .st-row--wide .st-row-cell { flex-basis: var(--st-wide-w); }
 
 @media (max-width: 768px) {
-  .st-hero { min-height: 62vh; margin-top: -1rem; }
+  .st-hero { min-height: 62vh; margin-top: -1rem; margin-left: -1rem; margin-right: -1rem; }
   .st-hero-nav { display: none; }
   .st-hero-overview { -webkit-line-clamp: 2; font-size: 0.92rem; }
-  .st-hero-dots { left: var(--st-gutter); right: auto; bottom: 0.4rem; }
-  /* Bigger tap targets on phones (the bar itself stays slim). */
-  .st-hero-dot { height: 26px; padding: 10px 0; background-clip: content-box; }
+  .st-hero-progress { bottom: 1.8rem; }
   .st-hero { touch-action: pan-y; }
   .st-hero-content { padding: 0 var(--st-gutter) 2.6rem; }
   .st-hero-title--logo img { max-width: 75%; max-height: 100px; }
   .st-row-arrow { display: none; }
   .st-row-track { gap: 0.5rem; }
   .st-browse-toolbar { justify-content: flex-start; }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  /* Keep the desktop photo in a wide frame, with the title and controls below. */
+  .st-hero.st-hero--backdrop {
+    --st-hero-art-height: clamp(210px, 66.667vw, 440px);
+    min-height: 0;
+    padding-top: var(--st-hero-art-height);
+  }
+  .st-hero--backdrop .st-hero-media {
+    bottom: auto;
+    height: var(--st-hero-art-height);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  }
+  /* A mild right bias retains the subject in artwork composed for left-side text. */
+  .st-hero--backdrop .st-hero-backdrop { object-position: 75% top; }
+  .st-hero--backdrop .st-hero-content { padding-top: 0.35rem; }
+  .st-hero--backdrop .st-hero-scrim {
+    background: linear-gradient(180deg, rgba(11, 13, 18, 0.04) 0%, rgba(11, 13, 18, 0.08) 65%, rgba(11, 13, 18, 0.35) 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1208,32 +1253,11 @@ html.has-bottom-nav .st-back-to-top { right: 16px; bottom: calc(56px + env(safe-
 
 .st-tab { flex-shrink: 0; white-space: nowrap; }
 
-/* Hero dots: same look, 24px-tall touch targets. */
-
-.st-hero-dot { height: 24px; background: none; position: relative; }
-
-.st-hero-dot::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 9px;
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.st-hero-dot.active::before { background: #fff; }
-
-.st-hero-dot.active { background: none; }
-
 /* Search results */
 
 .st-search-section { margin-bottom: 1.5rem; }
 
 .st-search-section .st-grid { margin-top: 0.75rem; }
-
-@media (max-width: 768px) { .st-hero-dot { width: 32px; } }
 
 /* ── Hover preview ───────────────────────────────────────────── */
 
@@ -1491,11 +1515,30 @@ html.has-bottom-nav .st-back-to-top { right: 16px; bottom: calc(56px + env(safe-
 
 /* ── Mobile: one-handed reach ─────────────────────────────────── */
 
-.has-bottom-nav .navbar-search-wrap,
 .has-bottom-nav .navbar-profile-wrap { display: none !important; }
 
-/* Notification inbox (NotificationBell.js): the bell left of the profile (on
-   phones, the top right), its dropdown, and the same list in a sheet on phones.
+.navbar-mobile-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: var(--btn-border-width) solid var(--btn-border-color);
+  border-radius: var(--btn-icon-radius);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navbar-mobile-search:hover,
+.navbar-mobile-search.active { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); color: var(--btn-text-hover); }
+
+.navbar-mobile-search:focus-visible { outline: none; box-shadow: var(--st-focus); }
+
+/* Notification inbox (NotificationBell.js): the bell left of the profile,
+   its dropdown, and the same list in a sheet on phones.
    Gold dots mark unread alerts. */
 
 .nav-inbox { position: relative; flex-shrink: 0; }
@@ -1712,16 +1755,6 @@ html.has-bottom-nav .st-back-to-top { right: 16px; bottom: calc(56px + env(safe-
 .install-inline-icon { vertical-align: -3px; }
 
 .install-url { overflow-wrap: anywhere; font-size: 0.78rem !important; }
-
-.bn-browse { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-
-.bn-browse-item {
-  display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding: 1.1rem 0.5rem;
-  border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.05);
-  color: var(--exp-text, #f4f6f8); font: inherit; font-weight: 700; cursor: pointer;
-}
-
-.bn-browse-item.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
 
 .bn-me-item span { display: inline-flex; align-items: center; gap: 0.7rem; }
 

@@ -4,15 +4,12 @@ Ideas for binge., roughly in priority order within each section. Each item names
 
 ## Features
 
-- [ ] **Watch parties on the TV apps.** The website has them (`src/utils/watchParty.js`, `src/components/player/useWatchParty.js`): a private Realtime channel `party:{uuid}`, broadcast `action` messages (`hello`, `state`, `play`, `pause`, `seek`, `tick`, `episode`) and presence. The TVs drive their own `<video>`, so they could keep in step on every server: join from a party link (a QR code, as the handoff does) and follow the same messages from the player (Apple TV `PlayerView`, Fire TV `player/`).
 - [ ] **"I've got 90 minutes."** A time limit on Surprise me: a movie that fits, or a series whose episodes do. The catalog has no runtimes, so ask TMDB discover with `with_runtime.lte`, or check each candidate with the popup's TMDB details (`src/hooks/useTitleDetails.js`): `src/utils/surprise.js`, `SurpriseButtons` in `src/pages/Home.js`.
 - [ ] **"How was it?" when a movie ends.** Most watched films never get rated, and ratings drive the recommendations. At the credits marker or `ended`, a card like Up Next's asks for a quick star rating, saved with `saveSupabaseRating`; none for a title already rated: `src/components/player/useUpNext.js`, `UpNextCard.js`, `src/utils/data/library.js`.
 - [ ] **Play a random episode.** A Shuffle pill beside "Mark season watched", for comfort rewatches: a random aired episode of the show. With spoiler-free episodes on, only from episodes the profile has watched: `src/components/title/EpisodeList.js`, `src/utils/episodeMarking.js`, `src/utils/spoilers.js`.
 - [ ] **Smarter "Because you watched"** (on hold until binge. has enough users with overlapping ratings). Mix in the existing `collaborative_*_candidates` RPCs ("people who liked X also liked") as a lightly weighted extra source next to TMDB `/recommendations` (which already covers this from TMDB's audience) in `src/utils/personalization.js`.
 
 ## UI/UX
-
-- [ ] **Trending in the empty search box.** Before typing, the header dropdown shows only recent searches, so a new profile gets an empty box. Add a short "Trending now" list from TMDB's trending request (the spotlight already loads it, and `tmdb.js` caches it): `src/components/GlobalSearch.js`, `src/utils/searchExtras.js`.
 
 ## Accounts, email and operations
 

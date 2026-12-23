@@ -87,7 +87,7 @@ export default function BrowseView({ mediaType, refreshKey = 0 }) {
     <div className="st-browse">
       <BrowseHero
         items={heroItems}
-        kicker={personal?.hasHistory ? `Picked for ${activeProfile?.name || 'you'}` : `Trending ${copy.noun}`}
+        kicker={personal?.hasHistory ? undefined : `Trending ${copy.noun}`}
       />
 
       <div className="st-browse-toolbar">

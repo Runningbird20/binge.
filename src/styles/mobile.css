@@ -159,6 +159,8 @@
     touch-action: manipulation;
   }
 
+  .bottom-nav-item--wide { flex-grow: 1.25; }
+
   .bottom-nav-item.active { color: var(--exp-text, #f4f6f8); }
 
   /* Active indicator — same white bar as the desktop nav underline,
@@ -189,6 +191,7 @@
     letter-spacing: 0.02em;
     line-height: 1;
     white-space: nowrap;
+    text-transform: none;
   }
 
   /* ── Home ───────────────────────────────────────────────── */

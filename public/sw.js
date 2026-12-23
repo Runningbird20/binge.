@@ -145,8 +145,8 @@ self.addEventListener('push', (event) => {
   try { data = event.data ? event.data.json() : {}; } catch { data = { title: 'binge.', body: event.data?.text() }; }
   event.waitUntil(self.registration.showNotification(data.title || 'binge.', {
     body: data.body || '',
-    icon: '/logo192.png',
-    badge: '/favicon-32.png',
+    icon: '/logo192.png?v=4',
+    badge: '/favicon-32.png?v=4',
     tag: data.tag,
     data: { url: data.url || '/home', inbox: data.inbox },
   }));

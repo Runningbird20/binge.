@@ -8,6 +8,8 @@ import { languageName } from '../utils/tmdb';
 import { backdropSrc, backdropSrcSet, posterSrc } from '../utils/imageQuality';
 import { canAutoplayPreviews, getTrailerKey, setTrailerMuted, trailerEmbedUrl, whenTrailerPlaying } from '../utils/trailers';
 import { fetchTitleLogo, mayHaveTitleLogo } from '../hooks/useTitleDetails';
+import useCarouselCountdown from '../hooks/useCarouselCountdown';
+import CarouselProgress from './CarouselProgress';
 
 const TRAILER_DELAY_MS = 2500;
 // How long the headline waits for a title's logo art before showing the
@@ -35,7 +37,7 @@ function backdropOf(item) {
 
 // Netflix-style spotlight: a full-bleed backdrop for the top few titles,
 // rotating on a timer that pauses while hovered or focused, with explicit
-// ‹ › buttons and dots so it's fully mouse- and keyboard-operable.
+// ‹ › buttons and a segmented progress ring for navigation.
 // items === null means "still loading": a quiet placeholder the size of the
 // real spotlight, so the page doesn't flash the empty-state headline first.
 function BrowseHeroInner({ items = [], kicker, emptyTitle = 'What will you binge tonight?', playLabel = 'Play' }) {
@@ -43,10 +45,13 @@ function BrowseHeroInner({ items = [], kicker, emptyTitle = 'What will you binge
   const loading = items == null;
   const slides = (items || []).filter((item) => backdropOf(item)).slice(0, 6);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [manualSelection, setManualSelection] = useState(0);
 
   useEffect(() => {
     setIndex(0);
+    setManualSelection(0);
   }, [slides.length]);
 
   // Billboard trailer: after a beat on a slide, fade the muted trailer in
@@ -109,16 +114,17 @@ function BrowseHeroInner({ items = [], kicker, emptyTitle = 'What will you binge
     return () => clearTimeout(timer);
   }, [activeKey]);
 
-  // Rotate on a timer; a playing trailer gets longer, but the spotlight
-  // never sits on one title forever. Restarts whenever the slide changes.
-  const [manualAt, setManualAt] = useState(0);
-  useEffect(() => {
-    if (paused || slides.length < 2) return undefined;
-    const sinceManual = Date.now() - manualAt;
-    const wait = Math.max(trailerPlaying ? TRAILER_HOLD_MS : ROTATE_MS, MANUAL_HOLD_MS - sinceManual);
-    const timer = setTimeout(() => setIndex((current) => (current + 1) % slides.length), wait);
-    return () => clearTimeout(timer);
-  }, [paused, trailerPlaying, slides.length, index, manualAt]);
+  // The ring and rotation share one clock, including pauses and longer holds.
+  const progressRef = useCarouselCountdown({
+    cycleKey: `${activeKey}:${manualSelection}`,
+    duration: trailerPlaying ? TRAILER_HOLD_MS : manualSelection ? MANUAL_HOLD_MS : ROTATE_MS,
+    paused: hovered || focused,
+    enabled: slides.length > 1,
+    onAdvance: () => {
+      setManualSelection(0);
+      setIndex((current) => (current + 1) % slides.length);
+    },
+  });
 
   // Phones: swipe the spotlight left/right.
   const touchRef = useRef(null);
@@ -150,12 +156,11 @@ function BrowseHeroInner({ items = [], kicker, emptyTitle = 'What will you binge
   const year = item.year || (item.release_date ? String(item.release_date).slice(0, 4) : '');
   const genres = String(item.genre || '').split(',').map((genre) => genre.trim()).filter(Boolean).slice(0, 2);
   const language = item.original_language && item.original_language !== 'en' ? languageName(item.original_language) : '';
-  const rawOverview = item.overview || item.synopsis || '';
-  const overview = rawOverview === 'No description available yet.' ? '' : rawOverview;
-  const go = (step) => {
-    setManualAt(Date.now());
-    setIndex((current) => (current + step + slides.length) % slides.length);
+  const selectSlide = (nextIndex) => {
+    setManualSelection((current) => current + 1);
+    setIndex(nextIndex);
   };
+  const go = (step) => selectSlide((index + step + slides.length) % slides.length);
   const onTouchStart = (event) => {
     const touch = event.touches[0];
     touchRef.current = { x: touch.clientX, y: touch.clientY };
@@ -172,13 +177,15 @@ function BrowseHeroInner({ items = [], kicker, emptyTitle = 'What will you binge
 
   return (
     <section
-      className="st-hero"
+      className={`st-hero${item.backdrop_url ? ' st-hero--backdrop' : ''}`}
       aria-roledescription="carousel"
       aria-label="Featured titles"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true); }}
+      onPointerLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -241,7 +248,6 @@ function BrowseHeroInner({ items = [], kicker, emptyTitle = 'What will you binge
           {language && <span className="st-chip">{language}</span>}
         </div>
         {item._reason && <p className="st-hero-reason">{item._reason}</p>}
-        {overview && <p className="st-hero-overview">{overview}</p>}
         <div className="st-hero-actions">
           {item._comingSoon ? (
             <span className="st-badge st-badge--soon st-badge--lg">Coming soon</span>
@@ -274,19 +280,7 @@ function BrowseHeroInner({ items = [], kicker, emptyTitle = 'What will you binge
           <button type="button" className="st-hero-nav st-hero-nav--right" onClick={() => go(1)} aria-label="Next featured title">
             <CaretRight size={26} weight="bold" />
           </button>
-          <div className="st-hero-dots" role="tablist" aria-label="Choose featured title">
-            {slides.map((slide, slideIndex) => (
-              <button
-                key={`${slide.media_type}:${slide.id}`}
-                type="button"
-                role="tab"
-                aria-selected={slideIndex === index}
-                aria-label={slide.title}
-                className={`st-hero-dot${slideIndex === index ? ' active' : ''}`}
-                onClick={() => { setManualAt(Date.now()); setIndex(slideIndex); }}
-              />
-            ))}
-          </div>
+          <CarouselProgress slides={slides} index={index} progressRef={progressRef} onSelect={selectSlide} />
         </>
       )}
     </section>

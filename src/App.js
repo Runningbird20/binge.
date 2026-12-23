@@ -126,7 +126,7 @@ function AppShell({ children }) {
     if (!authLoading && !user) prefetchWhenIdle(SIGN_IN_PAGE_LOADERS);
   }, [authLoading, user]);
 
-  // Search and profile move to the bottom nav on phones (thumb reach).
+  // Profile controls move to the bottom nav on phones (thumb reach).
   useEffect(() => {
     document.documentElement.classList.toggle('has-bottom-nav', showBottomNav);
   }, [showBottomNav]);
