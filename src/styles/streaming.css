@@ -2207,7 +2207,10 @@ kbd {
 
 .cal-month-title { margin: 0; font-size: 1.3rem; font-weight: 800; color: #fff; }
 
-.cal-month-nav { display: flex; gap: 0.25rem; }
+.cal-month-nav { display: flex; align-items: center; gap: 0.25rem; }
+
+/* "This month" (only away from it): a small pill before the arrows. */
+.cal-month-nav .cal-this-month { min-height: 36px; margin-right: 0.35rem; padding: 0 0.85rem; font-size: 0.85rem; }
 
 .cal-month-nav .pf-icon-btn { width: 40px; height: 40px; color: #fff; }
 

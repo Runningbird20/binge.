@@ -46,9 +46,13 @@ function ratingKey(rating) {
   return `rating:${rating.media_type}:${rating.id}`;
 }
 
-// A rated title going back on My List. Rating it normally took its list row
-// off, but that's best-effort, so a row left over is reused.
-async function putOnList(rating, status) {
+// A rated title going back on My List: its leftover list row when it has one
+// (see handleRatingChange), else a new row, else one the page didn't know of.
+async function putOnList(rating, status, leftover) {
+  if (leftover?.id) {
+    await updateSupabaseWatchlistStatus(leftover.id, status);
+    return { id: leftover.id, status };
+  }
   try {
     return await addSupabaseWatchlistItem({ mediaType: rating.media_type, mediaId: rating.media_id, status });
   } catch (error) {
@@ -429,35 +433,47 @@ export default function Profile() {
 
   // Ratings & Reviews' corner control: off the tab at once, and with a status
   // (Plan to Watch, Watching) onto My List at once too, as a placeholder whose
-  // control waits. Nothing is written until the Undo popup runs out: then the
-  // list row is saved first and the rating deleted after, so a failure leaves
-  // the rating (and Undo puts the page back).
+  // control waits. Nothing is written until the Undo popup runs out. A list
+  // row left over from before the title was rated (rating takes it off, but
+  // best-effort) is hidden with the rating, then reused for the new status or
+  // deleted with the rating, so the title doesn't turn up under Watched.
   function handleRatingChange(rating, nextStatus) {
-    const index = ratings.findIndex((entry) => ratingKey(entry) === ratingKey(rating));
-    const listId = `moving:${ratingKey(rating)}`;
+    const key = ratingKey(rating);
+    const index = ratings.findIndex((entry) => ratingKey(entry) === key);
+    const sameTitle = (entry) => entry.media_type === rating.media_type && String(entry.media_id) === String(rating.media_id);
+    const leftovers = watchlist.filter(sameTitle);
+    const listId = `moving:${key}`;
     const title = rating.title || 'that';
-    setRatings((current) => current.filter((entry) => ratingKey(entry) !== ratingKey(rating)));
-    if (nextStatus) {
-      setWatchlist((current) => [{ ...rating, id: listId, status: nextStatus, pendingMove: true }, ...current]);
-    }
+    setRatings((current) => current.filter((entry) => ratingKey(entry) !== key));
+    setWatchlist((current) => [
+      ...(nextStatus ? [{ ...rating, id: listId, status: nextStatus, pendingMove: true }] : []),
+      ...current.filter((entry) => !sameTitle(entry)),
+    ]);
     removeWithUndo({
-      key: ratingKey(rating),
+      key,
       message: nextStatus
         ? `Moved “${title}” to My List as ${STATUS_LABELS[nextStatus]}, without its rating.`
         : `Removed your rating of “${title}”.`,
       onUndo: () => {
-        setRatings((current) => (current.some((entry) => ratingKey(entry) === ratingKey(rating))
+        setRatings((current) => (current.some((entry) => ratingKey(entry) === key)
           ? current
           : [...current.slice(0, Math.max(0, index)), rating, ...current.slice(Math.max(0, index))]));
-        if (nextStatus) setWatchlist((current) => current.filter((entry) => entry.id !== listId));
+        setWatchlist((current) => [
+          ...current.filter((entry) => entry.id !== listId),
+          ...leftovers.filter((row) => !current.some((entry) => entry.id === row.id)),
+        ]);
       },
+      // The list row first, then the rating: if deleting the rating fails, it
+      // stays (and Undo puts the page back, where it hides the row again).
       onCommit: async () => {
-        const saved = nextStatus ? await putOnList(rating, nextStatus) : null;
+        const saved = nextStatus ? await putOnList(rating, nextStatus, leftovers[0]) : null;
         await deleteSupabaseRating({ mediaType: rating.media_type, id: rating.id });
         if (saved) {
           setWatchlist((current) => current.map((entry) => (
             entry.id === listId ? { ...entry, id: saved.id, status: saved.status || nextStatus, pendingMove: false } : entry
           )));
+        } else {
+          await Promise.all(leftovers.map((row) => removeSupabaseWatchlistItem(row.id))).catch(() => {});
         }
       },
     });

@@ -92,6 +92,32 @@ test('the arrows step through the months up to the last release, and an empty mo
   expect(screen.getByRole('heading', { name: 'Today, November 18' })).toBeInTheDocument();
 });
 
+test('away from this month, “This month” beside the arrows goes straight back', async () => {
+  render(<ReleaseCalendar />);
+  await screen.findByRole('heading', { name: 'November 2026' });
+  expect(screen.queryByRole('button', { name: 'This month' })).toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Next month' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Next month' }));
+  expect(screen.getByRole('heading', { name: 'January 2027' })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'This month' }));
+  expect(screen.getByRole('heading', { name: 'November 2026' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Today, November 18' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'This month' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Next month' })).toHaveFocus();
+});
+
+test('opening on a later month (nothing out this month) offers “This month” at once', async () => {
+  loadReleaseCalendar.mockResolvedValue({ events: EVENTS.filter((event) => event.date >= '2027'), renewed: [] });
+  render(<ReleaseCalendar />);
+  await screen.findByRole('heading', { name: 'January 2027' });
+
+  fireEvent.click(screen.getByRole('button', { name: 'This month' }));
+  expect(screen.getByRole('heading', { name: 'November 2026' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Nothing in November' })).toBeInTheDocument();
+});
+
 test('“Add my releases to my calendar” exports your releases, not everything coming to binge.', async () => {
   render(<ReleaseCalendar />);
   fireEvent.click(await screen.findByRole('button', { name: 'Add my releases to my calendar' }));

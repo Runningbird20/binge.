@@ -13,7 +13,6 @@ Ideas for binge., roughly in priority order within each section. Each item names
 ## UI/UX
 
 - [ ] **Trending in the empty search box.** Before typing, the header dropdown shows only recent searches, so a new profile gets an empty box. Add a short "Trending now" list from TMDB's trending request (the spotlight already loads it, and `tmdb.js` caches it): `src/components/GlobalSearch.js`, `src/utils/searchExtras.js`.
-- [ ] **"This month" on the release calendar.** After paging ahead there's no quick way back. A button beside the month arrows, shown only away from the current month: `src/components/calendar/MonthView.js`.
 
 ## Accounts, email and operations
 
