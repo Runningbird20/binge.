@@ -1,12 +1,13 @@
 import { ArrowsIn, Check, Plus, X } from '@phosphor-icons/react';
 import PlaybackOptions from '../PlaybackOptions';
+import EndsAt from '../EndsAt';
 import { EmbedFrame } from './PlayerOverlays';
 import { EpisodeSelector } from './EpisodePickers';
 import { SleepTimerMenu } from './SleepTimer';
 import { PartyNotice, WatchPartyMenu } from './WatchParty';
 
-// Desktop layout: a full-window black stage. Our bar (title, episode, watch
-// party, sleep timer, Servers, close) sits above the video, never over it: the server's own
+// Desktop layout: a full-window black stage. Our bar (title, a movie's "Ends
+// at", episode, watch party, sleep timer, Servers, close) sits above the video, never over it: the server's own
 // controls live inside its iframe, along its top and bottom edges, so anything
 // of ours on the video covers them. The video is as big as fits at 16:9, and
 // notices get one quiet line under it. Only in our fullscreen (F) does the bar
@@ -14,7 +15,7 @@ import { PartyNotice, WatchPartyMenu } from './WatchParty';
 export default function DesktopPlayer({
   item, isTV, season, episode, onClose, modalRef, frameWrapRef, frame, frameKey, overlays,
   failoverBar, lookupState, lookupError, metadataWarning, episodes, watchedNow, canTrackEpisodes,
-  markingWatched, onMarkWatched, playbackOptionProps, fullscreen, controls, episodeSelector, sleep, party,
+  markingWatched, onMarkWatched, playbackOptionProps, fullscreen, controls, episodeSelector, sleep, party, endTime,
 }) {
   const { isFullscreen, toggleFullscreen } = fullscreen;
   const bar = (
@@ -22,6 +23,7 @@ export default function DesktopPlayer({
       <div className="player-bar-title">
         <h2 className="player-bar-name">{item.title}</h2>
         {!isTV && item.year && <span className="player-bar-meta">{item.year}</span>}
+        {endTime && <EndsAt endTime={endTime} className="player-bar-meta" />}
         {isTV && <EpisodeSelector {...episodes} {...episodeSelector} season={season} episode={episode} />}
         {isTV && (
           <button

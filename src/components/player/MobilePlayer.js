@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowsOut, Check, DeviceRotate, ListNumbers, LockSimple, LockSimpleOpen, Plus, ShieldCheck, X } from '@phosphor-icons/react';
 import { MobilePlaybackPickers } from '../PlaybackOptions';
+import EndsAt from '../EndsAt';
 import { SERVER_LABELS } from '../../utils/embedProviders';
 import { popupsBlocked } from '../../utils/popupSandbox';
 import { EmbedFrame } from './PlayerOverlays';
@@ -15,7 +16,7 @@ import { PartyNotice, WatchPartyRow } from './WatchParty';
 export default function MobilePlayer({
   item, isTV, isLandscape, season, episode, onClose, modalRef, frame, frameKey, overlays,
   failoverBar, lookupState, lookupError, episodes, watchedNow, canTrackEpisodes, markingWatched,
-  onMarkWatched, servers, provider, onSelectServer, playbackOptionProps, fullscreen, sleep, party,
+  onMarkWatched, servers, provider, onSelectServer, playbackOptionProps, fullscreen, sleep, party, endTime,
 }) {
   const [lsControlsOpen, setLsControlsOpen] = useState(false);
   useEffect(() => {
@@ -40,6 +41,7 @@ export default function MobilePlayer({
         <div className="mp-title">
           <span className="mp-title-text">{item.title}</span>
           {isTV && <span className="mp-title-ep">S{season} E{episode}</span>}
+          {endTime && <EndsAt endTime={endTime} className="mp-title-ep" />}
         </div>
         <div className="mp-header-btns">
           <button className="mp-btn" onClick={toggleFullscreen} type="button" title="Full screen, landscape" aria-label="Full screen in landscape">

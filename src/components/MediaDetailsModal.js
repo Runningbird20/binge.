@@ -4,6 +4,7 @@ import EmbedPlayer from './EmbedPlayer';
 import AlertsBell from './AlertsBell';
 import SendToProfileButton from './SendToProfileButton';
 import OutsideRatings from './OutsideRatings';
+import EndsAt from './EndsAt';
 import WhereToWatch from './WhereToWatch';
 import CastRow from './CastRow';
 import EpisodeHeatmap from './EpisodeHeatmap';
@@ -30,6 +31,7 @@ import useDeviceType from '../hooks/useDeviceType';
 import { languageName } from '../utils/tmdb';
 import { backdropSrc, backdropSrcSet, posterSrc } from '../utils/imageQuality';
 import { formatReleaseDay, titleRelease } from '../utils/releaseWindow';
+import { popupEndTime } from '../utils/endsAt';
 import { splitList, formatRuntime } from './title/format';
 import { EpisodeList } from './title/EpisodeList';
 import { RECAP_AFTER_DAYS, PreviouslyOn } from './title/PreviouslyOn';
@@ -460,6 +462,11 @@ export default function MediaDetailsModal({
                 {isTV
                   ? (seasonsCount ? <span>{seasonsCount} Season{seasonsCount === 1 ? '' : 's'}</span> : null)
                   : (details?.runtime ? <span>{formatRuntime(details.runtime)}</span> : null)}
+                {/* A movie that's out: when it would finish, started (or
+                    resumed, as the Resume button counts) now. */}
+                {!isTV && canWatch && (
+                  <EndsAt endTime={(now) => popupEndTime({ now, secondsLeft: resumeProgress?.secondsLeft, runtimeMinutes: details?.runtime })} />
+                )}
                 <span className="td-hd">HD</span>
               </div>
               <WhereToWatch watch={details?.watch} mediaType={mediaType} />

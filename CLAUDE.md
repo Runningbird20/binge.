@@ -344,6 +344,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
   - Cards only read that cache, in batches (`useCachedImdb`). Never spend OMDb quota per card.
   - Needs `OMDB_API_KEY`; falls back to the TMDB score.
 - **The alerts bell** (`AlertsBell`, series only) and **Send to profile** (`SendToProfileButton`) sit with the actions. Movies have no bell, by decision.
+- **"Ends at 11:42 PM"** (`EndsAt.js`, `utils/endsAt.js`; movies only, website only). In the popup it sits beside the runtime once the movie is out, counting from now what the Resume button has left, else the TMDB runtime. In the player's bar (`player/useEndTime.js`; the phone's portrait header) it follows the server's own length and position where it reports them, so it moves later while paused, and otherwise the TMDB runtime from when the load began, less the second it started at. Both re-check every 15 seconds.
 - Image sizing goes through `src/utils/imageQuality.js` (TMDB srcsets).
 
 ### Where-to-watch logos

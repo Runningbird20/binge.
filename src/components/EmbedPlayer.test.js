@@ -126,6 +126,23 @@ test('desktop movie player', async () => {
   expect(container.innerHTML).toMatchSnapshot();
 });
 
+test('a movie’s bar says when it ends: from the runtime until the server reports, then from where it is', async () => {
+  jest.setSystemTime(new Date(2026, 11, 22, 21, 0, 10));
+  expectedRuntimeSeconds.mockResolvedValue({ seconds: 7200, estimated: false });
+  await setup({ item: MOVIE, mediaType: 'movie' });
+  expect(screen.getByText(/^Ends at 11:00\sPM$/)).toBeInTheDocument();
+  // CineSrc reports a slightly shorter stream, half an hour in.
+  post({ type: 'cinesrc:timeupdate', currentTime: 1800, duration: 7080 });
+  await flush(15000);
+  expect(screen.getByText(/^Ends at 10:28\sPM$/)).toBeInTheDocument();
+});
+
+test('a series’ bar has no end time', async () => {
+  expectedRuntimeSeconds.mockResolvedValue({ seconds: 2700, estimated: false });
+  await setup();
+  expect(screen.queryByText(/^Ends at/)).not.toBeInTheDocument();
+});
+
 test('phone TV player, portrait and landscape with the episode picker open', async () => {
   const { container, unmount } = await setup({ mobile: true });
   expect(container.innerHTML).toMatchSnapshot('portrait');

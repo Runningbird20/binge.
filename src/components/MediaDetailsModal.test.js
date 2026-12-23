@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import MediaDetailsModal from './MediaDetailsModal';
 import * as data from '../utils/supabaseData';
+import { positionKey, savePosition } from '../utils/playbackPositions';
 
 jest.mock('react-router-dom', () => require('../testUtils/pageTestSetup').routerMock, { virtual: true });
 jest.mock('./EmbedPlayer', () => () => null);
@@ -176,6 +177,42 @@ test('a movie months away is not playable either, and its date carries the year'
   expect(screen.queryByRole('button', { name: 'Play' })).not.toBeInTheDocument();
   const day = new Date(`${dayFromToday(200)}T00:00:00`).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
   expect(screen.getByText(`Coming ${day}`)).toBeInTheDocument();
+});
+
+describe('Ends at', () => {
+  const FILM = { id: 7, title: 'The Film', media_type: 'movie', source_key: 'tmdb:movie:2' };
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date(2026, 11, 22, 21, 0, 10));
+    mockDetailsExtra.current = { releaseDate: '2024-05-01', runtime: 138 };
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    window.localStorage.clear();
+  });
+
+  test('a movie that is out says when it would end, started now', () => {
+    render(<MediaDetailsModal item={FILM} mediaType="movie" onClose={() => {}} />);
+    expect(screen.getByText('2h 18m')).toBeInTheDocument();
+    expect(screen.getByText(/^Ends at 11:18\sPM$/)).toBeInTheDocument();
+  });
+
+  test('a movie with a saved position ends what the Resume button has left from now', () => {
+    savePosition(positionKey('movie', 7, 1, 1), 60 * 60, 98 * 60);
+    render(<MediaDetailsModal item={FILM} mediaType="movie" onClose={() => {}} />);
+    expect(screen.getByRole('button', { name: /Resume · 38m left/ })).toBeInTheDocument();
+    expect(screen.getByText(/^Ends at 9:38\sPM$/)).toBeInTheDocument();
+  });
+
+  test('a movie still to come and a series have none', () => {
+    mockDetailsExtra.current = { releaseDate: dayFromToday(200), runtime: 138 };
+    const { unmount } = render(<MediaDetailsModal item={FILM} mediaType="movie" onClose={() => {}} />);
+    expect(screen.queryByText(/^Ends at/)).not.toBeInTheDocument();
+    unmount();
+    mockDetailsExtra.current = { releaseDate: '2024-05-01', runtime: 45 };
+    open();
+    expect(screen.queryByText(/^Ends at/)).not.toBeInTheDocument();
+  });
 });
 
 test('a title still in production with no date anywhere is coming soon', () => {

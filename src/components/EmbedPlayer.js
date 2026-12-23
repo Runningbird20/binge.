@@ -4,7 +4,7 @@ import { isTvMode } from '../utils/tvMode';
 import { getResumePosition, positionKey } from '../utils/playbackPositions';
 import { readPlayback } from '../utils/playbackMessages';
 import { setCaptionCapableServers } from '../utils/streamPreferences';
-import { EVENT_PROVIDERS, PROVIDERS, SERVER_LABELS, buildUrl, normalizeStartAt, prefersLowBandwidth } from '../utils/embedProviders';
+import { EVENT_PROVIDERS, PROVIDERS, RESUMABLE, SERVER_LABELS, buildUrl, normalizeStartAt, prefersLowBandwidth } from '../utils/embedProviders';
 import useEmbedId from './player/useEmbedId';
 import useServerChoice from './player/useServerChoice';
 import useEpisodeGuide from './player/useEpisodeGuide';
@@ -20,6 +20,7 @@ import usePopupSandbox from './player/usePopupSandbox';
 import useFullscreen from './player/useFullscreen';
 import usePlayerKeyboard from './player/usePlayerKeyboard';
 import useControlsAutoHide from './player/useControlsAutoHide';
+import useEndTime from './player/useEndTime';
 import UpNextCard from './player/UpNextCard';
 import { AutoSkipOffer, FailoverBar, PreloadFrame, SkipIntroButton } from './player/PlayerOverlays';
 import useAppBridge from './player/useAppBridge';
@@ -222,6 +223,13 @@ export default function EmbedPlayer({ item, mediaType, onClose, onBack = onClose
     startAt, lowBandwidth: prefersLowBandwidth(), subtitleFile: captionFile(frameSeason, frameEpisode),
     anime: anime.lookup(frameSeason, frameEpisode), animeTrack: anime.track,
   });
+  // A movie's "Ends at" in the bar: from the server's own readings where it
+  // reports them (all of them in the phone apps), else the TMDB runtime.
+  const endTime = useEndTime({
+    isTV, tmdbId: titleTmdbId(item), loadKey, startAt: RESUMABLE.has(provider) ? startAt : 0,
+    reports: EVENT_PROVIDERS.has(provider) || bridge.enabled, playbackRef,
+    stopped: Boolean(asleep) || party.refused || !embedUrl,
+  });
 
   // TV remote: hand the remote to the video once it loads, so OK plays and
   // pauses; Back steps out to the player's controls (KeyboardShortcuts).
@@ -335,6 +343,7 @@ export default function EmbedPlayer({ item, mediaType, onClose, onBack = onClose
     onMarkWatched: () => markWatched(season, episode),
     playbackOptionProps,
     fullscreen,
+    endTime,
   };
 
   if (isMobile) {
