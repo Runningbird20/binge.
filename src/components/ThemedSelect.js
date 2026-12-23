@@ -24,6 +24,11 @@ export default function ThemedSelect({
   disabled = false,
   onClick,
   style,
+  // An icon (or any node) to show instead of the chosen value and chevron:
+  // the control becomes a button that only opens the menu. Give it an
+  // aria-label naming the value too, and a title for the mouse.
+  trigger = null,
+  title,
 }) {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -35,6 +40,7 @@ export default function ThemedSelect({
   const selectedIndex = Math.max(0, normalizedOptions.findIndex((option) => String(option.value) === String(value)));
   const selectedOption = normalizedOptions[selectedIndex] || normalizedOptions[0] || { label: '' };
   const controlLabel = ariaLabel || label || 'Select option';
+  const iconTrigger = Boolean(trigger);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -66,6 +72,9 @@ export default function ThemedSelect({
     const anchor = variant === 'pill' ? rootRef.current.closest('.td-status') || control : control;
     const rect = anchor.getBoundingClientRect();
     const width = Math.min(Math.max(rect.width, 180), window.innerWidth - 16);
+    // A small icon trigger lines the menu up with its right edge; a wide
+    // control centres it.
+    const left = iconTrigger ? rect.right - width : rect.left + (rect.width - width) / 2;
     const estimated = Math.min(260, normalizedOptions.length * 44 + 16);
     const below = window.innerHeight - rect.bottom;
     const up = below < estimated + 12 && rect.top > below;
@@ -73,14 +82,14 @@ export default function ThemedSelect({
     setMenuStyle({
       position: 'fixed',
       zIndex: 4000,
-      left: Math.max(8, Math.min(rect.left + (rect.width - width) / 2, window.innerWidth - width - 8)),
+      left: Math.max(8, Math.min(left, window.innerWidth - width - 8)),
       right: 'auto',
       width,
       top: up ? 'auto' : rect.bottom + 7,
       bottom: up ? window.innerHeight - rect.top + 7 : 'auto',
       maxHeight: Math.max(120, Math.min(260, (up ? rect.top : below) - 16)),
     });
-  }, [normalizedOptions.length, variant]);
+  }, [normalizedOptions.length, variant, iconTrigger]);
 
   useLayoutEffect(() => {
     if (!open) return undefined;
@@ -152,14 +161,19 @@ export default function ThemedSelect({
         type="button"
         className="themed-select-control"
         aria-label={controlLabel}
+        title={title}
         aria-haspopup="listbox"
         aria-expanded={open}
         disabled={disabled}
         onClick={() => !disabled && setOpen((current) => !current)}
         onKeyDown={handleKeyDown}
       >
-        <span className="themed-select-value">{selectedOption.label}</span>
-        <span className="themed-select-chevron" aria-hidden="true" />
+        {trigger || (
+          <>
+            <span className="themed-select-value">{selectedOption.label}</span>
+            <span className="themed-select-chevron" aria-hidden="true" />
+          </>
+        )}
       </button>
       {open && menuStyle && createPortal(
         <div ref={menuRef} className={`themed-select-menu${variant ? ` themed-select-menu--${variant}` : ''}${menuUp ? ' themed-select-menu--up' : ''}`} role="listbox" aria-label={controlLabel} style={menuStyle}>

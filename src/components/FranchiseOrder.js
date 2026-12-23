@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { CheckCircle, Play } from '@phosphor-icons/react';
+import { Check, CheckCircle, Play } from '@phosphor-icons/react';
 import { findFranchise } from '../utils/franchises';
 import { resolveTmdbItems } from '../utils/catalogLookup';
 import { maturityRestriction } from '../utils/kidsMode';
@@ -207,7 +207,7 @@ export default function FranchiseOrder({ tmdbId, currentId, canMark = false, onL
               <span className="fr-num">{index + 1}</span>
               <span className="fr-poster">
                 {result.posterPath ? <img src={posterSrc(`https://image.tmdb.org/t/p/w342${result.posterPath}`)} alt="" loading="lazy" /> : null}
-                {isWatched && <CheckCircle className="fr-check" size={22} weight="fill" aria-label="watched" />}
+                {isWatched && <span className="fr-check" role="img" aria-label="Watched"><Check size={15} weight="bold" aria-hidden="true" /></span>}
                 {!isWatched && item && started.has(item.id) && <span className="fr-started">In progress</span>}
               </span>
               <span className="fr-title">{result.title}</span>

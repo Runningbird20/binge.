@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CaretLeft } from '@phosphor-icons/react';
+import BackToTop from '../components/BackToTop';
 import Navbar from '../components/Navbar';
 import TitleCard from '../components/TitleCard';
 import LoadingBar from '../components/LoadingBar';
@@ -8,27 +9,34 @@ import { useAuth } from '../contexts/AuthContext';
 import { maturityRestriction } from '../utils/kidsMode';
 import { loadCollections, sharedFeed, visibleCollections } from '../utils/collections';
 
-// /collections/:id: one set as a grid that keeps loading as you scroll.
+// /collections/:id: one set as a grid that keeps loading as you scroll. Its
+// back link goes to the set's topic (/collections?group=…); after a few
+// screens, BackToTop jumps back up to it.
 export default function CollectionDetail() {
   const { id } = useParams();
   const { activeProfile } = useAuth();
   const kidsSafe = maturityRestriction(activeProfile);
   const [collection, setCollection] = useState(undefined); // undefined: loading, null: no such set
+  const [topic, setTopic] = useState(null);
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState('loading'); // loading | more | idle | done | error
   const feedRef = useRef(null);
   const sentinelRef = useRef(null);
+  const topRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
     setCollection(undefined);
+    setTopic(null);
     setItems([]);
     setStatus('loading');
     loadCollections()
       .then((data) => {
         if (cancelled) return;
-        const found = visibleCollections(data, { kidsSafe }).collections.find((c) => c.id === id) || null;
+        const visible = visibleCollections(data, { kidsSafe });
+        const found = visible.collections.find((c) => c.id === id) || null;
         setCollection(found);
+        setTopic(found ? visible.groups.find((g) => g.id === found.group) || null : null);
         if (!found) return;
         feedRef.current = sharedFeed(found, { kidsSafe });
         const kept = feedRef.current.items();
@@ -64,8 +72,10 @@ export default function CollectionDetail() {
   return (
     <div className="app-layout">
       <Navbar />
-      <main className="page-content coll-page">
-        <Link to="/collections" className="coll-back"><CaretLeft size={16} weight="bold" aria-hidden="true" /> All collections</Link>
+      <main className="page-content coll-page" ref={topRef}>
+        <Link to={topic ? `/collections?group=${encodeURIComponent(topic.id)}` : '/collections'} className="coll-back">
+          <CaretLeft size={16} weight="bold" aria-hidden="true" /> {topic ? topic.title : 'Collections'}
+        </Link>
         {collection === null && status !== 'error' && (
           <div className="coll-empty"><p>That collection doesn't exist any more.</p><Link className="st-btn" to="/collections">See all collections</Link></div>
         )}
@@ -104,6 +114,7 @@ export default function CollectionDetail() {
         {status === 'idle' && (
           <div className="coll-more"><button type="button" className="st-btn td-resume-control td-play--compact" onClick={loadMore}>Show more</button></div>
         )}
+        <BackToTop targetRef={topRef} />
       </main>
     </div>
   );

@@ -38,6 +38,16 @@ export function visibleCollections(data, { kidsSafe = false } = {}) {
   return { groups, collections };
 }
 
+// A topic's line on its tile, from the sets this profile sees:
+// "Marvel Studios, DC and 39 more"; a short list in full ("Pixar, Studio
+// Ghibli and DreamWorks"), never "and 1 more".
+export function topicLine(group, shown = 2) {
+  const titles = (group?.collections || []).map((c) => c.title);
+  if (titles.length <= 1) return titles[0] || '';
+  if (titles.length <= shown + 1) return `${titles.slice(0, -1).join(', ')} and ${titles[titles.length - 1]}`;
+  return `${titles.slice(0, shown).join(', ')} and ${titles.length - shown} more`;
+}
+
 // "{today}", "{today+30}", "{today-365}" → a local YYYY-MM-DD.
 export function fillParams(params = {}, today = new Date()) {
   return Object.fromEntries(Object.entries(params).map(([key, value]) => [key, String(value).replace(/\{today([+-]\d+)?\}/g, (_, offset) => {

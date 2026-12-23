@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { WarningCircle } from '@phosphor-icons/react';
+import BackToTop from '../BackToTop';
 import ExpandableSearch from '../ExpandableSearch';
 import GridTitleTile from '../GridTitleTile';
 import GenreScrollBar from '../GenreScrollBar';
@@ -87,6 +88,7 @@ export default function CatalogView({
   addingWatchlistIds,
   onQuickAdd,
   onQuickStatusChange,
+  onQuickRemove,
 }) {
   const catalog = CATALOGS[mediaType];
   const [items, setItems] = useState([]);
@@ -108,6 +110,7 @@ export default function CatalogView({
   const sourceRef = useRef({ mode: 'supabase' });
   const emptyBatchesRef = useRef(0);
   const loadMoreRef = useRef(null);
+  const topRef = useRef(null);
   const pendingInitialGenreRef = useRef(initialGenre || '');
 
   const genreGroups = useMemo(
@@ -396,7 +399,7 @@ export default function CatalogView({
 
   return (
     <div className="catalog-view">
-      <div className="catalog-search-row">
+      <div className="catalog-search-row" ref={topRef}>
         <ExpandableSearch label={`Search ${catalog.many}`} value={searchInput} onChange={setSearchInput} />
         <ThemedSelect
           className="catalog-sort-select"
@@ -457,6 +460,7 @@ export default function CatalogView({
                 addingWatchlist={addingWatchlistIds.has(item.id)}
                 onAddWatchlist={onQuickAdd}
                 onStatusChange={onQuickStatusChange}
+                onRemoveWatchlist={onQuickRemove}
                 priority={index < EAGER_POSTER_COUNT}
               />
             ))}
@@ -475,6 +479,7 @@ export default function CatalogView({
           </div>
         </>
       )}
+      <BackToTop targetRef={topRef} label="Back to the filters" />
     </div>
   );
 }

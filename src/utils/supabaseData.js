@@ -53,6 +53,7 @@ export const undoMarkMoviesWatched = announcing(library.undoMarkMoviesWatched);
 export const fetchSupabaseRatings = library.fetchSupabaseRatings;
 export const fetchSupabaseRatingMap = library.fetchSupabaseRatingMap;
 export const saveSupabaseRating = library.saveSupabaseRating;
+export const deleteSupabaseRating = announcing(library.deleteSupabaseRating);
 export const fetchSupabaseDashboardCounts = library.fetchSupabaseDashboardCounts;
 export const enrichMediaRecords = shared.enrichMediaRecords;
 export const fetchEpisodeProgress = progress.fetchEpisodeProgress;

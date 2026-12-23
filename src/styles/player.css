@@ -313,8 +313,9 @@
 
 .player-party-menu { min-width: 260px; max-width: 320px; }
 
-/* On a narrow computer screen (a tablet held upright) the pill keeps only its
-   icon (and the count), so the title keeps its room. */
+/* On a narrow computer screen (a tablet held upright) Watch together and an
+   idle sleep timer keep only their icon (and the party's count), so the title
+   keeps its room. A running sleep timer keeps "Stops in …". */
 @media (max-width: 1000px) {
   .player-pill .player-pill-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

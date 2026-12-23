@@ -539,7 +539,8 @@
   white-space: nowrap;
 }
 
-/* Episode/source panel that slides up over the video in landscape */
+/* The landscape panel (episodes, servers, sleep timer, Watch together) that
+   slides up over the video. */
 .mp-ls-controls {
   position: absolute;
   bottom: 0;
@@ -550,7 +551,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--exp-border, rgba(255, 255, 255, 0.09));
-  max-height: 55%;
+  max-height: 70%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding-bottom: env(safe-area-inset-bottom, 0px);

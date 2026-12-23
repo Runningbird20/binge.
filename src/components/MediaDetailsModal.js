@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, FilmStrip, Play, Plus, Star, X } from '@phosphor-icons/react';
+import { FilmStrip, Play, Plus, Star, X } from '@phosphor-icons/react';
 import EmbedPlayer from './EmbedPlayer';
 import AlertsBell from './AlertsBell';
-import SendToProfileButton from './SendToProfileButton';
+import ShareTitleButton from './ShareTitleButton';
+import StatusIcon from './StatusIcon';
 import OutsideRatings from './OutsideRatings';
+import EndsAt from './EndsAt';
 import WhereToWatch from './WhereToWatch';
 import CastRow from './CastRow';
 import EpisodeHeatmap from './EpisodeHeatmap';
@@ -30,6 +32,7 @@ import useDeviceType from '../hooks/useDeviceType';
 import { languageName } from '../utils/tmdb';
 import { backdropSrc, backdropSrcSet, posterSrc } from '../utils/imageQuality';
 import { formatReleaseDay, titleRelease } from '../utils/releaseWindow';
+import { popupEndTime } from '../utils/endsAt';
 import { splitList, formatRuntime } from './title/format';
 import { EpisodeList } from './title/EpisodeList';
 import { RECAP_AFTER_DAYS, PreviouslyOn } from './title/PreviouslyOn';
@@ -413,7 +416,7 @@ export default function MediaDetailsModal({
                   )}
                   {onWatchlist && saved && (
                     <div className="td-status">
-                      <Check size={16} weight="bold" aria-hidden="true" />
+                      <StatusIcon status={watchlistEntry.status} size={16} />
                       <ThemedSelect
                         className="td-status-select"
                         variant="pill"
@@ -425,7 +428,7 @@ export default function MediaDetailsModal({
                     </div>
                   )}
                   {allowActions && isTV && <AlertsBell item={item} />}
-                  {allowActions && <SendToProfileButton item={item} mediaType={mediaType} />}
+                  <ShareTitleButton item={item} mediaType={mediaType} />
                 </div>
               </div>
             )}
@@ -460,6 +463,11 @@ export default function MediaDetailsModal({
                 {isTV
                   ? (seasonsCount ? <span>{seasonsCount} Season{seasonsCount === 1 ? '' : 's'}</span> : null)
                   : (details?.runtime ? <span>{formatRuntime(details.runtime)}</span> : null)}
+                {/* A movie that's out: when it would finish, started (or
+                    resumed, as the Resume button counts) now. */}
+                {!isTV && canWatch && (
+                  <EndsAt endTime={(now) => popupEndTime({ now, secondsLeft: resumeProgress?.secondsLeft, runtimeMinutes: details?.runtime })} />
+                )}
                 <span className="td-hd">HD</span>
               </div>
               <WhereToWatch watch={details?.watch} mediaType={mediaType} />

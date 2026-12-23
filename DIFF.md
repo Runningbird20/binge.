@@ -25,6 +25,9 @@ Checked against the code on 2026-11-05. **When a feature ships on only some apps
 |---|:-:|:-:|:-:|:-:|---|
 | Captions remembered per series (per profile) | — | — | ✓ | ✓ | `TitleCaptions` (Fire TV `data/Prefs.kt`, Apple TV `Data/AnimeMap.swift`): a caption choice made in the player (off, a language, the server's track) starts every later episode of that show the same way. The website's captions are mostly inside the servers' own players. |
 | Where to watch (legal streaming services row) | ✓ | ✓ | — | — | `WhereToWatch.js`, TMDB `watch/providers`. |
+| Share a title (copy its link) | ✓ | ✓ | — | — | `ShareTitleButton.js`, `utils/shareLink.js` (2026-12-23): the title popup's share button copies `/movie/{id}` or `/tv-show/{id}`. |
+| Send a title to another profile ("Send to…") | — | — | ✓ | ✓ | The website dropped it for the share button (2026-12-23). Every app still shows the "Sent to you" row. |
+| "Ends at 11:42 PM" for a movie | ✓ | ◐ | — | — | `EndsAt.js`, `utils/endsAt.js` (2026-12-22): in the title popup beside the runtime (from the saved position when there is one), and in the player's bar, following the server's own position where it reports one. Phone: in the portrait player's header, not in landscape (no header). |
 | Cast & crew photo row | ✓ | ✓ | ✓ | ✓ | Both TV apps: the Cast row (`CastRow`), each photo opening the person's page. |
 | Actor / director pages (`/person/:id`) | ✓ | ✓ | ✓ | ✓ | `pages/Person.js`, `utils/people.js`; Apple TV `PersonView`, Fire TV `PersonScreen` (`data/People.kt`), same rules. |
 | "Where you've seen {name}" (first row of a person page) | ✓ | ✓ | — | — | `onlyWatched` in `utils/watchedTitles.js`. |
@@ -174,7 +177,7 @@ None right now.
 ## Biggest gaps, by app
 
 - **TV apps vs website**:
-  - Where to watch, search filters, detailed ratings.
+  - Where to watch, search filters, detailed ratings, a movie's "Ends at" time.
   - Creating and editing profiles, and account tools.
   - Watch parties.
 - **Website vs TV apps**:

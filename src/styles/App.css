@@ -2001,31 +2001,6 @@ body {
 .watchlist-status-add:hover { background: var(--btn-bg-hover); border-color: var(--btn-border-color-hover); }
 .watchlist-status-add:disabled { opacity: var(--btn-disabled-opacity); cursor: default; }
 
-.watchlist-status-select.themed-select .themed-select-control {
-  padding: 0.25rem 1.5rem 0.25rem 0.55rem;
-  min-height: unset;
-  font-size: 0.68rem;
-  font-weight: 700;
-  border-radius: var(--btn-radius);
-  background: var(--btn-bg);
-  border: var(--btn-border-width) solid var(--btn-border-color);
-  color: var(--btn-text);
-  backdrop-filter: blur(6px);
-}
-.watchlist-status-select.themed-select .themed-select-control:hover:not(:disabled),
-.watchlist-status-select.themed-select--open .themed-select-control {
-  background: var(--btn-bg-hover);
-  border-color: var(--btn-border-color-hover);
-}
-.watchlist-status-select.themed-select .themed-select-value {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 92px;
-}
-.watchlist-status-select.themed-select .themed-select-menu {
-  min-width: 140px;
-}
 
 .infinite-scroll-footer {
   text-align: center;

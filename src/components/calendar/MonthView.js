@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 import ReleaseList, { dateOf, dayHeading } from './ReleaseList';
 import { calendarMonths, eventsByDate, firstDayOfWeek, monthOf, monthWeeks } from '../../utils/releaseCalendar';
@@ -35,7 +35,8 @@ function panelHeading(day) {
 const firstReleaseIn = (month, byDate) => [...byDate.keys()].find((day) => monthOf(day) === month) || null;
 
 // The releases on a month grid, opening on the first month with one. Picking
-// a day lists its releases beside the grid (below it on phones).
+// a day lists its releases beside the grid (below it on phones). Away from the
+// current month, "This month" beside the arrows goes straight back to it.
 export default function MonthView({ events }) {
   const today = todayIso();
   const months = useMemo(() => calendarMonths(events, today), [events, today]);
@@ -44,6 +45,9 @@ export default function MonthView({ events }) {
   const weekdays = useMemo(() => weekdayNames(firstDay), [firstDay]);
   const [month, setMonth] = useState(() => monthOf(events[0]?.date || today));
   const [picked, setPicked] = useState(null);
+  const nextRef = useRef(null);
+  const focusNextRef = useRef(false);
+  const thisMonth = monthOf(today);
 
   // Derived, so a reload with other events can't leave a stale month or day.
   const shown = months.includes(month) ? month : months[0];
@@ -57,16 +61,32 @@ export default function MonthView({ events }) {
     setPicked(null);
   }
 
+  // The button goes once it's done its job, so focus moves to the Next arrow
+  // (after the render: on the last month that arrow was disabled).
+  function goToThisMonth() {
+    focusNextRef.current = true;
+    go(thisMonth);
+  }
+
+  useEffect(() => {
+    if (!focusNextRef.current) return;
+    focusNextRef.current = false;
+    nextRef.current?.focus();
+  }, [shown]);
+
   return (
     <div className="cal-month">
       <section className="cal-month-main" aria-labelledby="cal-month-title">
         <div className="cal-month-head">
           <h2 id="cal-month-title" className="cal-month-title" aria-live="polite">{monthName(shown)}</h2>
           <div className="cal-month-nav">
+            {shown !== thisMonth && months.includes(thisMonth) && (
+              <button type="button" className="td-mark-season cal-this-month" onClick={goToThisMonth}>This month</button>
+            )}
             <button type="button" className="pf-icon-btn" onClick={() => go(months[index - 1])} disabled={index <= 0} aria-label="Previous month">
               <CaretLeft size={20} weight="bold" />
             </button>
-            <button type="button" className="pf-icon-btn" onClick={() => go(months[index + 1])} disabled={index >= months.length - 1} aria-label="Next month">
+            <button ref={nextRef} type="button" className="pf-icon-btn" onClick={() => go(months[index + 1])} disabled={index >= months.length - 1} aria-label="Next month">
               <CaretRight size={20} weight="bold" />
             </button>
           </div>

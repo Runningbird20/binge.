@@ -1,11 +1,11 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import MediaDetailsModal from './MediaDetailsModal';
 import * as data from '../utils/supabaseData';
+import { positionKey, savePosition } from '../utils/playbackPositions';
 
 jest.mock('react-router-dom', () => require('../testUtils/pageTestSetup').routerMock, { virtual: true });
 jest.mock('./EmbedPlayer', () => () => null);
 jest.mock('./AlertsBell', () => () => <span>alerts bell</span>);
-jest.mock('./SendToProfileButton', () => () => null);
 jest.mock('./OutsideRatings', () => () => null);
 jest.mock('./WhereToWatch', () => () => null);
 jest.mock('./EpisodeHeatmap', () => () => null);
@@ -178,6 +178,42 @@ test('a movie months away is not playable either, and its date carries the year'
   expect(screen.getByText(`Coming ${day}`)).toBeInTheDocument();
 });
 
+describe('Ends at', () => {
+  const FILM = { id: 7, title: 'The Film', media_type: 'movie', source_key: 'tmdb:movie:2' };
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date(2026, 11, 22, 21, 0, 10));
+    mockDetailsExtra.current = { releaseDate: '2024-05-01', runtime: 138 };
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    window.localStorage.clear();
+  });
+
+  test('a movie that is out says when it would end, started now', () => {
+    render(<MediaDetailsModal item={FILM} mediaType="movie" onClose={() => {}} />);
+    expect(screen.getByText('2h 18m')).toBeInTheDocument();
+    expect(screen.getByText(/^Ends at 11:18\sPM$/)).toBeInTheDocument();
+  });
+
+  test('a movie with a saved position ends what the Resume button has left from now', () => {
+    savePosition(positionKey('movie', 7, 1, 1), 60 * 60, 98 * 60);
+    render(<MediaDetailsModal item={FILM} mediaType="movie" onClose={() => {}} />);
+    expect(screen.getByRole('button', { name: /Resume · 38m left/ })).toBeInTheDocument();
+    expect(screen.getByText(/^Ends at 9:38\sPM$/)).toBeInTheDocument();
+  });
+
+  test('a movie still to come and a series have none', () => {
+    mockDetailsExtra.current = { releaseDate: dayFromToday(200), runtime: 138 };
+    const { unmount } = render(<MediaDetailsModal item={FILM} mediaType="movie" onClose={() => {}} />);
+    expect(screen.queryByText(/^Ends at/)).not.toBeInTheDocument();
+    unmount();
+    mockDetailsExtra.current = { releaseDate: '2024-05-01', runtime: 45 };
+    open();
+    expect(screen.queryByText(/^Ends at/)).not.toBeInTheDocument();
+  });
+});
+
 test('a title still in production with no date anywhere is coming soon', () => {
   mockDetailsExtra.current = { status: 'In Production' };
   open();
@@ -191,6 +227,23 @@ test('a series has the alerts bell; a movie has no bell', () => {
   unmount();
   render(<MediaDetailsModal item={{ id: 7, title: 'The Film', media_type: 'movie', source_key: 'tmdb:movie:2' }} mediaType="movie" onClose={() => {}} />);
   expect(screen.queryByText('alerts bell')).not.toBeInTheDocument();
+});
+
+test('the share button copies the title’s link: a movie’s, a series’', async () => {
+  const writeText = jest.fn(() => Promise.resolve());
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+  try {
+    const { unmount } = render(<MediaDetailsModal item={{ id: 7, title: 'The Film', media_type: 'movie', source_key: 'tmdb:movie:2' }} mediaType="movie" onClose={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link to The Film' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('http://localhost/movie/7'));
+    unmount();
+    open();
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link to The Show' }));
+    await waitFor(() => expect(writeText).toHaveBeenLastCalledWith('http://localhost/tv-show/42'));
+    expect(screen.queryByRole('button', { name: /Send to/ })).not.toBeInTheDocument();
+  } finally {
+    delete navigator.clipboard;
+  }
 });
 
 test('More Like This keeps to a restricted profile’s maturity level', async () => {

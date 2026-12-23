@@ -7,7 +7,8 @@ import { languageName } from '../utils/tmdb';
 
 // "Browse all" grid tile: the same card language as the browse rows
 // (TitleCard), as a button that opens the page's details modal, plus the
-// quick My List control in the corner.
+// quick My List control in the corner: "+", then the status symbol, whose
+// menu changes the status (choosing the current one takes it off the list).
 export default function GridTitleTile({
   item,
   mediaType,
@@ -16,6 +17,7 @@ export default function GridTitleTile({
   addingWatchlist,
   onAddWatchlist,
   onStatusChange,
+  onRemoveWatchlist,
   priority = false,
   subtitle = null,
   badge = null,
@@ -72,10 +74,12 @@ export default function GridTitleTile({
         <div className="st-grid-status" onClick={(event) => event.stopPropagation()}>
           <WatchlistStatusControl
             mediaType={mediaType}
+            title={item.title}
             status={watchlistEntry?.status}
             adding={addingWatchlist}
             onAdd={() => onAddWatchlist(item)}
             onChange={(nextStatus) => onStatusChange(item, watchlistEntry, nextStatus)}
+            onRemove={onRemoveWatchlist ? () => onRemoveWatchlist(item, watchlistEntry) : undefined}
           />
         </div>
       )}

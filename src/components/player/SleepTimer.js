@@ -32,8 +32,11 @@ export function SleepTimerMenu({ sleep }) {
         onClick={() => setOpen((value) => !value)}
         aria-haspopup="true"
         aria-expanded={open}
+        title={sleep.label ? undefined : 'Sleep timer'}
       >
-        <MoonStars size={16} weight="bold" aria-hidden="true" /> {sleep.label || 'Sleep timer'}
+        <MoonStars size={16} weight="bold" aria-hidden="true" />{' '}
+        {/* Idle, the name shrinks to the icon on narrow screens (player.css); a running timer's "Stops in …" always shows. */}
+        {sleep.label || <span className="player-pill-label">Sleep timer</span>}
       </button>
       {open && (
         <div className="player-sleep-menu" role="group" aria-label="Sleep timer">
