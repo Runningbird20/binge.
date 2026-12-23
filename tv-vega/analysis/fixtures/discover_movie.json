@@ -1,0 +1,419 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/wO5CHtgch2fZ82xvrnhelnL2ivi.jpg",
+   "genre_ids": [
+    99
+   ],
+   "id": 484133,
+   "title": "Nude",
+   "original_language": "en",
+   "original_title": "Nude",
+   "overview": "Nude explores perceptions of nudity in art by chronicling the creative process of photographer David Bellemere as he's commissioned by NU Muses founder Steve Shaw to shoot a fine art calendar of nude photographs.",
+   "popularity": 1.9522,
+   "poster_path": "/x6dCEObeulV087wlJeYEvp7D0at.jpg",
+   "release_date": "2017-10-29",
+   "softcore": false,
+   "video": false,
+   "vote_average": 9.2,
+   "vote_count": 181
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/8vDzqxZvrp7IdyAI5F8NePWGyEP.jpg",
+   "genre_ids": [
+    10402,
+    99
+   ],
+   "id": 730647,
+   "title": "Break the Silence: The Movie",
+   "original_language": "ko",
+   "original_title": "브레이크 더 사일런스: 더 무비",
+   "overview": "K-pop sensation BTS embark on their 2019 'Love Yourself: Speak Yourself' Tour, as the seven members begin to candidly tell personal stories they have never voiced before.",
+   "popularity": 0.6507,
+   "poster_path": "/k1VK2L971GmEevIjFbjcimxSeMx.jpg",
+   "release_date": "2020-09-10",
+   "softcore": false,
+   "video": false,
+   "vote_average": 9.0,
+   "vote_count": 189
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/5tVZ1W5Pt6YbmJE4wrWcbVEUlAV.jpg",
+   "genre_ids": [
+    16,
+    14,
+    28,
+    12
+   ],
+   "id": 1144107,
+   "title": "The Legend of Hei 2",
+   "original_language": "zh",
+   "original_title": "罗小黑战记 2",
+   "overview": "When an attack shatters the fragile peace between the spirit world and humanity, Hei teams up with Luye, the last disciple of his Shifu Wuxian, to expose a conspiracy that threatens both realms - and the bond they've sworn to protect.",
+   "popularity": 5.2481,
+   "poster_path": "/dRCUBiTKtsmju3fmSS4MK0ywcqR.jpg",
+   "release_date": "2025-07-18",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.985,
+   "vote_count": 168
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/ezbrL1dMymKQZw7mDEWa2ZTzN7d.jpg",
+   "genre_ids": [
+    16,
+    12,
+    14,
+    28
+   ],
+   "id": 980431,
+   "title": "Avatar Aang: The Last Airbender",
+   "original_language": "en",
+   "original_title": "Avatar Aang: The Last Airbender",
+   "overview": "Avatar Aang, the world's last Airbender, learns of an ancient power that could save his culture from extinction. With the help of his friends, he embarks on a global quest to find it before it falls into the wrong hands and threatens to upend the peace they sacrificed everything to achieve.",
+   "popularity": 31.931,
+   "poster_path": "/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg",
+   "release_date": "2026-07-24",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.893,
+   "vote_count": 1541
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/vrx9KIwXm7nxz49Fs9iTjPgxq7A.jpg",
+   "genre_ids": [
+    99,
+    80
+   ],
+   "id": 753230,
+   "title": "The Three Deaths of Marisela Escobedo",
+   "original_language": "es",
+   "original_title": "Las tres muertes de Marisela Escobedo",
+   "overview": "After the death of her daughter at the hand of her boyfriend, Marisela Escobedo began to fight for justice not only against the murderer but also against the corrupt Mexican judicial system.",
+   "popularity": 1.3832,
+   "poster_path": "/4E7nNHIchHWzpETfwAERxFuviO6.jpg",
+   "release_date": "2020-10-14",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.835,
+   "vote_count": 248
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/vd7OvudVEAzO9QG5c80Qdf9mKqq.jpg",
+   "genre_ids": [
+    18,
+    10751
+   ],
+   "id": 1278101,
+   "title": "Big World",
+   "original_language": "zh",
+   "original_title": "小小的我",
+   "overview": "Liu Chunhe, suffering from cerebral palsy, bravely breaks through the shackles of body and mind to realize the dream stage for his grandmother, while trying to find the coordinates of his own life. After experiencing a summer transformation, he finally embarked on a new journey.",
+   "popularity": 5.1414,
+   "poster_path": "/rLj287mA1tp4hZmd69umb1rOZu8.jpg",
+   "release_date": "2024-12-27",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.808,
+   "vote_count": 167
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/zMwhWailP1WY7sb6AoE6b8ugoy.jpg",
+   "genre_ids": [
+    12,
+    16,
+    10751,
+    14
+   ],
+   "id": 1007757,
+   "title": "Swapped",
+   "original_language": "en",
+   "original_title": "Swapped",
+   "overview": "A small woodland creature and a majestic bird, two natural sworn enemies of the Valley, magically trade places and set off on an adventure of a lifetime to switch back. Their journey soon uncovers a greater threat—one that could endanger not only their species, but the entire valley they call home.",
+   "popularity": 19.883,
+   "poster_path": "/tHhxWxge06goXU6ZQH1hj7vK8Hd.jpg",
+   "release_date": "2026-05-01",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.807,
+   "vote_count": 2362
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/4IMn2EqCBb4n4r6FODOP7fJQIdi.jpg",
+   "genre_ids": [
+    10402,
+    99
+   ],
+   "id": 1022102,
+   "title": "BTS: Permission to Dance on Stage - LA",
+   "original_language": "ko",
+   "original_title": "BTS: PERMISSION TO DANCE 온 스테이지 – LA",
+   "overview": "Purple colors the city of Los Angeles, as BTS brings their \"Permission to Dance\" concert to SoFi Stadium for the first time in two years. In a stadium radiating anticipation and cheer, splendid performances from \"On\" to \"Permission to Dance\" glorify the stage that now comes to life on screen. Be united once again by the power of music.",
+   "popularity": 0.8708,
+   "poster_path": "/9pNGRpOOQpZtqMLncEcQDv86OkW.jpg",
+   "release_date": "2022-09-08",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.8,
+   "vote_count": 168
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/iCML6fBe3X0y06P33bM7dyYXPKZ.jpg",
+   "genre_ids": [
+    35,
+    10749
+   ],
+   "id": 1632181,
+   "title": "Accidental Partners",
+   "original_language": "es",
+   "original_title": "Socias por accidente",
+   "overview": "Two women discover they were both scammed by the same man (who also got them pregnant). They form an alliance to take revenge.",
+   "popularity": 8.811,
+   "poster_path": "/j0CIVzeR7hRAPBPGR54qDZoOQpp.jpg",
+   "release_date": "2026-03-12",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.8,
+   "vote_count": 412
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/1RgPyOhN4DRs225BGTlHJqCudII.jpg",
+   "genre_ids": [
+    16,
+    28,
+    14,
+    18,
+    27
+   ],
+   "id": 1311031,
+   "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+   "original_language": "ja",
+   "original_title": "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
+   "overview": "The Demon Slayer Corps are drawn into the Infinity Castle, where Tanjiro, Nezuko, and the Hashira face terrifying Upper Rank demons in a desperate fight as the final battle against Muzan Kibutsuji begins.",
+   "popularity": 23.6272,
+   "poster_path": "/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg",
+   "release_date": "2025-07-18",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.783,
+   "vote_count": 2445
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/pgUxkk7iPJ0gv4jqxwIKU0Ji3iL.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 612304,
+   "title": "Divaldo Franco",
+   "original_language": "pt",
+   "original_title": "Divaldo: O Mensageiro da Paz",
+   "overview": "Born in the small town of Feira de Santana, in the interior of Bahia, Divaldo has lived with mediumship since he was 4 years old. Disturbed by what he sees, rejected by other children and repressed by his father, the boy does not have an easy childhood. At 17, he is convinced that it is useless to try to deny his gift. With the support of his mother, he comes into contact with Spiritism and moves to Salvador to study the doctrine. Under the guidance of his spiritual guide, Joanna de Ângelis, the young man overcomes the homesickness and the loneliness of the big city and embraces his mission. A few years later, that strange boy from Feira de Santana becomes one of the most important mediums of all time and gives up his personal life to dedicate himself to charity.",
+   "popularity": 0.6967,
+   "poster_path": "/a0qUWUddEMySjvvOUpAAlXWNrZt.jpg",
+   "release_date": "2019-09-12",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.769,
+   "vote_count": 169
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/xle11TRWgJHSKjYZfy2aDzDByEy.jpg",
+   "genre_ids": [
+    10402,
+    99
+   ],
+   "id": 20227,
+   "title": "Michael Jackson: Live in Bucharest - The Dangerous Tour",
+   "original_language": "en",
+   "original_title": "Michael Jackson: Live in Bucharest - The Dangerous Tour",
+   "overview": "Michael Jackson's \"Dangerous Tour\" still sets the bar high for every touring artist today. Outdoing himself with the \"Bad Tour\", which was already considered the ultimate, the gigantic stage setting consisting of 20 trucks and a lavish arsenal of personnel took almost three days to set up - that alone is a logistical superlative for a worldwide tour with 69 concert stops and 3.5 million fans. The highlights of the show included pyrotechnic effects, several stage illusions and a stuntman. True to his aim of spreading love around the world, Jackson donated the proceeds from the tour (over $100 million) to charity. On October 1, 1992, the image and sound recordings that are hotly sought after by Jackson fans around the world were also made. The concert recording, which was broadcast on the HBO channel, picked up in 60 countries and also transmitted by countless radio stations, still inspires people around the globe.",
+   "popularity": 1.1387,
+   "poster_path": "/4BieRMMCQP9v2kR0JI1grmhVmr5.jpg",
+   "release_date": "1992-10-02",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.8,
+   "vote_count": 154
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/6SKhqqAPrJyPz9Cx1N1jaOBqV0a.jpg",
+   "genre_ids": [
+    18,
+    14
+   ],
+   "id": 122019,
+   "title": "Macario",
+   "original_language": "es",
+   "original_title": "Macario",
+   "overview": "Poor, hungry peasant Macario longs for just one good meal on the Day of the Dead. After his wife cooks a turkey for him, he meets three apparitions, the Devil, God, and Death. Each asks him to share his turkey, but he refuses all except Death. In return, Death gives him a bottle of water which will heal any illness. Soon, Macario is more wealthy than the village doctor, which draws the attention of the feared Inquisition.",
+   "popularity": 1.752,
+   "poster_path": "/fKRzGm3BiuOv3MuolazFOEgB8EX.jpg",
+   "release_date": "1960-06-09",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.72,
+   "vote_count": 232
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/c4U96GrPRfnNrS01mBtqnocvlLJ.jpg",
+   "genre_ids": [
+    80,
+    28,
+    53
+   ],
+   "id": 1621552,
+   "title": "Facing El Chapo",
+   "original_language": "es",
+   "original_title": "La captura",
+   "overview": "Two Mexican officers must survive the final hours of their shift after crossing a ruthless cartel boss.",
+   "popularity": 20.5868,
+   "poster_path": "/alpf5v4UqSFawPmG9RX03Or4BDk.jpg",
+   "release_date": "2026-08-21",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.714,
+   "vote_count": 1024
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/yPJyXYfDrlD7bEjAtTAQ8nqmRIf.jpg",
+   "genre_ids": [
+    16,
+    28,
+    12,
+    18
+   ],
+   "id": 1333100,
+   "title": "Attack on Titan: THE LAST ATTACK",
+   "original_language": "ja",
+   "original_title": "劇場版「進撃の巨人」完結編 THE LAST ATTACK",
+   "overview": "A colossal-sized omnibus film bringing together the last two episodes of Attack on Titan in the franchise's first-ever theatrical experience. After venturing beyond the walls and separated from his comrades, Eren finds himself inspired by this new truth and plots the \"Rumbling,\" a terrifying plan to eradicate every living thing in the world. With the fate of the world hanging in the balance, a motley crew of Eren's former comrades and enemies scramble to halt his deadly mission. The only question is, can they stop him?",
+   "popularity": 5.2122,
+   "poster_path": "/wgwldDDlTDDMrluOMkpSA8lyKjv.jpg",
+   "release_date": "2024-03-20",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.71,
+   "vote_count": 293
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/kJQ56bguSWbXAzN7EK1RUekfY0S.jpg",
+   "genre_ids": [
+    35,
+    18
+   ],
+   "id": 1465563,
+   "title": "A Poet",
+   "original_language": "es",
+   "original_title": "Un poeta",
+   "overview": "An aging poet finds purpose mentoring Yurlady, a talented teen, though exposing her to the poetry scene might be unwise. His own poetic pursuits led nowhere, leaving him a stereotypical obscure writer.",
+   "popularity": 2.0177,
+   "poster_path": "/o0MRVa3XMUUIxiSCZYaJ1jGXdk.jpg",
+   "release_date": "2025-08-28",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.697,
+   "vote_count": 160
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/jU2humkWj9V8UtnsQrTMhvG3GxB.jpg",
+   "genre_ids": [
+    10402,
+    99
+   ],
+   "id": 18942,
+   "title": "Nirvana: Unplugged In New York",
+   "original_language": "en",
+   "original_title": "Nirvana: Unplugged In New York",
+   "overview": "A live album by American rock band Nirvana, the album features an acoustic performance recorded at Sony Music Studios in New York City on 18 November 1993, for the television series MTV Unplugged.",
+   "popularity": 0.4811,
+   "poster_path": "/zLoCBBTdPvGIpZc86wby9dMq3Cz.jpg",
+   "release_date": "1993-12-16",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.6,
+   "vote_count": 153
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/yYYbFujPd2hVOFLqDV5O0NctBKS.jpg",
+   "genre_ids": [
+    35,
+    10749
+   ],
+   "id": 1601797,
+   "title": "¿Quieres ser mi novia?",
+   "original_language": "es",
+   "original_title": "¿Quieres ser mi novia?",
+   "overview": "Javi and Lu's relationship faces dangerous territory as old and new temptations emerge: a young woman reigniting Javi's chemistry and a mature man pursuing Lu. Through humor, entanglements, and surprises, their love is tested.",
+   "popularity": 1.4,
+   "poster_path": "/oscW8xV8EhRYj7iAhyVlBohKqxo.jpg",
+   "release_date": "2026-02-12",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.64,
+   "vote_count": 211
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/gqTz24ZRsCP6AKjARmEivY7m0cK.jpg",
+   "genre_ids": [
+    16,
+    28,
+    10749,
+    14
+   ],
+   "id": 1218925,
+   "title": "Chainsaw Man - The Movie: Reze Arc",
+   "original_language": "ja",
+   "original_title": "劇場版 チェンソーマン レゼ篇",
+   "overview": "In a world where devils are born from humanity’s fears, Denji has only ever dreamed of living a simple life, eating good food, finding happiness, and experiencing the warmth of being loved. Then, one rainy afternoon, fate leads him to Reze, a mysterious girl working at a small café. With her disarming smile, playful charm, and unexpected kindness, she offers Denji something he has rarely known—a glimpse of an ordinary life beyond bloodshed and chaos.",
+   "popularity": 21.734,
+   "poster_path": "/crBfxNvvsQV3rATX12EuX4W9ECo.jpg",
+   "release_date": "2025-09-19",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.558,
+   "vote_count": 1389
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/3HaqAPZ0C8n6Hd5T86U53yJlBAN.jpg",
+   "genre_ids": [
+    18,
+    10749
+   ],
+   "id": 1232449,
+   "title": "Young Hearts",
+   "original_language": "nl",
+   "original_title": "Young Hearts",
+   "overview": "14-year-old Elias increasingly feels like an outsider in his village. When he meets his new neighbour of the same age, Alexander, Elias is confronted with his burgeoning sexuality.",
+   "popularity": 13.4657,
+   "poster_path": "/iGCtYxfuvXfy0BD5m6p7vKuPOxS.jpg",
+   "release_date": "2024-10-26",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.513,
+   "vote_count": 353
+  }
+ ],
+ "total_pages": 87,
+ "total_results": 1730
+}

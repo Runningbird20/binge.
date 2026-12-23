@@ -1,0 +1,381 @@
+{
+ "adult": false,
+ "backdrop_path": "/5cVCYkEhGyRCO7VuBttPY1q8BVl.jpg",
+ "created_by": [
+  {
+   "id": 1988831,
+   "credit_id": "6ac2c89f5aef7ed4fc15f286",
+   "name": "Ethem Özışık",
+   "original_name": "Ethem Özışık",
+   "gender": 2,
+   "profile_path": null
+  }
+ ],
+ "episode_run_time": [],
+ "first_air_date": "2026-12-15",
+ "genres": [
+  {
+   "id": 18,
+   "name": "Drama"
+  }
+ ],
+ "homepage": "https://www.primevideo.com/detail/0K4Z310R4DX8NQG2BPAS4A5WHM?ref_=atv_sr_fle_c_sr0ef1cf_pvsearchresults_1_1&_ssoLoop=1",
+ "id": 337372,
+ "in_production": true,
+ "languages": [
+  "tr"
+ ],
+ "last_air_date": "2026-12-22",
+ "last_episode_to_air": {
+  "id": 7947251,
+  "name": "Episode 2",
+  "overview": "",
+  "vote_average": 9.0,
+  "vote_count": 33,
+  "air_date": "2026-12-22",
+  "episode_number": 2,
+  "episode_type": "standard",
+  "production_code": null,
+  "runtime": 89,
+  "season_number": 1,
+  "show_id": 337372,
+  "still_path": "/hDBCljt5MAp5uhmX6Vmj5yVzZRX.jpg"
+ },
+ "name": "Eshref Tek",
+ "next_episode_to_air": {
+  "id": 7947252,
+  "name": "Episode 3",
+  "overview": "",
+  "vote_average": 8.667,
+  "vote_count": 3,
+  "air_date": "2026-12-29",
+  "episode_number": 3,
+  "episode_type": "standard",
+  "production_code": null,
+  "runtime": null,
+  "season_number": 1,
+  "show_id": 337372,
+  "still_path": null
+ },
+ "networks": [
+  {
+   "id": 1024,
+   "logo_path": "/w7HfLNm9CWwRmAMU58udl2L7We7.png",
+   "name": "Prime Video",
+   "origin_country": ""
+  }
+ ],
+ "number_of_episodes": 8,
+ "number_of_seasons": 1,
+ "origin_country": [
+  "TR"
+ ],
+ "original_language": "tr",
+ "original_name": "Eşref Tek",
+ "overview": "Fleeing a bloody incident in Cyprus with his friend Kadir, Eşref Tek opens Istanbul's highest-stakes secret casino to buy a $1M classic car, the last memory of his childhood love, Rüya. Crossing paths with The Orphans and facing a tough test when gambling baron Tayfun's daughter, Derin, falls in love with him, Eşref enters a major war against Istanbul's dark underworld.",
+ "popularity": 1900.0554,
+ "poster_path": "/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg",
+ "production_companies": [
+  {
+   "id": 125897,
+   "logo_path": "/n4s8xYaH85zkTESfVhbjbX5Bsj3.png",
+   "name": "Tims&B",
+   "origin_country": "TR"
+  }
+ ],
+ "production_countries": [
+  {
+   "iso_3166_1": "TR",
+   "name": "Turkey"
+  }
+ ],
+ "seasons": [
+  {
+   "air_date": "2026-12-15",
+   "episode_count": 8,
+   "id": 548170,
+   "name": "Season 1",
+   "overview": "",
+   "poster_path": "/n9WeNMhAhdkg30vL4VXMSnBBT3J.jpg",
+   "season_number": 1,
+   "vote_average": 9.1
+  }
+ ],
+ "softcore": false,
+ "spoken_languages": [
+  {
+   "english_name": "Turkish",
+   "iso_639_1": "tr",
+   "name": "Türkçe"
+  }
+ ],
+ "status": "Returning Series",
+ "tagline": "",
+ "type": "Scripted",
+ "vote_average": 8.9,
+ "vote_count": 47,
+ "credits": {
+  "cast": [
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 1252061,
+    "known_for_department": "Acting",
+    "name": "Çağatay Ulusoy",
+    "original_name": "Çağatay Ulusoy",
+    "popularity": 14.8544,
+    "profile_path": "/6anWOhuVKq64zoL2YCEN043B3SP.jpg",
+    "character": "Eşref Tek",
+    "credit_id": "6ac2c7ad501aa6c76e03c233",
+    "order": 0
+   },
+   {
+    "adult": false,
+    "gender": 1,
+    "id": 1983031,
+    "known_for_department": "Acting",
+    "name": "Aybüke Pusat",
+    "original_name": "Aybüke Pusat",
+    "popularity": 13.5493,
+    "profile_path": "/3NLxN0Y2MW7RVfWfyifKCYCjjLD.jpg",
+    "character": "Derin",
+    "credit_id": "6aebe5fb36274dc0dcbff39b",
+    "order": 1
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 1258725,
+    "known_for_department": "Acting",
+    "name": "Görkem Sevindik",
+    "original_name": "Görkem Sevindik",
+    "popularity": 4.7179,
+    "profile_path": "/1228W2nEHGpOhvjkq8qRtlD1Bzu.jpg",
+    "character": "Kadir Yanık",
+    "credit_id": "6ac2c7e7bac5d97ce7454fc6",
+    "order": 2
+   },
+   {
+    "adult": false,
+    "gender": 1,
+    "id": 2722000,
+    "known_for_department": "Acting",
+    "name": "Kübra Balcan",
+    "original_name": "Kübra Balcan",
+    "popularity": 7.1362,
+    "profile_path": "/3ukeoePre14fJGyrwyyrWuLWgBz.jpg",
+    "character": "Aysel",
+    "credit_id": "6af468f9f0438e22ca79ee25",
+    "order": 3
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 1888884,
+    "known_for_department": "Acting",
+    "name": "Kaan Turgut",
+    "original_name": "Kaan Turgut",
+    "popularity": 2.1037,
+    "profile_path": "/mtG6ea2ZW9WRdTgoinafmMVbdn6.jpg",
+    "character": "Kenan",
+    "credit_id": "6b0354eccfac5a43159c30d7",
+    "order": 4
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 1171793,
+    "known_for_department": "Acting",
+    "name": "Macit Koper",
+    "original_name": "Macit Koper",
+    "popularity": 1.8175,
+    "profile_path": "/1H8dNmgRbvUQ4E0epsiQFRQC67x.jpg",
+    "character": "Yakup Baba",
+    "credit_id": "6b0354b655cec7a2659c238b",
+    "order": 5
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 1106320,
+    "known_for_department": "Sound",
+    "name": "Mazlum Çimen",
+    "original_name": "Mazlum Çimen",
+    "popularity": 1.5016,
+    "profile_path": "/sxhLTj0UdZNoTXaNTZrR868EZjq.jpg",
+    "character": "Arap İhsan",
+    "credit_id": "6af4673ccdefcbf2e26ff66c",
+    "order": 6
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 2685352,
+    "known_for_department": "Acting",
+    "name": "Mustafa Açılan",
+    "original_name": "Mustafa Açılan",
+    "popularity": 2.2534,
+    "profile_path": "/9WjznNAlcelu08HRzVY2Hlw81ld.jpg",
+    "character": "Sadi",
+    "credit_id": "6af46757f95537ddc58568bf",
+    "order": 7
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 1162051,
+    "known_for_department": "Acting",
+    "name": "Hakan Meriçliler",
+    "original_name": "Hakan Meriçliler",
+    "popularity": 5.3699,
+    "profile_path": "/q1VKAyMxgjs7DvxIGk1DJzthqlc.jpg",
+    "character": "Beyoğlu İshak",
+    "credit_id": "6af467726db98ee8df79ed17",
+    "order": 8
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 1676375,
+    "known_for_department": "Acting",
+    "name": "Cem Uslu",
+    "original_name": "Cem Uslu",
+    "popularity": 1.1449,
+    "profile_path": "/eyNWvecEnNNe81VrPohnqsPae0G.jpg",
+    "character": "Metin",
+    "credit_id": "6af467a2d50eaba0e434fb05",
+    "order": 9
+   },
+   {
+    "adult": false,
+    "gender": 1,
+    "id": 3386033,
+    "known_for_department": "Acting",
+    "name": "Ecem Simge Yurdatapan",
+    "original_name": "Ecem Simge Yurdatapan",
+    "popularity": 2.3661,
+    "profile_path": "/bSdGV76WIpiMvF1tqAt9CFrYVWZ.jpg",
+    "character": "Sude",
+    "credit_id": "6b03550f51cde93a713e2502",
+    "order": 10
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 1954602,
+    "known_for_department": "Acting",
+    "name": "Şener Savaş",
+    "original_name": "Şener Savaş",
+    "popularity": 1.3226,
+    "profile_path": "/6e0yli2NCdXRxsbxC7focaVPWn4.jpg",
+    "character": "Sadık Güleryüz",
+    "credit_id": "6b035585394e8f1faa146f8a",
+    "order": 11
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 1963907,
+    "known_for_department": "Acting",
+    "name": "Atsız Karaduman",
+    "original_name": "Atsız Karaduman",
+    "popularity": 1.4194,
+    "profile_path": "/1qVhTjGPbmHqAz4Sixh7Jt2rufX.jpg",
+    "character": "Namık",
+    "credit_id": "6b0355b2311306ccfd5978bf",
+    "order": 12
+   },
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 545841,
+    "known_for_department": "Acting",
+    "name": "Hüseyin Avni Danyal",
+    "original_name": "Hüseyin Avni Danyal",
+    "popularity": 2.0686,
+    "profile_path": "/pbi3qvL9wtFphQe3guH8ZL5b39m.jpg",
+    "character": "Tayfun",
+    "credit_id": "6b0355cfa6dbcba3971fcf68",
+    "order": 13
+   }
+  ],
+  "crew": []
+ },
+ "images": {
+  "backdrops": [
+   {
+    "aspect_ratio": 1.778,
+    "height": 2160,
+    "iso_3166_1": null,
+    "iso_639_1": null,
+    "file_path": "/3P08tbT8Qhclaj5a2nxOyyNGrkU.jpg",
+    "vote_average": 2.278,
+    "vote_count": 3,
+    "width": 3840
+   },
+   {
+    "aspect_ratio": 1.777,
+    "height": 941,
+    "iso_3166_1": null,
+    "iso_639_1": null,
+    "file_path": "/5cVCYkEhGyRCO7VuBttPY1q8BVl.jpg",
+    "vote_average": 1.222,
+    "vote_count": 3,
+    "width": 1672
+   },
+   {
+    "aspect_ratio": 1.776,
+    "height": 937,
+    "iso_3166_1": null,
+    "iso_639_1": null,
+    "file_path": "/y2Zdc3OdusOf1k4d3mnZDzST0lI.jpg",
+    "vote_average": 0.0,
+    "vote_count": 0,
+    "width": 1664
+   },
+   {
+    "aspect_ratio": 1.778,
+    "height": 2160,
+    "iso_3166_1": null,
+    "iso_639_1": null,
+    "file_path": "/xQQdFkDPY0m7Jf9jyzhIwuXpBa6.jpg",
+    "vote_average": 0.0,
+    "vote_count": 0,
+    "width": 3840
+   },
+   {
+    "aspect_ratio": 1.778,
+    "height": 1512,
+    "iso_3166_1": null,
+    "iso_639_1": null,
+    "file_path": "/3daN4GaJY6CmWEkJxFeCXDXifl7.jpg",
+    "vote_average": 0.0,
+    "vote_count": 0,
+    "width": 2688
+   }
+  ],
+  "logos": [],
+  "posters": [
+   {
+    "aspect_ratio": 0.671,
+    "height": 1000,
+    "iso_3166_1": null,
+    "iso_639_1": null,
+    "file_path": "/blYffjISxhg3O5Da5VcrA8eWBSH.jpg",
+    "vote_average": 3.334,
+    "vote_count": 1,
+    "width": 671
+   },
+   {
+    "aspect_ratio": 0.666,
+    "height": 1350,
+    "iso_3166_1": null,
+    "iso_639_1": null,
+    "file_path": "/tn7akCoJlxFkVKRnL69ZGXMfrY8.jpg",
+    "vote_average": 1.75,
+    "vote_count": 2,
+    "width": 899
+   }
+  ]
+ }
+}

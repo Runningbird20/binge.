@@ -1,0 +1,476 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/3P08tbT8Qhclaj5a2nxOyyNGrkU.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 337372,
+   "origin_country": [
+    "TR"
+   ],
+   "original_language": "tr",
+   "original_name": "Eşref Tek",
+   "overview": "Fleeing a bloody incident in Cyprus with his friend Kadir, Eşref Tek opens Istanbul's highest-stakes secret casino to buy a $1M classic car, the last memory of his childhood love, Rüya. Crossing paths with The Orphans and facing a tough test when gambling baron Tayfun's daughter, Derin, falls in love with him, Eşref enters a major war against Istanbul's dark underworld.",
+   "popularity": 1900.0554,
+   "poster_path": "/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg",
+   "first_air_date": "2026-12-15",
+   "softcore": false,
+   "name": "Eshref Tek",
+   "vote_average": 8.9,
+   "vote_count": 47,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/ckCaOSGPdM2FqYyMqKlZxGqlGI1.jpg",
+   "genre_ids": [
+    10759,
+    80,
+    18
+   ],
+   "id": 254630,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "12 12 12",
+   "overview": "A heist takes 12 months to plan, 12 hours to execute—and a thief not caught within 12 days won't be caught at all. Across three pulse-pounding timelines, an FBI agent and a career criminal face off in a deadly game of cat and mouse through Europe.",
+   "popularity": 31.0435,
+   "poster_path": "/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg",
+   "first_air_date": "2026-11-12",
+   "softcore": false,
+   "name": "12 12 12",
+   "vote_average": 6.1,
+   "vote_count": 60,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/8wWi0uWbHlsp2L304PnRI4CgeHY.jpg",
+   "genre_ids": [
+    10765,
+    10759
+   ],
+   "id": 224377,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Harry Potter",
+   "overview": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But with this new adventure comes great risk as Harry is forced to face a dangerous enemy from his past.",
+   "popularity": 45.271,
+   "poster_path": "/zqhAvZvEQ51ocWegraztkwAEucN.jpg",
+   "first_air_date": "2026-12-25",
+   "softcore": false,
+   "name": "Harry Potter",
+   "vote_average": 6.6,
+   "vote_count": 9,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/sGbaYFECaPLnwSsYijbek9UsTGY.jpg",
+   "genre_ids": [
+    80,
+    18,
+    9648
+   ],
+   "id": 292741,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Nocturne",
+   "overview": "When a victim of notorious serial killer Jurek Walter unexpectedly turns up alive, detective Jonah Lynn races against time to find the one person still missing, while his protégé Saga Bauer goes undercover to get answers from the killer himself.",
+   "popularity": 56.3001,
+   "poster_path": "/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+   "first_air_date": "2026-10-29",
+   "softcore": false,
+   "name": "Nocturne",
+   "vote_average": 7.58,
+   "vote_count": 106,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/qjHOXzsHcsuZBgdlcKiJzHXKGmx.jpg",
+   "genre_ids": [
+    80,
+    9648,
+    10765,
+    18
+   ],
+   "id": 64840,
+   "origin_country": [
+    "KR"
+   ],
+   "original_language": "ko",
+   "original_name": "시그널",
+   "overview": " Detectives from the present and a detective from the past communicate via walkie-talkie to solve a long-time unsolved case.",
+   "popularity": 35.9043,
+   "poster_path": "/9icDiP3TCTade5zGO6BizxaIp1o.jpg",
+   "first_air_date": "2016-01-22",
+   "softcore": false,
+   "name": "Signal",
+   "vote_average": 8.1,
+   "vote_count": 219,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/rKL1oWbuC1rfMCg6sSsWlqHPPem.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 250670,
+   "origin_country": [
+    "DE"
+   ],
+   "original_language": "de",
+   "original_name": "Maxton Hall – Die Welt zwischen uns",
+   "overview": "When Ruby unwittingly witnesses an explosive secret at Maxton Hall private school, the arrogant millionaire heir James Beaufort has to deal with the quick-witted scholarship student for better or worse: He is determined to silence Ruby. Their passionate exchange of words unexpectedly ignites a spark...",
+   "popularity": 30.9883,
+   "poster_path": "/slKAbvY2CjAIyJFqoLSh1WICzg6.jpg",
+   "first_air_date": "2024-05-09",
+   "softcore": false,
+   "name": "Maxton Hall – The World Between Us",
+   "vote_average": 8.273,
+   "vote_count": 707,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/oXzfnl28Bv4ynwRUIO1mCaJVfc9.jpg",
+   "genre_ids": [
+    16,
+    10759,
+    10765
+   ],
+   "id": 342075,
+   "origin_country": [
+    "JP"
+   ],
+   "original_language": "ja",
+   "original_name": "ディズニー ツイステッドワンダーランド ザ アニメーション ～エピソード オブ サバナクロー～",
+   "overview": "With Night Raven College buzzing with excitement about the upcoming Interdorm Spelldrive Tournament, and Leona Kingscholar, housewarden of Savanaclaw House, fiercely determined to win, a series of mysterious accidents begin to plague the students. At the headmage's request, Yu and Grim begin to investigate, only to uncover a shocking truth.",
+   "popularity": 8.77,
+   "poster_path": "/62yzhQbEABzWWXeXitW0ZQBr1UV.jpg",
+   "first_air_date": "2026-12-23",
+   "softcore": false,
+   "name": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
+   "vote_average": 0.0,
+   "vote_count": 0,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/vcpj6rRDS93ImHCLPY8bwBuFGjR.jpg",
+   "genre_ids": [
+    80,
+    18,
+    9648
+   ],
+   "id": 259909,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Dexter: Resurrection",
+   "overview": "Set 10 weeks after Dexter: New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down in Miami.",
+   "popularity": 131.2255,
+   "poster_path": "/o2Oyi3boT100bY5kCP4MBiTeetO.jpg",
+   "first_air_date": "2025-07-13",
+   "softcore": false,
+   "name": "Dexter: Resurrection",
+   "vote_average": 8.56,
+   "vote_count": 845,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/4rBugdmBu7ZgrWnh5Gp5qgwvdQ.jpg",
+   "genre_ids": [
+    80,
+    18,
+    35
+   ],
+   "id": 296244,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Frisco King",
+   "overview": "New Orleans gangster Russell Lee Washington Jr. lands in Frisco, Texas, where he transforms small hustles into big business, with the help of an ambitious protégé, a loyal driver, and a growing network of eccentric partners.",
+   "popularity": 82.5003,
+   "poster_path": "/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
+   "first_air_date": "2026-12-18",
+   "softcore": false,
+   "name": "Frisco King",
+   "vote_average": 8.4,
+   "vote_count": 20,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/j7KrALvuZgBdwVZkOIRc9Xaeyt4.jpg",
+   "genre_ids": [
+    16,
+    35,
+    10759,
+    10765
+   ],
+   "id": 313346,
+   "origin_country": [
+    "JP"
+   ],
+   "original_language": "ja",
+   "original_name": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+   "overview": "Rein spent years enhancing his guildmates’ gear with magic, only to be expelled the moment he enchanted everything. Unfazed, Rein steals back his magic, pours it into his own sword, and makes the best of his newfound freedom as he sets off as an adventurer. Along the way, Rein gathers a band of fellow outcasts and together they fight monsters and carve out their place in an enchanted world.",
+   "popularity": 16.7086,
+   "poster_path": "/rncb111IIBmIIO9I9ENW0Xc8mca.jpg",
+   "first_air_date": "2026-10-07",
+   "softcore": false,
+   "name": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+   "vote_average": 8.5,
+   "vote_count": 15,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/v1d3baYqMfyQKxBHXu5Pmu6vTZ3.jpg",
+   "genre_ids": [
+    80,
+    18,
+    35
+   ],
+   "id": 153312,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Tulsa King",
+   "overview": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
+   "popularity": 197.3454,
+   "poster_path": "/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
+   "first_air_date": "2022-11-13",
+   "softcore": false,
+   "name": "Tulsa King",
+   "vote_average": 8.316,
+   "vote_count": 3033,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/m7eiSGHFzr584zFmetGqkqaU6BN.jpg",
+   "genre_ids": [
+    9648,
+    18,
+    10765
+   ],
+   "id": 124364,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "FROM",
+   "overview": "Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and search for a way out, they must also survive the threats of the surrounding forest – including the terrifying creatures that come out when the sun goes down.",
+   "popularity": 147.4395,
+   "poster_path": "/pRtJagIxpfODzzb0T0NAvZSzErC.jpg",
+   "first_air_date": "2022-02-20",
+   "softcore": false,
+   "name": "FROM",
+   "vote_average": 8.482,
+   "vote_count": 4562,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/hCQox3jyaNTpdGAaBQFAfgOV8v7.jpg",
+   "genre_ids": [
+    9648,
+    18
+   ],
+   "id": 291507,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Body",
+   "overview": "On Halloween night, an all-girls dance squad tumbles into Catholic guilt, unholy desires and ghostly visions when an initiation goes to hell.",
+   "popularity": 53.3552,
+   "poster_path": "/zleCYDRbW5mKwgZwVK4SNIrKXWx.jpg",
+   "first_air_date": "2026-11-11",
+   "softcore": false,
+   "name": "The Body",
+   "vote_average": 8.029,
+   "vote_count": 257,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/vK4dOhUKeBvroylOwFaNISLbJdg.jpg",
+   "genre_ids": [
+    10764
+   ],
+   "id": 249522,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Beast Games",
+   "overview": "I gathered 1,000 people to fight for $5,000,000, the LARGEST cash prize in TV history! We're also giving away a private island, Lamborghinis, and millions more in cash throughout the competition! Go watch to see the greatest show ever made!",
+   "popularity": 33.0294,
+   "poster_path": "/pxuXTR0iyBm2bMVzP5U9W9JA1JF.jpg",
+   "first_air_date": "2024-12-19",
+   "softcore": false,
+   "name": "Beast Games",
+   "vote_average": 7.3,
+   "vote_count": 270,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/8HHJUncPJ30rmYAuSRYjHpz2B3R.jpg",
+   "genre_ids": [
+    16,
+    35
+   ],
+   "id": 456,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Simpsons",
+   "overview": "Set in Springfield, the average American town, the show focuses on the antics and everyday adventures of the Simpson family; Homer, Marge, Bart, Lisa and Maggie, as well as a virtual cast of thousands. Since the beginning, the series has been a pop culture icon, attracting hundreds of celebrities to guest star. The show has also made name for itself in its fearless satirical take on politics, media and American life in general.",
+   "popularity": 278.6398,
+   "poster_path": "/tf0CUEynk6GfmrlHIQKQ5mfFP5P.jpg",
+   "first_air_date": "1989-12-17",
+   "softcore": false,
+   "name": "The Simpsons",
+   "vote_average": 8.03,
+   "vote_count": 11275,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/2Bt2uXrIOQASBAsni2AGGqCCF14.jpg",
+   "genre_ids": [
+    35,
+    18
+   ],
+   "id": 248830,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Stick",
+   "overview": "Pryce Cahill was headed for golf greatness when an on-course meltdown derailed his career. Now struggling to stay afloat, he goes all in to mentor Santi—a teenage phenom with immense potential—and maybe save himself.",
+   "popularity": 38.4222,
+   "poster_path": "/3zkHz1s4PpukMJRs3npzbGK10iV.jpg",
+   "first_air_date": "2025-06-03",
+   "softcore": false,
+   "name": "Stick",
+   "vote_average": 7.345,
+   "vote_count": 164,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/v50p9hearMiu6BlYfp4O7FACmXl.jpg",
+   "genre_ids": [
+    10765,
+    18
+   ],
+   "id": 213375,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "VisionQuest",
+   "overview": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
+   "popularity": 54.0573,
+   "poster_path": "/WGyAyBPncfuu8MZhLY9RtfZPM0.jpg",
+   "first_air_date": "2026-10-13",
+   "softcore": false,
+   "name": "VisionQuest",
+   "vote_average": 8.11,
+   "vote_count": 684,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/bJWp7qjkzXEicqZl09N4BdFQhNt.jpg",
+   "genre_ids": [
+    35,
+    80
+   ],
+   "id": 130853,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Bad Monkey",
+   "overview": "A detective turned restaurant inspector in Southern Florida is pulled into a world of greed and corruption after a tourist finds a severed arm while fishing. And yes, there's a monkey.",
+   "popularity": 92.6215,
+   "poster_path": "/6M74FnsJEB2cl6w5tUMKgxvmUSm.jpg",
+   "first_air_date": "2024-08-13",
+   "softcore": false,
+   "name": "Bad Monkey",
+   "vote_average": 7.184,
+   "vote_count": 256,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/4fZU4OJM9WThYgE8PaG1AnywzvO.jpg",
+   "genre_ids": [
+    16,
+    10759,
+    18
+   ],
+   "id": 297921,
+   "origin_country": [
+    "CN"
+   ],
+   "original_language": "zh",
+   "original_name": "雪中悍刀行",
+   "overview": "After three years of gruelling travels, the infamous playboy Xu Fengnian returns to Northern Liang, ready to embrace his destiny. Driven by his loyal servant's sacrifice, he sheds his disguise and steps into a deadly game of martial arts rivalries and political conspiracies, determined to forge his own path.",
+   "popularity": 43.6098,
+   "poster_path": "/nR95vtYD7qiJQViDdBlAQ6HFHX4.jpg",
+   "first_air_date": "2026-12-17",
+   "softcore": false,
+   "name": "Warriors Brisk in Snow",
+   "vote_average": 9.0,
+   "vote_count": 2,
+   "media_type": "tv"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/9LALiE3I9dInFmMlI1BvzlhFMmP.jpg",
+   "genre_ids": [
+    9648,
+    10765
+   ],
+   "id": 253372,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Institute",
+   "overview": "When 14 year old genius Luke Ellis is kidnapped, he awakens at The Institute, a facility full of children who all got there the same way he did, and who are all possessed of unusual abilities. In a nearby town, haunted former police officer Tim Jamieson has come looking to start a new life, but the peace and quiet won’t last, as his story and Luke’s are destined to collide.",
+   "popularity": 25.9262,
+   "poster_path": "/4MwXkOAMd9ObxdacasPFM32n9dZ.jpg",
+   "first_air_date": "2025-07-13",
+   "softcore": false,
+   "name": "The Institute",
+   "vote_average": 7.475,
+   "vote_count": 243,
+   "media_type": "tv"
+  }
+ ],
+ "total_pages": 500,
+ "total_results": 10000
+}

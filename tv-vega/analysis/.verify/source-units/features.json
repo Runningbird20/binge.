@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "type": "features",
+  "features": {
+    "device_code_auth": false,
+    "network_client": true,
+    "media_playback": true
+  }
+}

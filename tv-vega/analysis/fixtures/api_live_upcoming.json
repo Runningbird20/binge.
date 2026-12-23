@@ -1,0 +1,631 @@
+{
+ "events": [
+  {
+   "url": "2026-27-world-championships-day-13",
+   "name": "2026/27 World Championships | Day 13",
+   "logo": "https://i.imgur.com/aZxaIvO.jpeg",
+   "genre": 12,
+   "time": "2026-12-23T07:30",
+   "isevent": true,
+   "vip": false,
+   "featured": true,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Sky Sports Darts",
+     "url": "https://prodigyliquise.ddns.net/f596f98r-2115",
+     "vip": false
+    },
+    {
+     "name": "Sky Sports Darts UHD",
+     "url": "https://prodigyliquise.ddns.net/c89vxrvc-4222",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "louisiana-ragin-cajuns-v-jacksonville-state-gamecocks-401874412",
+   "name": "Louisiana Ragin' Cajuns @ Jacksonville State Gamecocks",
+   "logo": "/img/cfb-401874412.png",
+   "genre": 8,
+   "sub_genre": 2,
+   "time": "2026-12-23T14:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "ESPN",
+     "url": "https://prodigyliquise.ddns.net/o9bl8cai-7999",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "utsa-roadrunners-v-air-force-falcons-401874413",
+   "name": "UTSA Roadrunners @ Air Force Falcons",
+   "logo": "/img/cfb-401874413.png",
+   "genre": 8,
+   "sub_genre": 2,
+   "time": "2026-12-23T17:30",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "ESPN",
+     "url": "https://prodigyliquise.ddns.net/o9bl8cai-2800",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "charlotte-hornets-v-orlando-magic-401910173",
+   "name": "Charlotte Hornets @ Orlando Magic",
+   "logo": "/img/nba-401910173.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T19:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/lcluyreu-3766",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "cleveland-cavaliers-v-washington-wizards-401910174",
+   "name": "Cleveland Cavaliers @ Washington Wizards",
+   "logo": "/img/nba-401910174.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T19:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/olr2t8ga-3485",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "detroit-pistons-v-atlanta-hawks-401910172",
+   "name": "Detroit Pistons @ Atlanta Hawks",
+   "logo": "/img/nba-401910172.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T19:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/el8hay0d-7362",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "chicago-bulls-v-miami-heat-401910177",
+   "name": "Chicago Bulls @ Miami Heat",
+   "logo": "/img/nba-401910177.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T19:30",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/2xrt9q9b-3658",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "houston-rockets-v-philadelphia-76ers-401910179",
+   "name": "Houston Rockets @ Philadelphia 76ers",
+   "logo": "/img/nba-401910179.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T19:30",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/alevihhy-451",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "portland-trail-blazers-v-boston-celtics-401910175",
+   "name": "Portland Trail Blazers @ Boston Celtics",
+   "logo": "/img/nba-401910175.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T19:30",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/ydoifwvj-9965",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "san-antonio-spurs-v-brooklyn-nets-401910176",
+   "name": "San Antonio Spurs @ Brooklyn Nets",
+   "logo": "/img/nba-401910176.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T19:30",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/l9eoknhj-5925",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "stanford-cardinal-v-oregon-state-beavers-401915245",
+   "name": "Stanford Cardinal @ Oregon State Beavers",
+   "logo": "/img/cfb-401915245.png",
+   "genre": 8,
+   "sub_genre": 2,
+   "time": "2026-12-23T19:30",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "CW",
+     "url": "https://prodigyliquise.ddns.net/8x015102-4125",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "utah-jazz-v-new-york-knicks-401910178",
+   "name": "Utah Jazz @ New York Knicks",
+   "logo": "/img/nba-401910178.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T19:30",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/ynavlrin-238",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "minnesota-timberwolves-v-milwaukee-bucks-401910181",
+   "name": "Minnesota Timberwolves @ Milwaukee Bucks",
+   "logo": "/img/nba-401910181.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T20:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/7ort8y97-4798",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "oklahoma-city-thunder-v-new-orleans-pelicans-401910182",
+   "name": "Oklahoma City Thunder @ New Orleans Pelicans",
+   "logo": "/img/nba-401910182.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T20:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/5zsog68m-4717",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "toronto-raptors-v-memphis-grizzlies-401910180",
+   "name": "Toronto Raptors @ Memphis Grizzlies",
+   "logo": "/img/nba-401910180.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T20:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/4fqjtbwn-6179",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "indiana-pacers-v-phoenix-suns-401910183",
+   "name": "Indiana Pacers @ Phoenix Suns",
+   "logo": "/img/nba-401910183.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T21:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/yfsdvkjh-360",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "liberty-flames-v-new-mexico-lobos-401874414",
+   "name": "Liberty Flames @ New Mexico Lobos",
+   "logo": "/img/cfb-401874414.png",
+   "genre": 8,
+   "sub_genre": 2,
+   "time": "2026-12-23T21:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "ESPN",
+     "url": "https://prodigyliquise.ddns.net/o9bl8cai-8101",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dallas-mavericks-v-sacramento-kings-401910185",
+   "name": "Dallas Mavericks @ Sacramento Kings",
+   "logo": "/img/nba-401910185.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T22:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/dj3f2hrc-7028",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "denver-nuggets-v-los-angeles-lakers-401910184",
+   "name": "Denver Nuggets @ Los Angeles Lakers",
+   "logo": "/img/nba-401910184.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T22:00",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/tgthjp4i-8418",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "golden-state-warriors-v-la-clippers-401910186",
+   "name": "Golden State Warriors @ LA Clippers",
+   "logo": "/img/nba-401910186.png",
+   "genre": 7,
+   "sub_genre": 1,
+   "time": "2026-12-23T22:30",
+   "isevent": true,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "NBA League Pass",
+     "url": "https://prodigyliquise.ddns.net/l2b5yikq-4136",
+     "vip": false
+    }
+   ]
+  }
+ ],
+ "genres": [
+  {
+   "id": 1,
+   "name": "Soccer",
+   "sub_categories": [
+    {
+     "id": 1,
+     "name": "Premier League",
+     "featured": true
+    },
+    {
+     "id": 2,
+     "name": "La Liga",
+     "featured": true
+    },
+    {
+     "id": 3,
+     "name": "Bundesliga",
+     "featured": true
+    },
+    {
+     "id": 4,
+     "name": "Ligue One",
+     "featured": true
+    },
+    {
+     "id": 5,
+     "name": "Serie A",
+     "featured": true
+    },
+    {
+     "id": 6,
+     "name": "Major League Soccer",
+     "featured": true
+    },
+    {
+     "id": 7,
+     "name": "UEFA Champions League",
+     "featured": true
+    },
+    {
+     "id": 8,
+     "name": "UEFA Europa League",
+     "featured": true
+    },
+    {
+     "id": 9,
+     "name": "UEFA Conference League",
+     "featured": true
+    },
+    {
+     "id": 10,
+     "name": "Carabao Cup",
+     "featured": true
+    },
+    {
+     "id": 11,
+     "name": "UEFA Nations Leauge",
+     "featured": true
+    },
+    {
+     "id": 12,
+     "name": "Africa Cup of Nations",
+     "featured": true
+    },
+    {
+     "id": 13,
+     "name": "English Football League",
+     "featured": true
+    },
+    {
+     "id": 14,
+     "name": "Scottish Premiership",
+     "featured": true
+    },
+    {
+     "id": 15,
+     "name": "EFL League One",
+     "featured": true
+    },
+    {
+     "id": 16,
+     "name": "EFL League Two",
+     "featured": true
+    },
+    {
+     "id": 17,
+     "name": "DFB Pokal",
+     "featured": true
+    },
+    {
+     "id": 18,
+     "name": "UEFA Womens Champions League",
+     "featured": true
+    },
+    {
+     "id": 19,
+     "name": "Brasileirao",
+     "featured": true
+    },
+    {
+     "id": 20,
+     "name": "Primera División de Argentina",
+     "featured": true
+    },
+    {
+     "id": 21,
+     "name": "Ekstraklasa",
+     "featured": true
+    },
+    {
+     "id": 22,
+     "name": "LIGA MX",
+     "featured": true
+    },
+    {
+     "id": 23,
+     "name": "Copa Italia",
+     "featured": true
+    },
+    {
+     "id": 24,
+     "name": "Copa Del Ray",
+     "featured": true
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Motorsport",
+   "featured": true,
+   "sub_categories": [
+    {
+     "id": 1,
+     "name": "Dirtvision"
+    },
+    {
+     "id": 2,
+     "name": "Floracing"
+    },
+    {
+     "id": 3,
+     "name": "Formula One/Two/Three"
+    },
+    {
+     "id": 4,
+     "name": "Nascar"
+    },
+    {
+     "id": 5,
+     "name": "Moto GP/Two/Three"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Fighting",
+   "featured": true
+  },
+  {
+   "id": 4,
+   "name": "TBA"
+  },
+  {
+   "id": 5,
+   "name": "TBA"
+  },
+  {
+   "id": 6,
+   "name": "Professional Wrestling",
+   "featured": true
+  },
+  {
+   "id": 7,
+   "name": "Basketball",
+   "sub_categories": [
+    {
+     "id": 1,
+     "name": "National Basketball Association",
+     "featured": true
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "American Football",
+   "sub_categories": [
+    {
+     "id": 1,
+     "name": "National Football League",
+     "featured": true
+    },
+    {
+     "id": 2,
+     "name": "NCAA Football",
+     "featured": true
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Baseball",
+   "sub_categories": [
+    {
+     "id": 1,
+     "name": "Major League Baseball",
+     "featured": true
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Tennis",
+   "featured": true
+  },
+  {
+   "id": 11,
+   "name": "Hockey",
+   "sub_categories": [
+    {
+     "id": 1,
+     "name": "National Hockey League",
+     "featured": true
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Darts"
+  },
+  {
+   "id": 13,
+   "name": "Cricket",
+   "featured": true
+  },
+  {
+   "id": 14,
+   "name": "Cycling"
+  },
+  {
+   "id": 15,
+   "name": "Rugby"
+  },
+  {
+   "id": 16,
+   "name": "Rugby"
+  },
+  {
+   "id": 17,
+   "name": "Live Shows"
+  },
+  {
+   "id": 18,
+   "name": "Others / Uncategorized",
+   "sub_categories": [
+    {
+     "id": 1,
+     "name": "EAST VS WEST"
+    }
+   ]
+  }
+ ]
+}

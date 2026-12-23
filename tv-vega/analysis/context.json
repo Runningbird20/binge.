@@ -1,0 +1,387 @@
+{
+  "package_name": "unknown",
+  "app_name": "binge.",
+  "launcher_activity": ".MainActivity",
+  "activities": [
+    ".MainActivity"
+  ],
+  "permissions": [
+    "android.permission.INTERNET"
+  ],
+  "nav_items": [],
+  "nav_type": "static",
+  "colors": {},
+  "theme": null,
+  "i18n": {
+    "hasTranslations": false,
+    "locales": [],
+    "localeCount": 0,
+    "baseStringCount": 1
+  },
+  "firebase": null,
+  "assets": {
+    "drawables": 2,
+    "fonts": 4,
+    "hasAppIcon": false,
+    "inventory": {
+      "icons": [],
+      "images": [],
+      "vectors": [],
+      "other": []
+    },
+    "fontFiles": [
+      "/Users/cristalwilliams/binge./tv-android/app/src/main/res/font/ibm_plex_mono_regular.ttf",
+      "/Users/cristalwilliams/binge./tv-android/app/src/main/res/font/barlow_condensed_semibold.ttf",
+      "/Users/cristalwilliams/binge./tv-android/app/src/main/res/font/ibm_plex_mono_semibold.ttf",
+      "/Users/cristalwilliams/binge./tv-android/app/src/main/res/font/barlow_condensed_extrabold.ttf"
+    ],
+    "iconLibraries": [],
+    "layoutDrawableMap": {}
+  },
+  "source": {
+    "viewModels": [],
+    "screens": [
+      "MainActivity",
+      "ScreenFor",
+      "SignInScreen",
+      "CollectionsScreen",
+      "CollectionScreen",
+      "HomeScreen",
+      "BrowseScreen",
+      "ActionSheet",
+      "MeScreen",
+      "PageHeader",
+      "NotificationsScreen",
+      "HistoryScreen",
+      "CalendarScreen",
+      "SettingsScreen",
+      "LibraryScreen",
+      "MultiviewScreen",
+      "PersonScreen",
+      "PinEntryScreen",
+      "PlayerScreen",
+      "SearchScreen",
+      "SportsScreen",
+      "TitleScreen",
+      "WrappedScreen"
+    ],
+    "apiEndpoints": [],
+    "apiInterfaces": [],
+    "domainModels": [
+      "AnimeMap",
+      "AppModel",
+      "Catalog",
+      "Collections",
+      "Extras",
+      "HomeSnapshot",
+      "Inbox",
+      "Library",
+      "Markers",
+      "Models",
+      "Ops",
+      "People",
+      "Personal",
+      "ProfileLocks",
+      "Sports",
+      "SubtitleSync",
+      "Supabase",
+      "Teams",
+      "Tmdb",
+      "Viewing",
+      "Servers"
+    ],
+    "baseUrl": "https://api.themoviedb.org/3/$path",
+    "mediaSdks": [
+      "ExoPlayer",
+      "Media3",
+      "androidx.media3"
+    ],
+    "drmSchemes": []
+  },
+  "fragments": [],
+  "dialogs": [],
+  "systemEvents": [
+    {
+      "name": "AppModel",
+      "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/AppModel.kt",
+      "trigger": "session-expired"
+    },
+    {
+      "name": "Supabase",
+      "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Supabase.kt",
+      "trigger": "session-expired"
+    },
+    {
+      "name": "App",
+      "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/ui/App.kt",
+      "trigger": "session-expired"
+    },
+    {
+      "name": "Me",
+      "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/ui/Me.kt",
+      "trigger": "session-expired"
+    },
+    {
+      "name": "App",
+      "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/ui/App.kt",
+      "trigger": "parental-control"
+    },
+    {
+      "name": "PinEntry",
+      "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/ui/PinEntry.kt",
+      "trigger": "parental-control"
+    },
+    {
+      "name": "Seasonal",
+      "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Seasonal.kt",
+      "trigger": "maintenance"
+    }
+  ],
+  "libraries": [],
+  "auth": {
+    "method": "none",
+    "hasLogin": false
+  },
+  "structural": {
+    "presenters": [],
+    "modelFields": [
+      {
+        "className": "Logo",
+        "fields": [
+          {
+            "wire": "iso_639_1",
+            "local": "iso6391"
+          }
+        ],
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Tmdb.kt"
+      }
+    ],
+    "diGraph": [],
+    "navDestinations": [],
+    "screenEdges": [],
+    "instantiatedScreens": [],
+    "apiClasses": [
+      {
+        "name": "ServerSwitches",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Extras.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "OriginalLanguage",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Extras.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "OutsideRatings",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Extras.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "AskBinge",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Extras.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "Franchises",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Extras.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "SubtitleCue",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Extras.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "ExternalSubtitleFile",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Extras.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "ExternalSubtitles",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Extras.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "EpisodeMarkers",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Markers.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "EpisodeMarkerStore",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Markers.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "AniSkip",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Markers.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "Config",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Net.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "BingeException",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Net.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "SignedOutException",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Net.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "Net",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Net.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "Announcements",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Ops.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "CrashReporter",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Ops.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "AuthSession",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Supabase.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "Supabase",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Supabase.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "TmdbItem",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Tmdb.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "TmdbPage",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Tmdb.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "TmdbDetails",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Tmdb.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "TmdbSeason",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Tmdb.kt",
+        "kind": "http-import"
+      },
+      {
+        "name": "Tmdb",
+        "path": "/Users/cristalwilliams/binge./tv-android/app/src/main/java/com/binge/tv/data/Tmdb.kt",
+        "kind": "http-import"
+      }
+    ]
+  },
+  "source_paths": {
+    "resources": "/Users/cristalwilliams/binge./tv-android/app/src/main",
+    "source": "/Users/cristalwilliams/binge./tv-android/app/src/main/java",
+    "app_sources": "/Users/cristalwilliams/binge./tv-android/app/src/main/java"
+  },
+  "projectType": "gradle-multi-root (app: :app)",
+  "extraction": "ast",
+  "analyzed": {
+    "schema": 2,
+    "discovery": "gradle",
+    "explicitSources": [],
+    "appOverride": null,
+    "modules": [
+      {
+        "name": ":app",
+        "dir": "app",
+        "role": "app",
+        "label": null,
+        "contributes": {
+          "screens": 23,
+          "fragments": 0,
+          "dialogs": 0,
+          "viewModels": 0
+        }
+      }
+    ],
+    "skips": [],
+    "gaps": [
+      {
+        "what": ":app: implementation",
+        "reason": "composeBom is not a literal or a resolvable libs.* reference"
+      }
+    ],
+    "thirdParty": [
+      {
+        "coord": "androidx.activity:activity-compose",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.compose.foundation:foundation",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.compose.material:material-icons-extended",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.compose.ui:ui",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.lifecycle:lifecycle-runtime-compose",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.media3:media3-datasource-okhttp",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.media3:media3-exoplayer",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.media3:media3-exoplayer-dash",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.media3:media3-exoplayer-hls",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.media3:media3-ui",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.tv:tv-material",
+        "from": ":app"
+      },
+      {
+        "coord": "androidx.webkit:webkit",
+        "from": ":app"
+      },
+      {
+        "coord": "com.squareup.okhttp3:okhttp",
+        "from": ":app"
+      },
+      {
+        "coord": "io.coil-kt:coil-compose",
+        "from": ":app"
+      },
+      {
+        "coord": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+        "from": ":app"
+      },
+      {
+        "coord": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+        "from": ":app"
+      }
+    ],
+    "partnerPrebuilt": []
+  }
+}

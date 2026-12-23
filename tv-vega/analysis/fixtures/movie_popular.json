@@ -1,0 +1,423 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+   "genre_ids": [
+    878,
+    28,
+    12
+   ],
+   "id": 1003596,
+   "title": "Avengers: Doomsday",
+   "original_language": "en",
+   "original_title": "Avengers: Doomsday",
+   "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+   "popularity": 1570.7845,
+   "poster_path": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+   "release_date": "2026-12-16",
+   "softcore": false,
+   "video": false,
+   "vote_average": 6.609,
+   "vote_count": 1185
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
+   "genre_ids": [
+    878,
+    18,
+    28
+   ],
+   "id": 1170608,
+   "title": "Dune: Part Three",
+   "original_language": "en",
+   "original_title": "Dune: Part Three",
+   "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+   "popularity": 399.3686,
+   "poster_path": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+   "release_date": "2026-12-15",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.5,
+   "vote_count": 640
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
+   "genre_ids": [
+    878,
+    28,
+    12
+   ],
+   "id": 969681,
+   "title": "Spider-Man: Brand New Day",
+   "original_language": "en",
+   "original_title": "Spider-Man: Brand New Day",
+   "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
+   "popularity": 253.8722,
+   "poster_path": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+   "release_date": "2026-07-29",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.405,
+   "vote_count": 7830
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
+   "genre_ids": [
+    9648,
+    53,
+    80
+   ],
+   "id": 1623160,
+   "title": "Proxies",
+   "original_language": "es",
+   "original_title": "En nombre de otro",
+   "overview": "A man walks into a police station with a confession, but soon reveals a larger scheme that sets off a twisted game connected to an impossible murder.",
+   "popularity": 198.3524,
+   "poster_path": "/3WZXLIvgxsz2S9DcGEgsg4mYa5l.jpg",
+   "release_date": "2026-12-11",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.859,
+   "vote_count": 334
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
+   "genre_ids": [
+    16,
+    878,
+    80,
+    9648
+   ],
+   "id": 940009,
+   "title": "Ray Gunn",
+   "original_language": "en",
+   "original_title": "Ray Gunn",
+   "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+   "popularity": 192.8071,
+   "poster_path": "/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg",
+   "release_date": "2026-12-02",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.875,
+   "vote_count": 279
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/6IY6Ok90VrBR4Xnr9DIeCeeCYP2.jpg",
+   "genre_ids": [
+    35
+   ],
+   "id": 1584720,
+   "title": "Recep Ivedik 8 - Part 1: On Tab",
+   "original_language": "tr",
+   "original_title": "Recep İvedik 8 - Bölüm 1: Veresiye",
+   "overview": "Nurullah’s coffeehouse is on the verge of closing under mounting unpaid tabs. When Recep learns that one of its biggest debtors, Hulusi, was fired and denied his retirement payment, he decides to step in. Taking Hulusi’s place, Recep becomes a security guard for the first time. His new job soon leads him into a string of funny, unexpected, and increasingly complicated adventures in every new role.",
+   "popularity": 183.0675,
+   "poster_path": "/ceBi43r8lBssQ59hFqWxzN1tJ0s.jpg",
+   "release_date": "2026-12-11",
+   "softcore": false,
+   "video": false,
+   "vote_average": 5.1,
+   "vote_count": 22
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/iDiTY1wA35YWzTmXLTtqaxtN6tc.jpg",
+   "genre_ids": [
+    12,
+    28,
+    14
+   ],
+   "id": 1368337,
+   "title": "The Odyssey",
+   "original_language": "en",
+   "original_title": "The Odyssey",
+   "overview": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
+   "popularity": 142.4666,
+   "poster_path": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+   "release_date": "2026-07-15",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.0,
+   "vote_count": 6268
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
+   "genre_ids": [
+    878,
+    12
+   ],
+   "id": 693134,
+   "title": "Dune: Part Two",
+   "original_language": "en",
+   "original_title": "Dune: Part Two",
+   "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+   "popularity": 130.8093,
+   "poster_path": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+   "release_date": "2024-02-27",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.1,
+   "vote_count": 9418
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg",
+   "genre_ids": [
+    878,
+    28,
+    12
+   ],
+   "id": 1300968,
+   "title": "The Hunger Games: Sunrise on the Reaping",
+   "original_language": "en",
+   "original_title": "The Hunger Games: Sunrise on the Reaping",
+   "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+   "popularity": 126.6363,
+   "poster_path": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+   "release_date": "2026-11-18",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.6,
+   "vote_count": 798
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/ih2xVgeMS8R5WUetYE8Mr9hVTlB.jpg",
+   "genre_ids": [
+    35,
+    10751
+   ],
+   "id": 771,
+   "title": "Home Alone",
+   "original_language": "en",
+   "original_title": "Home Alone",
+   "overview": "Eight-year-old Kevin McCallister makes the most of the situation after his family unwittingly leaves him behind when they go on Christmas vacation. When thieves try to break into his home, he puts up a fight like no other.",
+   "popularity": 123.7413,
+   "poster_path": "/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",
+   "release_date": "1990-11-16",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.486,
+   "vote_count": 13434
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/fAccm71iLrz8MTZ5ite2hgWV7I4.jpg",
+   "genre_ids": [
+    878,
+    12
+   ],
+   "id": 438631,
+   "title": "Dune",
+   "original_language": "en",
+   "original_title": "Dune",
+   "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
+   "popularity": 119.2791,
+   "poster_path": "/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+   "release_date": "2021-09-15",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.8,
+   "vote_count": 16416
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/rytc6Lf4447C0CDncwFa4gxe0vY.jpg",
+   "genre_ids": [
+    878,
+    28,
+    12
+   ],
+   "id": 1003598,
+   "title": "Avengers: Secret Wars",
+   "original_language": "en",
+   "original_title": "Avengers: Secret Wars",
+   "overview": "An upcoming film in Phase Six of the Marvel Cinematic Universe (MCU), the finale of The Multiverse Saga, and the sequel to Avengers: Doomsday. TBA.",
+   "popularity": 112.8475,
+   "poster_path": "/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg",
+   "release_date": "2027-12-15",
+   "softcore": false,
+   "video": false,
+   "vote_average": 0.0,
+   "vote_count": 0
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
+   "genre_ids": [
+    28,
+    12,
+    14
+   ],
+   "id": 656908,
+   "title": "Ramayana: Rise of a Legend",
+   "original_language": "hi",
+   "original_title": "रामायणम्",
+   "overview": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
+   "popularity": 103.4235,
+   "poster_path": "/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
+   "release_date": "2026-11-05",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.341,
+   "vote_count": 116
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/iZLqwEwUViJdSkGVjePGhxYzbDb.jpg",
+   "genre_ids": [
+    878,
+    53
+   ],
+   "id": 755898,
+   "title": "War of the Worlds",
+   "original_language": "en",
+   "original_title": "War of the Worlds",
+   "overview": "Will Radford is a top analyst for Homeland Security who tracks potential threats through a mass surveillance program, until one day an attack by an unknown entity leads him to question whether the government is hiding something from him... and from the rest of the world.",
+   "popularity": 98.1402,
+   "poster_path": "/yvirUYrva23IudARHn3mMGVxWqM.jpg",
+   "release_date": "2025-07-29",
+   "softcore": false,
+   "video": false,
+   "vote_average": 4.027,
+   "vote_count": 1255
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/mDfJG3LC3Dqb67AZ52x3Z0jU0uB.jpg",
+   "genre_ids": [
+    12,
+    28,
+    878
+   ],
+   "id": 299536,
+   "title": "Avengers: Infinity War",
+   "original_language": "en",
+   "original_title": "Avengers: Infinity War",
+   "overview": "As the Avengers and their allies have continued to protect the world from threats too large for any one hero to handle, a new danger has emerged from the cosmic shadows: Thanos. A despot of intergalactic infamy, his goal is to collect all six Infinity Stones, artifacts of unimaginable power, and use them to inflict his twisted will on all of reality. Everything the Avengers have fought for has led up to this moment - the fate of Earth and existence itself has never been more uncertain.",
+   "popularity": 92.446,
+   "poster_path": "/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
+   "release_date": "2018-04-25",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.246,
+   "vote_count": 33751
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
+   "genre_ids": [
+    27,
+    53,
+    878
+   ],
+   "id": 1400940,
+   "title": "Clayface",
+   "original_language": "en",
+   "original_title": "Clayface",
+   "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
+   "popularity": 90.7802,
+   "poster_path": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+   "release_date": "2026-10-19",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.726,
+   "vote_count": 1255
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
+   "genre_ids": [
+    18,
+    36
+   ],
+   "id": 1286656,
+   "title": "I Play Rocky",
+   "original_language": "en",
+   "original_title": "I Play Rocky",
+   "overview": "A struggling actor with a partially paralyzed face and a speech impediment writes a script that a big movie studio wants to buy, but he refuses to sell it unless he gets to play the lead. Turning down an offer of life-changing money, he instead works for pennies to get the movie made with himself in the starring role.",
+   "popularity": 83.5426,
+   "poster_path": "/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+   "release_date": "2026-11-06",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.092,
+   "vote_count": 277
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/9QkFzfMS35nj21MMzqmLkfQq55a.jpg",
+   "genre_ids": [
+    16,
+    14,
+    12,
+    10751,
+    35
+   ],
+   "id": 1117898,
+   "title": "The Cat in the Hat",
+   "original_language": "en",
+   "original_title": "The Cat in the Hat",
+   "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
+   "popularity": 80.1914,
+   "poster_path": "/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+   "release_date": "2026-10-31",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.0,
+   "vote_count": 77
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+   "genre_ids": [
+    12,
+    18,
+    878
+   ],
+   "id": 157336,
+   "title": "Interstellar",
+   "original_language": "en",
+   "original_title": "Interstellar",
+   "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+   "popularity": 78.3376,
+   "poster_path": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+   "release_date": "2014-11-04",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.495,
+   "vote_count": 42381
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg",
+   "genre_ids": [
+    878,
+    28,
+    12
+   ],
+   "id": 24428,
+   "title": "The Avengers",
+   "original_language": "en",
+   "original_title": "The Avengers",
+   "overview": "When an unexpected enemy emerges and threatens global safety and security, Nick Fury, director of the international peacekeeping agency known as S.H.I.E.L.D., finds himself in need of a team to pull the world back from the brink of disaster. Spanning the globe, a daring recruitment effort begins!",
+   "popularity": 75.7542,
+   "poster_path": "/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
+   "release_date": "2012-04-25",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.089,
+   "vote_count": 40813
+  }
+ ],
+ "total_pages": 1001,
+ "total_results": 20001
+}

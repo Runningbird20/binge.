@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "type": "font",
+  "units": [
+    {
+      "id": "font:barlow_condensed_extrabold",
+      "type": "font",
+      "source": "app/src/main/res/font/barlow_condensed_extrabold.ttf",
+      "dest": "assets/fonts/barlow_condensed_extrabold.ttf",
+      "family": "barlow_condensed_extrabold"
+    },
+    {
+      "id": "font:barlow_condensed_semibold",
+      "type": "font",
+      "source": "app/src/main/res/font/barlow_condensed_semibold.ttf",
+      "dest": "assets/fonts/barlow_condensed_semibold.ttf",
+      "family": "barlow_condensed_semibold"
+    },
+    {
+      "id": "font:ibm_plex_mono_regular",
+      "type": "font",
+      "source": "app/src/main/res/font/ibm_plex_mono_regular.ttf",
+      "dest": "assets/fonts/ibm_plex_mono_regular.ttf",
+      "family": "ibm_plex_mono_regular"
+    },
+    {
+      "id": "font:ibm_plex_mono_semibold",
+      "type": "font",
+      "source": "app/src/main/res/font/ibm_plex_mono_semibold.ttf",
+      "dest": "assets/fonts/ibm_plex_mono_semibold.ttf",
+      "family": "ibm_plex_mono_semibold"
+    }
+  ]
+}

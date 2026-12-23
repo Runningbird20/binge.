@@ -1,0 +1,82 @@
+{
+  "phase": "Phase 2",
+  "step": "Step 5: screen 15/23 HistoryScreen DONE (Inventory partial; 7b: no new class, ContinueRow folded into its Data Models; PageHeader Me.kt:167-175 described here). Earlier this pass: 14/23 MultiviewScreen (7b added MultiviewTile, MultiviewCapacity); 13/23 PlayerScreen (7b added PlayerModel, NowPlaying, Binge, IntroSkips, EpisodeMarkerStore, AniSkip, ExternalSubtitles, TitleCaptions; SubtitleSync and Prefs stay persistence units for Step 7); 12/23 TitleScreen; 11/23 MeScreen (no new class; corrected 8 dependents that credited MeScreen for other Me.kt pages; PageHeader described in HistoryScreen). Next: screen 16/23 CalendarScreen, then SettingsScreen, WrappedScreen, LibraryScreen, NotificationsScreen, PersonScreen, CollectionScreen, AmbientHost. Shared UI composables are described where first used: TvTextField/ActionButton/Wordmark in SignInScreen; Pill/Badge/ProblemView/ProfileAvatar in ProfilePicker; TabAvatar in Shell; ReportTop/Hero/ContinueRow/ContinueCard/ActionSheet/SurpriseButtons/FocusCard/PosterCard/TitleRow/RowSkeleton/SectionTitle/Art/ProgressBar/PivotScroll/AnnouncementBanner/ReminderBanner in HomeScreen; CollectionCard in CollectionsScreen; Spinner (ui/Player.kt:232-239) in SportsScreen; EpisodeHeatmap (ui/Heatmap.kt), CastRow (ui/People.kt:53-70), EpisodeStrip in TitleScreen; clock (ui/Components.kt:227-232), SideItem/EpisodeItem/Note/Hud/LoadingCard/ScrubOverlay/SubtitleLine/PlayerPanel in PlayerScreen (AmbientView left for AmbientHost). 7b visited set (75): BingeTheme, AppModel, TeamCenter, Nav, PlayerLifecycle, Warmup, Ambient, ServerSwitches, PlaybackPrefs, DisplayMatch, DebugLaunch, Performance, ProfileLocks, SharedServerStats, HomeSnapshot, Catalog, Tmdb, Net, WatchedTitles, EpisodeNumbers, EpisodeMarking, EpisodeStore, ScoreVisibility, SeasonStatus, IsoDate, ReleaseWindow, Maturity, Scoreboard, MemoryGuard, QualityPreference, StreamServer, ServerPlan, ServerSpeed, StreamRace, ExpectedRuntime, SportsMemory, Perf, NativePlayback, Engine, HybridEngine, AdBlock, WebEngine, Bridge, NativeEngine, AnimeMap, AnimeTrack, OriginalLanguage, AccountProfile, TabChrome, Inbox, Rows, Personal, Surprise, Reminders, Announcements, CrashReporter, Seasonal, Collections, SportsFeed, AskBinge, RecentSearches, People, OutsideRatings, Franchises, Heatmap, PlayerModel, NowPlaying, Binge, IntroSkips, EpisodeMarkerStore, AniSkip, ExternalSubtitles, TitleCaptions, MultiviewTile, MultiviewCapacity. Folded: League\u2192Scoreboard, KidsFilter\u2192Maturity, Config/json/exceptions\u2192Net, MediaState/MediaTrack/MediaCommand/StreamSource\u2192Engine, StickRenderers\u2192NativeEngine, AnimeMapFile\u2192AnimeMap, CollectionsFile/CollectionSet/CollectionFeed\u2192Collections, InboxAlert/InboxLink\u2192Inbox, SportGame/SportStream\u2192SportsFeed, CreditPerson/PersonPage/TitleCredits/TitlePeopleDetails/PersonDetails\u2192People, Curated/Order/CollectionInfo\u2192Franchises. KB loaded and cited: platform_integrations, web_audio, user_agent_string, native_media_playback, native_shaka_player, media_adaptive_streaming, webview, mse, graphics, deep_linking, data_storage, networking, file_system. Supabase/Prefs are persistence units (Step 7; HomeSnapshot listed there too). Shared Logic kept last; helpers guide.py (set-status now scoped to Inventory)/kbgrep.py in the session scratchpad",
+  "items_total": 23,
+  "evidence": [
+    {
+      "item": "screen:MainActivity",
+      "source": "tv-android/app/src/main/java/com/binge/tv/MainActivity.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: MainActivity)"
+    },
+    {
+      "item": "screen:SignInScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/App.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: SignInScreen)"
+    },
+    {
+      "item": "screen:ProfilePicker",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/App.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: ProfilePicker)"
+    },
+    {
+      "item": "screen:PinEntryScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/PinEntry.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: PinEntryScreen)"
+    },
+    {
+      "item": "screen:Shell",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/App.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: Shell)"
+    },
+    {
+      "item": "screen:HomeScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Home.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: HomeScreen)"
+    },
+    {
+      "item": "screen:BrowseScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Home.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: BrowseScreen)"
+    },
+    {
+      "item": "screen:CollectionsScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Collections.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: CollectionsScreen)"
+    },
+    {
+      "item": "screen:SportsScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Sports.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: SportsScreen)"
+    },
+    {
+      "item": "screen:SearchScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Search.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: SearchScreen)"
+    },
+    {
+      "item": "screen:MeScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Me.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: MeScreen)"
+    },
+    {
+      "item": "screen:TitleScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Title.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: TitleScreen)"
+    },
+    {
+      "item": "screen:PlayerScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Player.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: PlayerScreen)"
+    },
+    {
+      "item": "screen:MultiviewScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Multiview.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: MultiviewScreen)"
+    },
+    {
+      "item": "screen:HistoryScreen",
+      "source": "tv-android/app/src/main/java/com/binge/tv/ui/Me.kt",
+      "output": "tv-vega/migration_guide_native.md (## Screen: HistoryScreen)"
+    }
+  ]
+}

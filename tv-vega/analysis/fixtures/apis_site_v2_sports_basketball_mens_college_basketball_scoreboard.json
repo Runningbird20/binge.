@@ -1,0 +1,2286 @@
+{
+ "leagues": [
+  {
+   "id": "41",
+   "uid": "s:40~l:41",
+   "name": "NCAA Men's Basketball",
+   "abbreviation": "NCAAM",
+   "midsizeName": "NCAAM Basketball",
+   "slug": "mens-college-basketball",
+   "season": {
+    "year": 2027,
+    "startDate": "2026-07-13T07:00Z",
+    "endDate": "2027-04-07T06:59Z",
+    "displayName": "2026-27",
+    "type": {
+     "id": "2",
+     "type": 2,
+     "name": "Regular Season",
+     "abbreviation": "reg"
+    }
+   },
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_MensBasketball.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "default"
+     ],
+     "lastUpdated": "2026-09-17T20:36Z"
+    },
+    {
+     "href": "https://a.espncdn.com/redesign/assets/img/icons/NCAASports_MensBasketball.png",
+     "width": 500,
+     "height": 500,
+     "alt": "",
+     "rel": [
+      "full",
+      "dark"
+     ],
+     "lastUpdated": "2026-09-17T20:36Z"
+    }
+   ],
+   "calendarType": "day",
+   "calendarIsWhitelist": true,
+   "calendarStartDate": "2026-07-13T07:00Z",
+   "calendarEndDate": "2027-04-07T06:59Z",
+   "calendar": [
+    "2026-11-02T08:00Z",
+    "2026-11-03T08:00Z",
+    "2026-11-05T08:00Z",
+    "2026-11-06T08:00Z",
+    "2026-11-07T08:00Z",
+    "2026-11-08T08:00Z",
+    "2026-11-09T08:00Z",
+    "2026-11-10T08:00Z",
+    "2026-11-11T08:00Z",
+    "2026-11-12T08:00Z",
+    "2026-11-13T08:00Z",
+    "2026-11-14T08:00Z",
+    "2026-11-15T08:00Z",
+    "2026-11-16T08:00Z",
+    "2026-11-17T08:00Z",
+    "2026-11-18T08:00Z",
+    "2026-11-19T08:00Z",
+    "2026-11-20T08:00Z",
+    "2026-11-21T08:00Z",
+    "2026-11-22T08:00Z",
+    "2026-11-23T08:00Z",
+    "2026-11-24T08:00Z",
+    "2026-11-25T08:00Z",
+    "2026-11-26T08:00Z",
+    "2026-11-27T08:00Z",
+    "2026-11-28T08:00Z",
+    "2026-11-29T08:00Z",
+    "2026-11-30T08:00Z",
+    "2026-12-01T08:00Z",
+    "2026-12-02T08:00Z",
+    "2026-12-03T08:00Z",
+    "2026-12-04T08:00Z",
+    "2026-12-05T08:00Z",
+    "2026-12-06T08:00Z",
+    "2026-12-07T08:00Z",
+    "2026-12-08T08:00Z",
+    "2026-12-09T08:00Z",
+    "2026-12-11T08:00Z",
+    "2026-12-12T08:00Z",
+    "2026-12-13T08:00Z",
+    "2026-12-15T08:00Z",
+    "2026-12-16T08:00Z",
+    "2026-12-17T08:00Z",
+    "2026-12-18T08:00Z",
+    "2026-12-19T08:00Z",
+    "2026-12-20T08:00Z",
+    "2026-12-21T08:00Z",
+    "2026-12-22T08:00Z",
+    "2026-12-23T08:00Z",
+    "2026-12-28T08:00Z",
+    "2026-12-29T08:00Z",
+    "2026-12-30T08:00Z",
+    "2026-12-31T08:00Z",
+    "2027-01-01T08:00Z",
+    "2027-01-02T08:00Z",
+    "2027-01-03T08:00Z",
+    "2027-01-05T08:00Z",
+    "2027-01-06T08:00Z",
+    "2027-01-08T08:00Z",
+    "2027-01-09T08:00Z",
+    "2027-01-10T08:00Z",
+    "2027-01-12T08:00Z",
+    "2027-01-13T08:00Z",
+    "2027-01-16T08:00Z",
+    "2027-01-19T08:00Z",
+    "2027-01-20T08:00Z",
+    "2027-01-21T08:00Z",
+    "2027-01-22T08:00Z",
+    "2027-01-23T08:00Z",
+    "2027-01-24T08:00Z",
+    "2027-01-26T08:00Z",
+    "2027-01-27T08:00Z",
+    "2027-01-29T08:00Z",
+    "2027-01-30T08:00Z",
+    "2027-02-01T08:00Z",
+    "2027-02-02T08:00Z",
+    "2027-02-03T08:00Z",
+    "2027-02-04T08:00Z",
+    "2027-02-05T08:00Z",
+    "2027-02-06T08:00Z",
+    "2027-02-07T08:00Z",
+    "2027-02-08T08:00Z",
+    "2027-02-09T08:00Z",
+    "2027-02-10T08:00Z",
+    "2027-02-12T08:00Z",
+    "2027-02-13T08:00Z",
+    "2027-02-14T08:00Z",
+    "2027-02-15T08:00Z",
+    "2027-02-16T08:00Z",
+    "2027-02-17T08:00Z",
+    "2027-02-19T08:00Z",
+    "2027-02-20T08:00Z",
+    "2027-02-21T08:00Z",
+    "2027-02-22T08:00Z",
+    "2027-02-23T08:00Z",
+    "2027-02-24T08:00Z",
+    "2027-02-25T08:00Z",
+    "2027-02-26T08:00Z",
+    "2027-02-27T08:00Z",
+    "2027-02-28T08:00Z",
+    "2027-03-01T08:00Z",
+    "2027-03-02T08:00Z",
+    "2027-03-03T08:00Z",
+    "2027-03-05T08:00Z",
+    "2027-03-06T08:00Z",
+    "2027-03-07T08:00Z"
+   ]
+  }
+ ],
+ "day": {
+  "date": "2026-12-23"
+ },
+ "events": [
+  {
+   "id": "401920578",
+   "uid": "s:40~l:41~e:401920578",
+   "date": "2026-12-23T20:00Z",
+   "name": "Georgetown Hoyas at UConn Huskies",
+   "shortName": "GTWN @ CONN",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401920578",
+     "uid": "s:40~l:41~e:401920578~c:401920578",
+     "date": "2026-12-23T20:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": true,
+     "recent": true,
+     "venue": {
+      "id": "64",
+      "fullName": "PeoplesBank Arena",
+      "address": {
+       "city": "Hartford",
+       "state": "CT"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "41",
+       "uid": "s:40~l:41~t:41",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "41",
+        "uid": "s:40~l:41~t:41",
+        "location": "UConn",
+        "name": "Huskies",
+        "abbreviation": "CONN",
+        "displayName": "UConn Huskies",
+        "shortDisplayName": "UConn",
+        "color": "0c2340",
+        "alternateColor": "a2aaad",
+        "isActive": true,
+        "venue": {
+         "id": "1956"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/_/id/41/uconn-huskies",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/roster/_/id/41",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:41&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/stats/_/id/41",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:41&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/schedule/_/id/41",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:41&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/41.png",
+        "conferenceId": "4"
+       },
+       "score": "40",
+       "linescores": [
+        {
+         "value": 41.0,
+         "displayValue": "41",
+         "period": 1
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "21"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "21.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "7"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "27"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "14"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "51.9"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "100.0"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "10"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "10"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "41"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "10"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "3"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "41.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "7.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "30.0"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "10",
+           "value": 10.0,
+           "athlete": {
+            "id": "4895753",
+            "fullName": "Jayden Ross",
+            "displayName": "Jayden Ross",
+            "shortName": "J. Ross",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/4895753/jayden-ross"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4895753.png",
+            "jersey": "23",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "41"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "41"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "7",
+           "value": 7.0,
+           "athlete": {
+            "id": "5292585",
+            "fullName": "Colben Landrew",
+            "displayName": "Colben Landrew",
+            "shortName": "C. Landrew",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/5292585/colben-landrew"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5292585.png",
+            "jersey": "3",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "41"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "41"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "3",
+           "value": 3.0,
+           "athlete": {
+            "id": "5196916",
+            "fullName": "Braylon Mullins",
+            "displayName": "Braylon Mullins",
+            "shortName": "B. Mullins",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/5196916/braylon-mullins"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5196916.png",
+            "jersey": "24",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "41"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "41"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "8 PTS, 6 REB",
+           "value": 20.600000381469727,
+           "athlete": {
+            "id": "5292602",
+            "fullName": "Na'jai Hines",
+            "displayName": "Na'jai Hines",
+            "shortName": "N. Hines",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/5292602/najai-hines"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5292602.png",
+            "jersey": "9",
+            "position": {
+             "abbreviation": "C"
+            },
+            "team": {
+             "id": "41"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "41"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 21
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Season",
+         "type": "total",
+         "summary": "8-4"
+        },
+        {
+         "name": "Home",
+         "abbreviation": "Home",
+         "type": "home",
+         "summary": "7-0"
+        },
+        {
+         "name": "Road",
+         "abbreviation": "AWAY",
+         "type": "road",
+         "summary": "0-1"
+        },
+        {
+         "name": "vs. Conf.",
+         "abbreviation": "VS CONF",
+         "type": "vsconf",
+         "summary": "0-0"
+        }
+       ]
+      },
+      {
+       "id": "46",
+       "uid": "s:40~l:41~t:46",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "46",
+        "uid": "s:40~l:41~t:46",
+        "location": "Georgetown",
+        "name": "Hoyas",
+        "abbreviation": "GTWN",
+        "displayName": "Georgetown Hoyas",
+        "shortDisplayName": "Georgetown",
+        "color": "110E42",
+        "alternateColor": "001c58",
+        "isActive": true,
+        "venue": {
+         "id": "1823"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/_/id/46/georgetown-hoyas",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/roster/_/id/46",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:46&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/stats/_/id/46",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:46&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/schedule/_/id/46",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:46&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/46.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/46.png",
+        "conferenceId": "4"
+       },
+       "score": "20",
+       "linescores": [
+        {
+         "value": 20.0,
+         "displayValue": "20",
+         "period": 1
+        }
+       ],
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "13"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "13.0"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "1"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "25"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "5"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "20.0"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "81.8"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "11"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "9"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "20"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "6"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "1"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "20.0"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "1.0"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "16.7"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "8",
+           "value": 8.0,
+           "athlete": {
+            "id": "4684270",
+            "fullName": "Jaland Lowe",
+            "displayName": "Jaland Lowe",
+            "shortName": "J. Lowe",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/4684270/jaland-lowe"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4684270.png",
+            "jersey": "15",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "46"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "46"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rebounds",
+         "displayName": "Rebounds",
+         "shortDisplayName": "Reb",
+         "abbreviation": "Reb",
+         "leaders": [
+          {
+           "displayValue": "4",
+           "value": 4.0,
+           "athlete": {
+            "id": "5105641",
+            "fullName": "Vince Iwuchukwu",
+            "displayName": "Vince Iwuchukwu",
+            "shortName": "V. Iwuchukwu",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/5105641/vince-iwuchukwu"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105641.png",
+            "jersey": "3",
+            "position": {
+             "abbreviation": "C"
+            },
+            "team": {
+             "id": "46"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "46"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assists",
+         "displayName": "Assists",
+         "shortDisplayName": "Ast",
+         "abbreviation": "Ast",
+         "leaders": [
+          {
+           "displayValue": "1",
+           "value": 1.0,
+           "athlete": {
+            "id": "4872739",
+            "fullName": "Elmarko Jackson",
+            "displayName": "Elmarko Jackson",
+            "shortName": "E. Jackson",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/4872739/elmarko-jackson"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4872739.png",
+            "jersey": "9",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "46"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "46"
+           }
+          }
+         ]
+        },
+        {
+         "name": "rating",
+         "displayName": "Rating",
+         "shortDisplayName": "RAT",
+         "abbreviation": "RAT",
+         "leaders": [
+          {
+           "displayValue": "8 PTS",
+           "value": 7.449999809265137,
+           "athlete": {
+            "id": "4684270",
+            "fullName": "Jaland Lowe",
+            "displayName": "Jaland Lowe",
+            "shortName": "J. Lowe",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/4684270/jaland-lowe"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4684270.png",
+            "jersey": "15",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "46"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "46"
+           }
+          }
+         ]
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Season",
+         "type": "total",
+         "summary": "9-4"
+        },
+        {
+         "name": "Home",
+         "abbreviation": "Home",
+         "type": "home",
+         "summary": "8-2"
+        },
+        {
+         "name": "Road",
+         "abbreviation": "AWAY",
+         "type": "road",
+         "summary": "1-0"
+        },
+        {
+         "name": "vs. Conf.",
+         "abbreviation": "VS CONF",
+         "type": "vsconf",
+         "summary": "0-1"
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "situation": {
+      "lastPlay": {
+       "id": "401920578123488379",
+       "type": {
+        "id": "540",
+        "text": "MadeFreeThrow"
+       },
+       "text": "Na'jai Hines makes free throw 2 of 2",
+       "scoreValue": 1,
+       "team": {
+        "id": "41"
+       },
+       "probability": {
+        "tiePercentage": 0.0,
+        "homeWinPercentage": 0.997,
+        "awayWinPercentage": 0.0030000000000000027
+       },
+       "athletesInvolved": [
+        {
+         "id": "5292602",
+         "fullName": "Na'jai Hines",
+         "displayName": "Na'jai Hines",
+         "shortName": "N. Hines",
+         "links": [
+          {
+           "rel": [
+            "playercard",
+            "desktop",
+            "athlete"
+           ],
+           "href": "https://www.espn.com/mens-college-basketball/player/_/id/5292602/najai-hines"
+          }
+         ],
+         "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5292602.png",
+         "jersey": "9",
+         "position": "C",
+         "team": {
+          "id": "41"
+         }
+        }
+       ]
+      }
+     },
+     "status": {
+      "clock": 67.0,
+      "displayClock": "1:07",
+      "period": 1,
+      "type": {
+       "id": "2",
+       "name": "STATUS_IN_PROGRESS",
+       "state": "in",
+       "completed": false,
+       "description": "In Progress",
+       "detail": "1:07 - 1st Half",
+       "shortDetail": "1:07 - 1st"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "NBCSN"
+       ]
+      }
+     ],
+     "groups": {
+      "id": "4",
+      "name": "Big East Conference",
+      "shortName": "Big East",
+      "isConference": true
+     },
+     "format": {
+      "regulation": {
+       "periods": 2
+      }
+     },
+     "startDate": "2026-12-23T20:00Z",
+     "broadcast": "NBCSN",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "1",
+        "shortName": "TV"
+       },
+       "market": {
+        "id": "1",
+        "type": "National"
+       },
+       "media": {
+        "shortName": "NBCSN"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "highlights": []
+    }
+   ],
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "live",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/mens-college-basketball/game?gameId=401920578",
+     "text": "Gamecast",
+     "shortText": "Gamecast",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "boxscore",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/mens-college-basketball/boxscore/_/gameId/401920578",
+     "text": "Box Score",
+     "shortText": "Box Score",
+     "isExternal": false,
+     "isPremium": false
+    },
+    {
+     "language": "en-US",
+     "rel": [
+      "pbp",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/mens-college-basketball/playbyplay/_/gameId/401920578",
+     "text": "Play-by-Play",
+     "shortText": "Play-by-Play",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 67.0,
+    "displayClock": "1:07",
+    "period": 1,
+    "type": {
+     "id": "2",
+     "name": "STATUS_IN_PROGRESS",
+     "state": "in",
+     "completed": false,
+     "description": "In Progress",
+     "detail": "1:07 - 1st Half",
+     "shortDetail": "1:07 - 1st"
+    }
+   }
+  },
+  {
+   "id": "401920577",
+   "uid": "s:40~l:41~e:401920577",
+   "date": "2026-12-24T01:00Z",
+   "name": "St. John's Red Storm at Seton Hall Pirates",
+   "shortName": "SJU @ HALL",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401920577",
+     "uid": "s:40~l:41~e:401920577~c:401920577",
+     "date": "2026-12-24T01:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": true,
+     "playByPlayAvailable": false,
+     "recent": true,
+     "venue": {
+      "id": "1826",
+      "fullName": "Prudential Center",
+      "address": {
+       "city": "Newark",
+       "state": "NJ"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "2550",
+       "uid": "s:40~l:41~t:2550",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "2550",
+        "uid": "s:40~l:41~t:2550",
+        "location": "Seton Hall",
+        "name": "Pirates",
+        "abbreviation": "HALL",
+        "displayName": "Seton Hall Pirates",
+        "shortDisplayName": "Seton Hall",
+        "color": "0857B1",
+        "alternateColor": "8a8d8f",
+        "isActive": true,
+        "venue": {
+         "id": "1826"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/_/id/2550/seton-hall-pirates",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/roster/_/id/2550",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:2550&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/stats/_/id/2550",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:2550&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/schedule/_/id/2550",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:2550&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2550.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2550.png",
+        "conferenceId": "4"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "468",
+         "rankDisplayValue": "Tied-502nd"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "36.0",
+         "rankDisplayValue": "Tied-237th"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "194",
+         "rankDisplayValue": "Tied-218th"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "702",
+         "rankDisplayValue": "Tied-341st"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "317",
+         "rankDisplayValue": "324th"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "45.2",
+         "rankDisplayValue": "203rd"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "78.3",
+         "rankDisplayValue": "63rd"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "300",
+         "rankDisplayValue": "Tied-126th"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "235",
+         "rankDisplayValue": "Tied-76th"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "957",
+         "rankDisplayValue": "290th"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "264",
+         "rankDisplayValue": "Tied-326th"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "88",
+         "rankDisplayValue": "Tied-303rd"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "73.6",
+         "rankDisplayValue": "268th"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "14.9",
+         "rankDisplayValue": "Tied-199th"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "33.3",
+         "rankDisplayValue": "Tied-262nd"
+        }
+       ],
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Season",
+         "type": "total",
+         "summary": "12-1"
+        },
+        {
+         "name": "Home",
+         "abbreviation": "Home",
+         "type": "home",
+         "summary": "7-0"
+        },
+        {
+         "name": "Road",
+         "abbreviation": "AWAY",
+         "type": "road",
+         "summary": "2-1"
+        },
+        {
+         "name": "vs. Conf.",
+         "abbreviation": "VS CONF",
+         "type": "vsconf",
+         "summary": "1-0"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "pointsPerGame",
+         "displayName": "Points Per Game",
+         "shortDisplayName": "PPG",
+         "abbreviation": "PTS",
+         "leaders": [
+          {
+           "displayValue": "11.1",
+           "value": 11.090909004211426,
+           "athlete": {
+            "id": "5243058",
+            "fullName": "Terry Copeland Jr.",
+            "displayName": "Terry Copeland Jr.",
+            "shortName": "T. Copeland Jr.",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/5243058/terry-copeland-jr"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5243058.png",
+            "jersey": "9",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "2550"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2550"
+           }
+          }
+         ]
+        },
+        {
+         "name": "reboundsPerGame",
+         "displayName": "Rebounds Per Game",
+         "shortDisplayName": "RPG",
+         "abbreviation": "REB",
+         "leaders": [
+          {
+           "displayValue": "4.8",
+           "value": 4.833333492279053,
+           "athlete": {
+            "id": "4685685",
+            "fullName": "Devin Williams",
+            "displayName": "Devin Williams",
+            "shortName": "D. Williams",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/4685685/devin-williams"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4685685.png",
+            "jersey": "22",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "2550"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2550"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assistsPerGame",
+         "displayName": "Assists Per Game",
+         "shortDisplayName": "APG",
+         "abbreviation": "AST",
+         "leaders": [
+          {
+           "displayValue": "3.5",
+           "value": 3.5,
+           "athlete": {
+            "id": "5311835",
+            "fullName": "Mihailo Petrovic",
+            "displayName": "Mihailo Petrovic",
+            "shortName": "M. Petrovic",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/5311835/mihailo-petrovic"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311835.png",
+            "jersey": "17",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2550"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2550"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2599",
+       "uid": "s:40~l:41~t:2599",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "2599",
+        "uid": "s:40~l:41~t:2599",
+        "location": "St. John's",
+        "name": "Red Storm",
+        "abbreviation": "SJU",
+        "displayName": "St. John's Red Storm",
+        "shortDisplayName": "St John's",
+        "color": "d10000",
+        "alternateColor": "101010",
+        "isActive": true,
+        "venue": {
+         "id": "2019"
+        },
+        "links": [
+         {
+          "rel": [
+           "clubhouse",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/_/id/2599/st-johns-red-storm",
+          "text": "Clubhouse",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/roster/_/id/2599",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "roster",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:2599&section=roster",
+          "text": "Roster",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/stats/_/id/2599",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "stats",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:2599&section=stats",
+          "text": "Statistics",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "desktop",
+           "team"
+          ],
+          "href": "https://www.espn.com/mens-college-basketball/team/schedule/_/id/2599",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         },
+         {
+          "rel": [
+           "schedule",
+           "sportscenter",
+           "app",
+           "team"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:40~l:41~t:2599&section=scores",
+          "text": "Schedule",
+          "isExternal": false,
+          "isPremium": false
+         }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2599.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/2599.png",
+        "conferenceId": "4"
+       },
+       "score": "0",
+       "curatedRank": {
+        "current": 14
+       },
+       "statistics": [
+        {
+         "name": "rebounds",
+         "abbreviation": "REB",
+         "displayValue": "505",
+         "rankDisplayValue": "Tied-338th"
+        },
+        {
+         "name": "avgRebounds",
+         "abbreviation": "REB",
+         "displayValue": "38.8",
+         "rankDisplayValue": "Tied-100th"
+        },
+        {
+         "name": "assists",
+         "abbreviation": "AST",
+         "displayValue": "247",
+         "rankDisplayValue": "Tied-37th"
+        },
+        {
+         "name": "fieldGoalsAttempted",
+         "abbreviation": "FGA",
+         "displayValue": "822",
+         "rankDisplayValue": "Tied-153rd"
+        },
+        {
+         "name": "fieldGoalsMade",
+         "abbreviation": "FGM",
+         "displayValue": "390",
+         "rankDisplayValue": "Tied-112th"
+        },
+        {
+         "name": "fieldGoalPct",
+         "abbreviation": "FG%",
+         "displayValue": "47.4",
+         "rankDisplayValue": "96th"
+        },
+        {
+         "name": "freeThrowPct",
+         "abbreviation": "FT%",
+         "displayValue": "80.3",
+         "rankDisplayValue": "41st"
+        },
+        {
+         "name": "freeThrowsAttempted",
+         "abbreviation": "FTA",
+         "displayValue": "294",
+         "rankDisplayValue": "144th"
+        },
+        {
+         "name": "freeThrowsMade",
+         "abbreviation": "FTM",
+         "displayValue": "236",
+         "rankDisplayValue": "75th"
+        },
+        {
+         "name": "points",
+         "abbreviation": "PTS",
+         "displayValue": "1126",
+         "rankDisplayValue": "102nd"
+        },
+        {
+         "name": "threePointFieldGoalsAttempted",
+         "abbreviation": "3PA",
+         "displayValue": "336",
+         "rankDisplayValue": "Tied-165th"
+        },
+        {
+         "name": "threePointFieldGoalsMade",
+         "abbreviation": "3PM",
+         "displayValue": "110",
+         "rankDisplayValue": "Tied-195th"
+        },
+        {
+         "name": "avgPoints",
+         "abbreviation": "PTS",
+         "displayValue": "86.6",
+         "rankDisplayValue": "41st"
+        },
+        {
+         "name": "avgAssists",
+         "abbreviation": "AST",
+         "displayValue": "19.0",
+         "rankDisplayValue": "22nd"
+        },
+        {
+         "name": "threePointFieldGoalPct",
+         "abbreviation": "3P%",
+         "displayValue": "32.7",
+         "rankDisplayValue": "307th"
+        }
+       ],
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Season",
+         "type": "total",
+         "summary": "11-2"
+        },
+        {
+         "name": "Home",
+         "abbreviation": "Home",
+         "type": "home",
+         "summary": "9-0"
+        },
+        {
+         "name": "Road",
+         "abbreviation": "AWAY",
+         "type": "road",
+         "summary": "0-0"
+        },
+        {
+         "name": "vs. Conf.",
+         "abbreviation": "VS CONF",
+         "type": "vsconf",
+         "summary": "1-0"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "pointsPerGame",
+         "displayName": "Points Per Game",
+         "shortDisplayName": "PPG",
+         "abbreviation": "PTS",
+         "leaders": [
+          {
+           "displayValue": "19.6",
+           "value": 19.615385055541992,
+           "athlete": {
+            "id": "5075625",
+            "fullName": "Keyshawn Hall",
+            "displayName": "Keyshawn Hall",
+            "shortName": "K. Hall",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/5075625/keyshawn-hall"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5075625.png",
+            "jersey": "7",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "2599"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2599"
+           }
+          }
+         ]
+        },
+        {
+         "name": "reboundsPerGame",
+         "displayName": "Rebounds Per Game",
+         "shortDisplayName": "RPG",
+         "abbreviation": "REB",
+         "leaders": [
+          {
+           "displayValue": "6.3",
+           "value": 6.307692527770996,
+           "athlete": {
+            "id": "5075625",
+            "fullName": "Keyshawn Hall",
+            "displayName": "Keyshawn Hall",
+            "shortName": "K. Hall",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/5075625/keyshawn-hall"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5075625.png",
+            "jersey": "7",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "2599"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2599"
+           }
+          }
+         ]
+        },
+        {
+         "name": "assistsPerGame",
+         "displayName": "Assists Per Game",
+         "shortDisplayName": "APG",
+         "abbreviation": "AST",
+         "leaders": [
+          {
+           "displayValue": "7.2",
+           "value": 7.230769157409668,
+           "athlete": {
+            "id": "5214635",
+            "fullName": "Quinn Ellis",
+            "displayName": "Quinn Ellis",
+            "shortName": "Q. Ellis",
+            "links": [
+             {
+              "rel": [
+               "playercard",
+               "desktop",
+               "athlete"
+              ],
+              "href": "https://www.espn.com/mens-college-basketball/player/_/id/5214635/quinn-ellis"
+             }
+            ],
+            "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5214635.png",
+            "jersey": "4",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "2599"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "2599"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0:00",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Wed, December 23rd at 8:00 PM EST",
+       "shortDetail": "12/23 - 8:00 PM EST"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "FS1"
+       ]
+      }
+     ],
+     "groups": {
+      "id": "4",
+      "name": "Big East Conference",
+      "shortName": "Big East",
+      "isConference": true
+     },
+     "format": {
+      "regulation": {
+       "periods": 2
+      }
+     },
+     "tickets": [
+      {
+       "summary": "Tickets as low as $82",
+       "numberAvailable": 234,
+       "links": [
+        {
+         "href": "https://www.vividseats.com/seton-hall-pirates-mens-basketball-tickets-prudential-center-12-23-2026--sports-ncaa-basketball/production/7555386?wsUser=717"
+        },
+        {
+         "href": "https://www.vividseats.com/prudential-center-tickets/venue/5188?wsUser=717"
+        }
+       ]
+      }
+     ],
+     "startDate": "2026-12-24T01:00Z",
+     "broadcast": "FS1",
+     "geoBroadcasts": [
+      {
+       "type": {
+        "id": "1",
+        "shortName": "TV"
+       },
+       "market": {
+        "id": "1",
+        "type": "National"
+       },
+       "media": {
+        "shortName": "FS1"
+       },
+       "lang": "en",
+       "region": "us"
+      }
+     ],
+     "odds": [
+      {
+       "provider": {
+        "id": "100",
+        "name": "DraftKings",
+        "priority": 1,
+        "logos": [
+         {
+          "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+          "rel": [
+           "light"
+          ]
+         },
+         {
+          "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
+          "rel": [
+           "dark"
+          ]
+         }
+        ],
+        "displayName": "DraftKings"
+       },
+       "details": "SJU -7.5",
+       "overUnder": 140.5,
+       "spread": 7.5,
+       "awayTeamOdds": {
+        "favorite": true,
+        "underdog": false,
+        "team": {
+         "id": "2599",
+         "uid": "s:40~l:41~t:2599",
+         "abbreviation": "SJU",
+         "name": "Red Storm",
+         "displayName": "St. John's Red Storm",
+         "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2599.png"
+        },
+        "favoriteAtOpen": true
+       },
+       "homeTeamOdds": {
+        "favorite": false,
+        "underdog": true,
+        "team": {
+         "id": "2550",
+         "uid": "s:40~l:41~t:2550",
+         "abbreviation": "HALL",
+         "name": "Pirates",
+         "displayName": "Seton Hall Pirates",
+         "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2550.png"
+        },
+        "favoriteAtOpen": false
+       },
+       "moneyline": {
+        "displayName": "Moneyline",
+        "shortDisplayName": "ML",
+        "home": {
+         "close": {
+          "odds": "+278",
+          "link": {
+           "language": "en-US",
+           "rel": [
+            "home",
+            "desktop",
+            "bets",
+            "draftkings"
+           ],
+           "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35241330%3Foutcomes%3D0ML87793892_1",
+           "text": "Home Bet",
+           "shortText": "Home Bet",
+           "isExternal": true,
+           "isPremium": false,
+           "tracking": {
+            "campaign": "betting-integrations",
+            "tags": {
+             "league": "mens-college-basketball",
+             "sport": "basketball",
+             "gameId": 401920577,
+             "betSide": "home",
+             "betType": "straight"
+            }
+           }
+          }
+         },
+         "open": {
+          "odds": "+231"
+         }
+        },
+        "away": {
+         "close": {
+          "odds": "-349",
+          "link": {
+           "language": "en-US",
+           "rel": [
+            "away",
+            "desktop",
+            "bets",
+            "draftkings"
+           ],
+           "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35241330%3Foutcomes%3D0ML87793892_3",
+           "text": "Away Bet",
+           "shortText": "Away Bet",
+           "isExternal": true,
+           "isPremium": false,
+           "tracking": {
+            "campaign": "betting-integrations",
+            "tags": {
+             "league": "mens-college-basketball",
+             "sport": "basketball",
+             "gameId": 401920577,
+             "betSide": "away",
+             "betType": "straight"
+            }
+           }
+          }
+         },
+         "open": {
+          "odds": "-286"
+         }
+        }
+       },
+       "pointSpread": {
+        "displayName": "Spread",
+        "shortDisplayName": "Spread",
+        "home": {
+         "close": {
+          "line": "+7.5",
+          "odds": "-103",
+          "link": {
+           "language": "en-US",
+           "rel": [
+            "homeSpread",
+            "desktop",
+            "bets"
+           ],
+           "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35241330%3Foutcomes%3D0HC87793892P750_1",
+           "text": "Home Point Spread",
+           "shortText": "Home Point Spread",
+           "isExternal": true,
+           "isPremium": false,
+           "tracking": {
+            "campaign": "betting-integrations",
+            "tags": {
+             "league": "mens-college-basketball",
+             "sport": "basketball",
+             "gameId": 401920577,
+             "betSide": "none",
+             "betType": "straight",
+             "betDetails": "Spread:HALL+7.5"
+            }
+           }
+          }
+         },
+         "open": {
+          "line": "+8.5",
+          "odds": "-116"
+         }
+        },
+        "away": {
+         "close": {
+          "line": "-7.5",
+          "odds": "-117",
+          "link": {
+           "language": "en-US",
+           "rel": [
+            "awaySpread",
+            "desktop",
+            "bets"
+           ],
+           "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35241330%3Foutcomes%3D0HC87793892N750_3",
+           "text": "Away Point Spread",
+           "shortText": "Away Point Spread",
+           "isExternal": true,
+           "isPremium": false,
+           "tracking": {
+            "campaign": "betting-integrations",
+            "tags": {
+             "league": "mens-college-basketball",
+             "sport": "basketball",
+             "gameId": 401920577,
+             "betSide": "none",
+             "betType": "straight",
+             "betDetails": "Spread:SJU-7.5"
+            }
+           }
+          }
+         },
+         "open": {
+          "line": "-8.5",
+          "odds": "-104"
+         }
+        }
+       },
+       "total": {
+        "displayName": "Total",
+        "shortDisplayName": "Total",
+        "over": {
+         "close": {
+          "line": "o140.5",
+          "odds": "-108",
+          "link": {
+           "language": "en-US",
+           "rel": [
+            "over",
+            "desktop",
+            "bets"
+           ],
+           "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35241330%3Foutcomes%3D0OU87793892O14050_1",
+           "text": "Over Odds",
+           "shortText": "Over Odds",
+           "isExternal": true,
+           "isPremium": false,
+           "tracking": {
+            "campaign": "betting-integrations",
+            "tags": {
+             "league": "mens-college-basketball",
+             "sport": "basketball",
+             "gameId": 401920577,
+             "betSide": "over",
+             "betType": "straight",
+             "betDetails": "Over:140.5"
+            }
+           }
+          }
+         },
+         "open": {
+          "line": "o142.5",
+          "odds": "-110"
+         }
+        },
+        "under": {
+         "close": {
+          "line": "u140.5",
+          "odds": "-112",
+          "link": {
+           "language": "en-US",
+           "rel": [
+            "under",
+            "desktop",
+            "bets"
+           ],
+           "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35241330%3Foutcomes%3D0OU87793892U14050_3",
+           "text": "Under Odds",
+           "shortText": "Under Odds",
+           "isExternal": true,
+           "isPremium": false,
+           "tracking": {
+            "campaign": "betting-integrations",
+            "tags": {
+             "league": "mens-college-basketball",
+             "sport": "basketball",
+             "gameId": 401920577,
+             "betSide": "under",
+             "betType": "straight",
+             "betDetails": "Under:140.5"
+            }
+           }
+          }
+         },
+         "open": {
+          "line": "u142.5",
+          "odds": "-110"
+         }
+        }
+       },
+       "link": {
+        "language": "en-US",
+        "rel": [
+         "game",
+         "desktop",
+         "bets"
+        ],
+        "href": "https://sportsbook.draftkings.com/gateway?s=__s__&wpcid=__wpcid__&wpsrc=413&wpcn=ESPN&wpscn=Widget&wpcrn=BetSlipDeepLink&wpscid=__wpscid__&wpcrid=xx&preurl=https%3A%2F%2Fsportsbook.draftkings.com%2Fevent%2F35241330",
+        "text": "See More Odds",
+        "shortText": "Game",
+        "isExternal": true,
+        "isPremium": false,
+        "tracking": {
+         "campaign": "betting-integrations",
+         "tags": {
+          "league": "mens-college-basketball",
+          "sport": "basketball",
+          "gameId": 401920577,
+          "betSide": "none",
+          "betType": "straight"
+         }
+        }
+       },
+       "header": {
+        "logo": {
+         "dark": "https://a.espncdn.com/i/espnbet/dark/espn-bet-square-off.svg",
+         "light": "https://a.espncdn.com/i/espnbet/espn-bet-square-off.svg",
+         "exclusivesLogoDark": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg",
+         "exclusivesLogoLight": "https://a.espncdn.com/i/espnbet/espn-bet-square-mint.svg"
+        },
+        "text": "Game Odds"
+       },
+       "footer": {
+        "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
+       }
+      }
+     ],
+     "highlights": []
+    }
+   ],
+   "links": [
+    {
+     "language": "en-US",
+     "rel": [
+      "summary",
+      "desktop",
+      "event"
+     ],
+     "href": "https://www.espn.com/mens-college-basketball/game/_/gameId/401920577/st-johns-seton-hall",
+     "text": "Gamecast",
+     "shortText": "Gamecast",
+     "isExternal": false,
+     "isPremium": false
+    }
+   ],
+   "status": {
+    "clock": 0.0,
+    "displayClock": "0:00",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Wed, December 23rd at 8:00 PM EST",
+     "shortDetail": "12/23 - 8:00 PM EST"
+    }
+   }
+  }
+ ],
+ "provider": {
+  "id": "100",
+  "name": "DraftKings",
+  "priority": 1,
+  "logos": [
+   {
+    "href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+    "rel": [
+     "light"
+    ]
+   },
+   {
+    "href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
+    "rel": [
+     "dark"
+    ]
+   }
+  ],
+  "displayName": "DraftKings"
+ },
+ "eventsDate": {
+  "date": "2026-12-23T20:00Z",
+  "seasonType": 2
+ }
+}

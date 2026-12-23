@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "type": "screen",
+  "units": [
+    {
+      "id": "screen:MainActivity",
+      "type": "screen"
+    }
+  ]
+}

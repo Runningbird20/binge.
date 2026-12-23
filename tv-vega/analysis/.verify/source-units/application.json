@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "type": "application",
+  "units": [
+    {
+      "id": "application:BingeApplication",
+      "type": "application",
+      "source": "app/src/main/java/com/binge/tv/MainActivity.kt"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "project": {
+    "identifier": "project-3"
+  },
+  "platform": {
+    "default": "both",
+    "paths": {
+      "tv-vega/": "vega_os",
+      "tv-android/": "fire_os"
+    }
+  }
+}

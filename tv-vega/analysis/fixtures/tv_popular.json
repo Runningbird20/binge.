@@ -1,0 +1,451 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/3P08tbT8Qhclaj5a2nxOyyNGrkU.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 337372,
+   "origin_country": [
+    "TR"
+   ],
+   "original_language": "tr",
+   "original_name": "Eşref Tek",
+   "overview": "Fleeing a bloody incident in Cyprus with his friend Kadir, Eşref Tek opens Istanbul's highest-stakes secret casino to buy a $1M classic car, the last memory of his childhood love, Rüya. Crossing paths with The Orphans and facing a tough test when gambling baron Tayfun's daughter, Derin, falls in love with him, Eşref enters a major war against Istanbul's dark underworld.",
+   "popularity": 1900.0554,
+   "poster_path": "/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg",
+   "first_air_date": "2026-12-15",
+   "softcore": false,
+   "name": "Eshref Tek",
+   "vote_average": 8.9,
+   "vote_count": 47
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/wsHj4oHQJoe7DMYaqNFwVoyLiAh.jpg",
+   "genre_ids": [
+    35,
+    10764
+   ],
+   "id": 33238,
+   "origin_country": [
+    "KR"
+   ],
+   "original_language": "ko",
+   "original_name": "런닝맨",
+   "overview": "These days, as variety shows are gradually disappearing, this is one of Korea’s representative variety shows that has been responsible for Sunday evenings for over 10 years. This program features numerous stars and members going around various places, playing games, and completing missions. In particular, among the many fun elements of variety shows, this one focuses solely on laughter.\n\nOpen your eyes! Big fun is coming in!\n\nOpen your mouth! Big laughter is coming in!\n\nOpen your heart! Useful lessons are coming in!",
+   "popularity": 652.7591,
+   "poster_path": "/2Wmmu1MkqxJ48J7aySET9EKEjXz.jpg",
+   "first_air_date": "2010-07-11",
+   "softcore": false,
+   "name": "Running Man",
+   "vote_average": 8.056,
+   "vote_count": 234
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/jWXrQstj7p3Wl5MfYWY6IHqRpDb.jpg",
+   "genre_ids": [
+    10763
+   ],
+   "id": 94722,
+   "origin_country": [
+    "DE"
+   ],
+   "original_language": "de",
+   "original_name": "Tagesschau",
+   "overview": "German daily news program, the oldest still existing program on German television.",
+   "popularity": 606.8734,
+   "poster_path": "/7dFZJ2ZJJdcmkp05B9NWlqTJ5tq.jpg",
+   "first_air_date": "1952-12-26",
+   "softcore": false,
+   "name": "Tagesschau",
+   "vote_average": 6.745,
+   "vote_count": 257
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/zODSh29kHeo4CFzD2JWqlVmYU3K.jpg",
+   "genre_ids": [
+    10766
+   ],
+   "id": 11890,
+   "origin_country": [
+    "NL"
+   ],
+   "original_language": "nl",
+   "original_name": "Goede Tijden, Slechte Tijden",
+   "overview": "Goede tijden, slechte tijden, also known as GTST, is the longest-running Dutch soap opera,  revolving around the lives of the families Alberts, Sanders, De Jong, Van Houten and Bouwhuis. It all takes place in the fictional town of Meerdijk.",
+   "popularity": 469.6475,
+   "poster_path": "/p1oXgtJ0q0wAcEp3tHA5DpiynxL.jpg",
+   "first_air_date": "1990-10-01",
+   "softcore": false,
+   "name": "Goede Tijden, Slechte Tijden",
+   "vote_average": 4.8,
+   "vote_count": 26
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/hINekSpbcBxjnjGqmIm6I4bz2ab.jpg",
+   "genre_ids": [
+    10767,
+    35
+   ],
+   "id": 22980,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Watch What Happens Live with Andy Cohen",
+   "overview": "Bravo network executive Andy Cohen discusses pop culture topics with celebrities and reality show personalities.",
+   "popularity": 450.7811,
+   "poster_path": "/onSD9UXfJwrMXWhq7UY7hGF2S1h.jpg",
+   "first_air_date": "2009-07-16",
+   "softcore": false,
+   "name": "Watch What Happens Live with Andy Cohen",
+   "vote_average": 4.886,
+   "vote_count": 105
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg",
+   "genre_ids": [
+    10765,
+    18,
+    10759
+   ],
+   "id": 1399,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Game of Thrones",
+   "overview": "Seven noble families fight for control of the mythical land of Westeros. Friction between the houses leads to full-scale war. All while a very ancient evil awakens in the farthest north. Amidst the war, a neglected military order of misfits, the Night's Watch, is all that stands between the realms of men and icy horrors beyond.",
+   "popularity": 381.1083,
+   "poster_path": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+   "first_air_date": "2011-04-17",
+   "softcore": false,
+   "name": "Game of Thrones",
+   "vote_average": 8.477,
+   "vote_count": 28404
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/c2oiRa7V3bQzof4wVGzLXtWJ5QU.jpg",
+   "genre_ids": [
+    10759,
+    16,
+    35,
+    10765,
+    10762,
+    10751
+   ],
+   "id": 65733,
+   "origin_country": [
+    "JP"
+   ],
+   "original_language": "ja",
+   "original_name": "ドラえもん",
+   "overview": "Robotic cat Doraemon is sent back in time from the 22nd century to protect 10-year-old Noby, a lazy and uncoordinated boy who is destined to have a tragic future. Doraemon can create secret gadgets from a pocket on his stomach, but they usually cause more bad than good because of Noby's propensity to misuse them.",
+   "popularity": 375.5264,
+   "poster_path": "/9ZN1P32SHviL3SV51qLivxycvcx.jpg",
+   "first_air_date": "2005-04-22",
+   "softcore": false,
+   "name": "Doraemon",
+   "vote_average": 8.054,
+   "vote_count": 278
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/qFfWFwfaEHzDLWLuttWiYq7Poy2.jpg",
+   "genre_ids": [
+    10767
+   ],
+   "id": 2261,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Tonight Show Starring Johnny Carson",
+   "overview": "The Tonight Show Starring Johnny Carson is a talk show hosted by Johnny Carson under The Tonight Show franchise from 1962 to 1992. It originally aired during late-night. For its first ten years, Carson's Tonight Show was based in New York City with occasional trips to Burbank, California; in May 1972, the show moved permanently to Burbank, California. In 2002, The Tonight Show Starring Johnny Carson was ranked #12 on TV Guide's 50 Greatest TV Shows of All Time.",
+   "popularity": 363.732,
+   "poster_path": "/uSvET5YUvHNDIeoCpErrbSmasFb.jpg",
+   "first_air_date": "1962-10-01",
+   "softcore": false,
+   "name": "The Tonight Show Starring Johnny Carson",
+   "vote_average": 7.42,
+   "vote_count": 106
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/i4OYRb5V13BrOnTPJGdyXWg4r0J.jpg",
+   "genre_ids": [
+    35,
+    10767
+   ],
+   "id": 59941,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Tonight Show Starring Jimmy Fallon",
+   "overview": "After Jay Leno's second retirement from the program, Jimmy Fallon stepped in as his permanent replacement. After 42 years in Los Angeles the program was brought back to New York.",
+   "popularity": 324.2768,
+   "poster_path": "/1N4o5PmmqhlVDrcdJ2RlCFWbLGX.jpg",
+   "first_air_date": "2014-02-17",
+   "softcore": false,
+   "name": "The Tonight Show Starring Jimmy Fallon",
+   "vote_average": 5.8,
+   "vote_count": 416
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/xhK9YCxNwnE0OB1SWvCY39heHQI.jpg",
+   "genre_ids": [
+    80,
+    18,
+    9648
+   ],
+   "id": 2734,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Law & Order: Special Victims Unit",
+   "overview": "In the criminal justice system, sexually-based offenses are considered especially heinous. In New York City, the dedicated detectives who investigate these vicious felonies are members of an elite squad known as the Special Victims Unit. These are their stories.",
+   "popularity": 318.3143,
+   "poster_path": "/pHNhUwSXuDQ9jPZOCb8SgJaQZsc.jpg",
+   "first_air_date": "1999-09-20",
+   "softcore": false,
+   "name": "Law & Order: Special Victims Unit",
+   "vote_average": 7.961,
+   "vote_count": 4453
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/c6nAwZgiMobI3HrmZR78wpIjSnr.jpg",
+   "genre_ids": [
+    80,
+    18,
+    10766
+   ],
+   "id": 72879,
+   "origin_country": [
+    "FR"
+   ],
+   "original_language": "fr",
+   "original_name": "Demain nous appartient",
+   "overview": "The story revolves around the people of Sète, France. Their lives are punctuated by family rivalries, romance and scenes from daily life, but also by plots involving police investigations, secrets and betrayals.",
+   "popularity": 313.8278,
+   "poster_path": "/n6LIjlzlTFbowOik0EghVJUTysA.jpg",
+   "first_air_date": "2017-07-17",
+   "softcore": false,
+   "name": "Tomorrow Is Ours",
+   "vote_average": 6.089,
+   "vote_count": 79
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/qLMfcvdCcCGD2BNLH8b6ZCBuO7D.jpg",
+   "genre_ids": [
+    10763,
+    35
+   ],
+   "id": 2224,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Daily Show",
+   "overview": "The World's Fakest News Team tackle the biggest stories in news, politics and pop culture.",
+   "popularity": 303.2419,
+   "poster_path": "/ixcfyK7it6FjRM36Te4OdblAq4X.jpg",
+   "first_air_date": "1996-07-22",
+   "softcore": false,
+   "name": "The Daily Show",
+   "vote_average": 6.437,
+   "vote_count": 693
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/7Vpk75SxS86Ai7o2iilJUz5rx4x.jpg",
+   "genre_ids": [
+    10766,
+    35,
+    18
+   ],
+   "id": 14424,
+   "origin_country": [
+    "BR"
+   ],
+   "original_language": "pt",
+   "original_name": "Malhação",
+   "overview": "Malhação is a Brazilian television series for the teenage audience. The soap started in 1995, and was set in a fictional Gym Club called Malhação on Barra da Tijuca, Rio de Janeiro. Through the years the location varied slightly. Although the name of the soap remains the same, it is now set in the Múltipla Escolha High School.",
+   "popularity": 298.0901,
+   "poster_path": "/bF24r2FxsjzgkJcrbBU8RC9JVoU.jpg",
+   "first_air_date": "1995-04-24",
+   "softcore": false,
+   "name": "Young Hearts",
+   "vote_average": 6.291,
+   "vote_count": 43
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/s1dTt4M31q2HwD5Fkl1tf5tQzJg.jpg",
+   "genre_ids": [
+    10766
+   ],
+   "id": 206559,
+   "origin_country": [
+    "ZA"
+   ],
+   "original_language": "af",
+   "original_name": "Binnelanders",
+   "overview": "A South African Afrikaans soap opera. It is set in and around the fictional private hospital, Binneland Kliniek, in Pretoria, and the storyline follows the trials, trauma and tribulations of the staff and patients of the hospital.",
+   "popularity": 296.7164,
+   "poster_path": "/3bzECfllho8PphdYujLUIuhncJD.jpg",
+   "first_air_date": "2005-10-13",
+   "softcore": false,
+   "name": "Binnelanders",
+   "vote_average": 5.466,
+   "vote_count": 116
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/8HHJUncPJ30rmYAuSRYjHpz2B3R.jpg",
+   "genre_ids": [
+    16,
+    35
+   ],
+   "id": 456,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Simpsons",
+   "overview": "Set in Springfield, the average American town, the show focuses on the antics and everyday adventures of the Simpson family; Homer, Marge, Bart, Lisa and Maggie, as well as a virtual cast of thousands. Since the beginning, the series has been a pop culture icon, attracting hundreds of celebrities to guest star. The show has also made name for itself in its fearless satirical take on politics, media and American life in general.",
+   "popularity": 278.6398,
+   "poster_path": "/tf0CUEynk6GfmrlHIQKQ5mfFP5P.jpg",
+   "first_air_date": "1989-12-17",
+   "softcore": false,
+   "name": "The Simpsons",
+   "vote_average": 8.03,
+   "vote_count": 11275
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/usLRh1bcbL0Q9X8zf6rL4OV1qrA.jpg",
+   "genre_ids": [
+    10759,
+    10765,
+    18
+   ],
+   "id": 2661,
+   "origin_country": [
+    "JP"
+   ],
+   "original_language": "ja",
+   "original_name": "仮面ライダー",
+   "overview": "Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world from the inhuman monsters.",
+   "popularity": 275.5016,
+   "poster_path": "/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg",
+   "first_air_date": "1971-04-03",
+   "softcore": false,
+   "name": "Kamen Rider",
+   "vote_average": 6.442,
+   "vote_count": 113
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/ottT2Yt0OfHiHp3PHJTLNVV8JPE.jpg",
+   "genre_ids": [
+    18,
+    10766
+   ],
+   "id": 13945,
+   "origin_country": [
+    "DE"
+   ],
+   "original_language": "de",
+   "original_name": "Gute Zeiten, schlechte Zeiten",
+   "overview": "Gute Zeiten, schlechte Zeiten is a long-running German television soap opera, first broadcast on RTL in 1992. The programme concerns the lives of a fictional neighborhood in Germany's capital city Berlin. Over the years the soap opera tends to have an overhaul of young people in their late teens and early twenties; targeting a young viewership.",
+   "popularity": 275.2542,
+   "poster_path": "/qujVFLAlBnPU9mZElV4NZgL8iXT.jpg",
+   "first_air_date": "1992-05-11",
+   "softcore": false,
+   "name": "Gute Zeiten, schlechte Zeiten",
+   "vote_average": 5.385,
+   "vote_count": 52
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/7jEnft2CLNbILWAiBRIBrXNN7Qh.jpg",
+   "genre_ids": [
+    10767,
+    35
+   ],
+   "id": 498,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Late Show with David Letterman",
+   "overview": "David Letterman uses mature humor to appeal to his audience in this weeknight series, which gets its music from a house band led by Paul Shaffer. Among the show's most-famous segments are the Top Ten List and Stupid Pet Tricks, the latter of which subsequently led to an additional recurring segment called Stupid Human Tricks.",
+   "popularity": 270.858,
+   "poster_path": "/fTBC5EpsgKmli9VQcJMtqQ08Qj4.jpg",
+   "first_air_date": "1993-08-30",
+   "softcore": false,
+   "name": "Late Show with David Letterman",
+   "vote_average": 6.369,
+   "vote_count": 180
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/hHMWfDlqKisD5zVcZfz3KEw5U3v.jpg",
+   "genre_ids": [
+    18,
+    10751
+   ],
+   "id": 50821,
+   "origin_country": [
+    "HU"
+   ],
+   "original_language": "hu",
+   "original_name": "Barátok közt",
+   "overview": "Miklós introduces viewers into the world of Money and Charm.",
+   "popularity": 259.7752,
+   "poster_path": "/mT6VFzwGPddwGjWGxzNOy4JVL8.jpg",
+   "first_air_date": "1998-10-26",
+   "softcore": false,
+   "name": "Among Friends",
+   "vote_average": 3.786,
+   "vote_count": 21
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/gMMnf8VRg3Z98WaFmOLr9Jk8pIs.jpg",
+   "genre_ids": [
+    35,
+    10767
+   ],
+   "id": 63770,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "The Late Show with Stephen Colbert",
+   "overview": "Stephen Colbert brings his signature satire and comedy to The Late Show with Stephen Colbert, the #1 show in late night, where he talks with an eclectic mix of guests about what is new and relevant in the worlds of politics, entertainment, business, music, technology, and more. Featuring bandleader Jon Batiste with his band Stay Human, the Emmy Award-nominated show is broadcast from the historic Ed Sullivan Theater.",
+   "popularity": 255.0767,
+   "poster_path": "/9jkThAGYj2yp8jsS6Nriy5mzKFT.jpg",
+   "first_air_date": "2015-09-08",
+   "softcore": false,
+   "name": "The Late Show with Stephen Colbert",
+   "vote_average": 6.086,
+   "vote_count": 382
+  }
+ ],
+ "total_pages": 1001,
+ "total_results": 20001
+}

@@ -1,0 +1,2811 @@
+{
+ "success": true,
+ "timestamp": 1798059340,
+ "READ_ME": "Interested in using our API? Contact us for more information.",
+ "performance": 0.051976919174194336,
+ "streams": [
+  {
+   "category": "American Football",
+   "id": 26,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 18172,
+     "name": "NFL Network",
+     "tag": "24/7 channel",
+     "source_tag": "HD | NFL Network (ESPN)",
+     "poster": "https://static.ppvservices.st/assets/thumb/5ed7ea60fe8e3842203b0741187f0fd7-thumbnail.jpg",
+     "blurhash": "L6AA,*of00t700ayxuRk00WB~Vf6",
+     "colors": [
+      "#01326a",
+      "#01326a"
+     ],
+     "uri_name": "nfl-network",
+     "starts_at": 0,
+     "ends_at": 0,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl-network",
+     "substreams": [
+      {
+       "id": 1018172,
+       "name": "NFL Network",
+       "tag": "24/7 channel",
+       "uri_name": "nfl-network_540p",
+       "source_tag": "SD | NFL Network (ESPN)",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl-network_540p"
+      }
+     ],
+     "viewers": "7"
+    },
+    {
+     "id": 34059,
+     "name": "Houston Texans at Philadelphia Eagles",
+     "tag": "NFL",
+     "source_tag": "HD | Prime Video",
+     "poster": "https://static.ppvservices.st/assets/thumb/a5363ebbe1a25308a1f95ec9dca88215-thumbnail.jpg",
+     "blurhash": "L26[N_.n0KCQozRjt7of00L1~W:Q",
+     "colors": [
+      "#03202f",
+      "#004c54"
+     ],
+     "uri_name": "nfl/2026-12-24/hou-phi",
+     "starts_at": 1798161300,
+     "ends_at": 1798175700,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-24/hou-phi",
+     "substreams": [
+      {
+       "id": 1034059,
+       "name": "Houston Texans at Philadelphia Eagles",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-24/hou-phi_540p",
+       "source_tag": "SD | Prime Video",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-24/hou-phi_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34062,
+     "name": "Green Bay Packers at Chicago Bears",
+     "tag": "NFL",
+     "source_tag": "HD | Netflix",
+     "poster": "https://static.ppvservices.st/assets/thumb/6174456b9262fee565c651f1b6907e8b-thumbnail.jpg",
+     "blurhash": "L58zZAUZITv2w{Nbj[so00Z3%MYP",
+     "colors": [
+      "#203731",
+      "#0b162a"
+     ],
+     "uri_name": "nfl/2026-12-25/gb-chi",
+     "starts_at": 1798221600,
+     "ends_at": 1798236000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-25/gb-chi",
+     "substreams": [
+      {
+       "id": 1034062,
+       "name": "Green Bay Packers at Chicago Bears",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-25/gb-chi_540p",
+       "source_tag": "SD | Netflix",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-25/gb-chi_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34064,
+     "name": "Buffalo Bills at Denver Broncos",
+     "tag": "NFL",
+     "source_tag": "HD | Netflix",
+     "poster": "https://static.ppvservices.st/assets/thumb/9d4069f133093f989fdc89cecd7afb6b-thumbnail.jpg",
+     "blurhash": "LCE,v-1A:.-6n*a}jZay0J}STIV[",
+     "colors": [
+      "#00338d",
+      "#fb4f14"
+     ],
+     "uri_name": "nfl/2026-12-25/buf-den",
+     "starts_at": 1798234200,
+     "ends_at": 1798248600,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-25/buf-den",
+     "substreams": [
+      {
+       "id": 1034064,
+       "name": "Buffalo Bills at Denver Broncos",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-25/buf-den_540p",
+       "source_tag": "SD | Netflix",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-25/buf-den_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34066,
+     "name": "Los Angeles Rams at Seattle Seahawks",
+     "tag": "NFL",
+     "source_tag": "HD | Fox",
+     "poster": "https://static.ppvservices.st/assets/thumb/52855220e664739559ff86b38c86a8ba-thumbnail.jpg",
+     "blurhash": "LF9R%iUtS1Inj[j[ayaf00OPt7%L",
+     "colors": [
+      "#003594",
+      "#69be28"
+     ],
+     "uri_name": "nfl/2026-12-25/lar-sea",
+     "starts_at": 1798247700,
+     "ends_at": 1798262100,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-25/lar-sea",
+     "substreams": [
+      {
+       "id": 1034066,
+       "name": "Los Angeles Rams at Seattle Seahawks",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-25/lar-sea_540p",
+       "source_tag": "SD | Fox",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-25/lar-sea_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34067,
+     "name": "Cincinnati Bengals at Indianapolis Colts",
+     "tag": "NFL",
+     "source_tag": "HD | NFL Network",
+     "poster": "https://static.ppvservices.st/assets/thumb/0babe233c8536c70803062833677435e-thumbnail.jpg",
+     "blurhash": "LfEmzt}9wJS4a|a|jtjt9tJAbbj[",
+     "colors": [
+      "#fb4f14",
+      "#002c5f"
+     ],
+     "uri_name": "nfl/2026-12-26/cin-ind",
+     "starts_at": 1798320600,
+     "ends_at": 1798335000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-26/cin-ind",
+     "substreams": [
+      {
+       "id": 1034067,
+       "name": "Cincinnati Bengals at Indianapolis Colts",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-26/cin-ind_540p",
+       "source_tag": "SD | NFL Network",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-26/cin-ind_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34068,
+     "name": "Washington Commanders at Minnesota Vikings",
+     "tag": "NFL",
+     "source_tag": "HD | NFL Network",
+     "poster": "https://static.ppvservices.st/assets/thumb/c138df6b2f82e5dd9286a1e260398422-thumbnail.jpg",
+     "blurhash": "L39$tuqsDkpdt7jEfRkD00pf-;VY",
+     "colors": [
+      "#5a1414",
+      "#4f2683"
+     ],
+     "uri_name": "nfl/2026-12-26/wsh-min",
+     "starts_at": 1798333200,
+     "ends_at": 1798347600,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-26/wsh-min",
+     "substreams": [
+      {
+       "id": 1034068,
+       "name": "Washington Commanders at Minnesota Vikings",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-26/wsh-min_540p",
+       "source_tag": "SD | NFL Network",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-26/wsh-min_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34070,
+     "name": "Tampa Bay Buccaneers at Atlanta Falcons",
+     "tag": "NFL",
+     "source_tag": "HD | CBS",
+     "poster": "https://static.ppvservices.st/assets/thumb/3c230585d8dfaf8eb68b70dc52783527-thumbnail.jpg",
+     "blurhash": "LAF.uR{eR5gNofjZbHbH0KKOtlV@",
+     "colors": [
+      "#d50a0a",
+      "#a71930"
+     ],
+     "uri_name": "nfl/2026-12-27/tb-atl",
+     "starts_at": 1798394400,
+     "ends_at": 1798408800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-27/tb-atl",
+     "substreams": [
+      {
+       "id": 1034070,
+       "name": "Tampa Bay Buccaneers at Atlanta Falcons",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-27/tb-atl_540p",
+       "source_tag": "SD | CBS",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-27/tb-atl_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34072,
+     "name": "Los Angeles Chargers at Miami Dolphins",
+     "tag": "NFL",
+     "source_tag": "HD | Fox",
+     "poster": "https://static.ppvservices.st/assets/thumb/83632ff9078136bc4c0a5750c87e8908-thumbnail.jpg",
+     "blurhash": "L96cvmIiM|xZofjsfka#00xmxtNG",
+     "colors": [
+      "#0080c6",
+      "#008e97"
+     ],
+     "uri_name": "nfl/2026-12-27/lac-mia",
+     "starts_at": 1798394400,
+     "ends_at": 1798408800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-27/lac-mia",
+     "substreams": [
+      {
+       "id": 1034072,
+       "name": "Los Angeles Chargers at Miami Dolphins",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-27/lac-mia_540p",
+       "source_tag": "SD | Fox",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-27/lac-mia_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34073,
+     "name": "Arizona Cardinals at New Orleans Saints",
+     "tag": "NFL",
+     "source_tag": "HD | Fox",
+     "poster": "https://static.ppvservices.st/assets/thumb/823dec4b618a96b7ac0a440673d71920-thumbnail.jpg",
+     "blurhash": "L4FN^?00O%tjxZa#ofof00?@%3xs",
+     "colors": [
+      "#97233f",
+      "#d3bc8d"
+     ],
+     "uri_name": "nfl/2026-12-27/ari-no",
+     "starts_at": 1798394400,
+     "ends_at": 1798408800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-27/ari-no",
+     "substreams": [
+      {
+       "id": 1034073,
+       "name": "Arizona Cardinals at New Orleans Saints",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-27/ari-no_540p",
+       "source_tag": "SD | Fox",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-27/ari-no_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34075,
+     "name": "New England Patriots at New York Jets",
+     "tag": "NFL",
+     "source_tag": "HD | CBS",
+     "poster": "https://static.ppvservices.st/assets/thumb/1f7bd53f07cac2f740f93bca7ad2be1b-thumbnail.jpg",
+     "blurhash": "L36bS-8y9E?uWBt7ofRj00?[?c9F",
+     "colors": [
+      "#002244",
+      "#125740"
+     ],
+     "uri_name": "nfl/2026-12-27/ne-nyj",
+     "starts_at": 1798394400,
+     "ends_at": 1798408800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-27/ne-nyj",
+     "substreams": [
+      {
+       "id": 1034075,
+       "name": "New England Patriots at New York Jets",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-27/ne-nyj_540p",
+       "source_tag": "SD | CBS",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-27/ne-nyj_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34077,
+     "name": "Carolina Panthers at Pittsburgh Steelers",
+     "tag": "NFL",
+     "source_tag": "HD | Fox",
+     "poster": "https://static.ppvservices.st/assets/thumb/5fb099b59ba43595d049ea1eb8c8a4b3-thumbnail.jpg",
+     "blurhash": "LFEfKE0H+%.8oeWXj[j@00~9XRMc",
+     "colors": [
+      "#0085ca",
+      "#ffb612"
+     ],
+     "uri_name": "nfl/2026-12-27/car-pit",
+     "starts_at": 1798394400,
+     "ends_at": 1798408800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-27/car-pit",
+     "substreams": [
+      {
+       "id": 1034077,
+       "name": "Carolina Panthers at Pittsburgh Steelers",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-27/car-pit_540p",
+       "source_tag": "SD | Fox",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-27/car-pit_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34079,
+     "name": "Cleveland Browns at Baltimore Ravens",
+     "tag": "NFL",
+     "source_tag": "HD | CBS",
+     "poster": "https://static.ppvservices.st/assets/thumb/d80a164a5822ecb913b2aad11413e5c4-thumbnail.jpg",
+     "blurhash": "LhFMhj}9wJR*jZjZj[fk9@JAX8f+",
+     "colors": [
+      "#ff3c00",
+      "#241773"
+     ],
+     "uri_name": "nfl/2026-12-27/cle-bal",
+     "starts_at": 1798394400,
+     "ends_at": 1798408800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-27/cle-bal",
+     "substreams": [
+      {
+       "id": 1034079,
+       "name": "Cleveland Browns at Baltimore Ravens",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-27/cle-bal_540p",
+       "source_tag": "SD | CBS",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-27/cle-bal_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34081,
+     "name": "Tennessee Titans at Las Vegas Raiders",
+     "tag": "NFL",
+     "source_tag": "HD | Fox",
+     "poster": "https://static.ppvservices.st/assets/thumb/033474c84801e3a536fbd06bf3846b20-thumbnail.jpg",
+     "blurhash": "LGCa3}J[V[M_kCa}fQfQ00RNt6xu",
+     "colors": [
+      "#4b92db",
+      "#a5acaf"
+     ],
+     "uri_name": "nfl/2026-12-27/ten-lv",
+     "starts_at": 1798405500,
+     "ends_at": 1798419900,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-27/ten-lv",
+     "substreams": [
+      {
+       "id": 1034081,
+       "name": "Tennessee Titans at Las Vegas Raiders",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-27/ten-lv_540p",
+       "source_tag": "SD | Fox",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-27/ten-lv_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34082,
+     "name": "San Francisco 49ers at Kansas City Chiefs",
+     "tag": "NFL",
+     "source_tag": "HD | CBS",
+     "poster": "https://static.ppvservices.st/assets/thumb/c299be7540cdd3765bea36b6dea5fcfb-thumbnail.jpg",
+     "blurhash": "L4G~Oe0JHs?vsobHj[ay00~C%#Qm",
+     "colors": [
+      "#aa0000",
+      "#e31837"
+     ],
+     "uri_name": "nfl/2026-12-27/sf-kc",
+     "starts_at": 1798406700,
+     "ends_at": 1798421100,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-27/sf-kc",
+     "substreams": [
+      {
+       "id": 1034082,
+       "name": "San Francisco 49ers at Kansas City Chiefs",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-27/sf-kc_540p",
+       "source_tag": "SD | CBS",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-27/sf-kc_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34083,
+     "name": "Jacksonville Jaguars at Dallas Cowboys",
+     "tag": "NFL",
+     "source_tag": "HD | NBC",
+     "poster": "https://static.ppvservices.st/assets/thumb/6465a75854bd211adcea140dd19db925-thumbnail.jpg",
+     "blurhash": "L45~bE.UD%Ems9s+j[S500Ie-;$f",
+     "colors": [
+      "#006778",
+      "#003594"
+     ],
+     "uri_name": "nfl/2026-12-27/jax-dal",
+     "starts_at": 1798420800,
+     "ends_at": 1798435200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-27/jax-dal",
+     "substreams": [
+      {
+       "id": 1034083,
+       "name": "Jacksonville Jaguars at Dallas Cowboys",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-27/jax-dal_540p",
+       "source_tag": "SD | NBC",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-27/jax-dal_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 33766,
+     "name": "Duke Blue Devils at Arizona Wildcats",
+     "tag": "College Football",
+     "source_tag": "HD | CW",
+     "poster": "https://static.ppvservices.st/assets/thumb/abc7f424325a9f82dfb824431a8451a3-thumbnail.jpg",
+     "blurhash": "LHEU.j8JwLD*jFkCjtae00VXbu-o",
+     "colors": [
+      "#00539b",
+      "#cc0033"
+     ],
+     "uri_name": "cfb/2026-12-28/duke-ariz",
+     "starts_at": 1798495200,
+     "ends_at": 1798509600,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/cfb/2026-12-28/duke-ariz",
+     "substreams": [
+      {
+       "id": 1033766,
+       "name": "Duke Blue Devils at Arizona Wildcats",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-28/duke-ariz_540p",
+       "source_tag": "SD | CW",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-28/duke-ariz_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34084,
+     "name": "New York Giants at Detroit Lions",
+     "tag": "NFL",
+     "source_tag": "HD | ESPN",
+     "poster": "https://static.ppvservices.st/assets/thumb/4ee64a3d91af1dbeaf677f3daeaa6ddf-thumbnail.jpg",
+     "blurhash": "L98q?Z{@Io0gj]jsofj[005X%L^*",
+     "colors": [
+      "#0b2265",
+      "#0076b6"
+     ],
+     "uri_name": "nfl/2026-12-28/nyg-det",
+     "starts_at": 1798506900,
+     "ends_at": 1798521300,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/nfl/2026-12-28/nyg-det",
+     "substreams": [
+      {
+       "id": 1034084,
+       "name": "New York Giants at Detroit Lions",
+       "tag": "NFL",
+       "uri_name": "nfl/2026-12-28/nyg-det_540p",
+       "source_tag": "SD | ESPN",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nfl/2026-12-28/nyg-det_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 33767,
+     "name": "Houston Cougars at Oregon Ducks",
+     "tag": "College Football",
+     "source_tag": "HD | ESPN",
+     "poster": "https://static.ppvservices.st/assets/thumb/12f8d62803b84855971f469382dfc5f3-thumbnail.jpg",
+     "blurhash": "LLDuk?_txCXfj@jbj[j[0NP2W=V|",
+     "colors": [
+      "#c8102e",
+      "#00934b"
+     ],
+     "uri_name": "cfb/2026-12-29/hou-ore",
+     "starts_at": 1798596000,
+     "ends_at": 1798610400,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/cfb/2026-12-29/hou-ore",
+     "substreams": [
+      {
+       "id": 1033767,
+       "name": "Houston Cougars at Oregon Ducks",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-29/hou-ore_540p",
+       "source_tag": "SD | ESPN",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-29/hou-ore_540p"
+      },
+      {
+       "id": 33768,
+       "name": "Houston Cougars at Oregon Ducks",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-29/hou-ore/skycast",
+       "source_tag": "HD | SkyCast",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-29/hou-ore/skycast"
+      },
+      {
+       "id": 1033768,
+       "name": "Houston Cougars at Oregon Ducks",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-29/hou-ore/skycast_540p",
+       "source_tag": "SD | SkyCast",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-29/hou-ore/skycast_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 33769,
+     "name": "Louisville Cardinals at Auburn Tigers",
+     "tag": "College Football",
+     "source_tag": "HD | ESPN",
+     "poster": "https://static.ppvservices.st/assets/thumb/957e4a4440b3ac6e49b2c07baf3d14f8-thumbnail.jpg",
+     "blurhash": "LDDjuK{1#T=yjajaj[bG0LtkS}9]",
+     "colors": [
+      "#c9001f",
+      "#002b5c"
+     ],
+     "uri_name": "cfb/2026-12-30/lou-aub",
+     "starts_at": 1798648200,
+     "ends_at": 1798662600,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/cfb/2026-12-30/lou-aub",
+     "substreams": [
+      {
+       "id": 1033769,
+       "name": "Louisville Cardinals at Auburn Tigers",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-30/lou-aub_540p",
+       "source_tag": "SD | ESPN",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-30/lou-aub_540p"
+      },
+      {
+       "id": 33770,
+       "name": "Louisville Cardinals at Auburn Tigers",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-30/lou-aub/skycast",
+       "source_tag": "HD | SkyCast",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-30/lou-aub/skycast"
+      },
+      {
+       "id": 1033770,
+       "name": "Louisville Cardinals at Auburn Tigers",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-30/lou-aub/skycast_540p",
+       "source_tag": "SD | SkyCast",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-30/lou-aub/skycast_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 33771,
+     "name": "Penn State Nittany Lions at Kentucky Wildcats",
+     "tag": "College Football",
+     "source_tag": "HD | ESPN",
+     "poster": "https://static.ppvservices.st/assets/thumb/7c0be9e7e723568483e0e3b07e438a53-thumbnail.jpg",
+     "blurhash": "L884x_4TR._3j]j[WBof00?ds.9F",
+     "colors": [
+      "#061440",
+      "#0033a0"
+     ],
+     "uri_name": "cfb/2026-12-30/psu-uk",
+     "starts_at": 1798660800,
+     "ends_at": 1798675200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "American Football",
+     "iframe": "https://streamer.st/embed/cfb/2026-12-30/psu-uk",
+     "substreams": [
+      {
+       "id": 1033771,
+       "name": "Penn State Nittany Lions at Kentucky Wildcats",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-30/psu-uk_540p",
+       "source_tag": "SD | ESPN",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-30/psu-uk_540p"
+      },
+      {
+       "id": 33772,
+       "name": "Penn State Nittany Lions at Kentucky Wildcats",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-30/psu-uk/skycast",
+       "source_tag": "HD | SkyCast",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-30/psu-uk/skycast"
+      },
+      {
+       "id": 1033772,
+       "name": "Penn State Nittany Lions at Kentucky Wildcats",
+       "tag": "College Football",
+       "uri_name": "cfb/2026-12-30/psu-uk/skycast_540p",
+       "source_tag": "SD | SkyCast",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cfb/2026-12-30/psu-uk/skycast_540p"
+      }
+     ],
+     "viewers": "0"
+    }
+   ]
+  },
+  {
+   "category": "Australian Football",
+   "id": 66,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 27406,
+     "name": "Fox Footy",
+     "tag": "24/7 channel",
+     "source_tag": "HD | Kayo",
+     "poster": "https://static.ppvservices.st/assets/thumb/514cf8272ec290889a5ce6fd299fb9c8-thumbnail.jpg",
+     "blurhash": "LNBozTj[0eafkCj]aefR0eay}[j[",
+     "colors": [
+      "#051c3e",
+      "#051d3f"
+     ],
+     "uri_name": "247-fox-footy",
+     "starts_at": -60,
+     "ends_at": 10740,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "Australian Football",
+     "iframe": "https://streamer.st/embed/247-fox-footy",
+     "substreams": [
+      {
+       "id": 1027406,
+       "name": "Fox Footy",
+       "tag": "24/7 channel",
+       "uri_name": "247-fox-footy_540p",
+       "source_tag": "SD | Kayo",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-fox-footy_540p"
+      }
+     ],
+     "viewers": "0"
+    }
+   ]
+  },
+  {
+   "category": "Basketball",
+   "id": 37,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 34156,
+     "name": "Georgetown Hoyas at UConn Huskies",
+     "tag": "College Basketball",
+     "source_tag": "HD | NBCSN",
+     "poster": "https://static.ppvservices.st/assets/thumb/82a88911c0d54803fe8782d7bd6622e3-thumbnail.jpg",
+     "blurhash": "L25#t[00IU~qRkofj[WB00~q%M00",
+     "colors": [
+      "#110e42",
+      "#0c2340"
+     ],
+     "uri_name": "cbb/2026-12-23/gtwn-conn",
+     "starts_at": 1798056000,
+     "ends_at": 1798066800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/cbb/2026-12-23/gtwn-conn",
+     "substreams": [
+      {
+       "id": 1034156,
+       "name": "Georgetown Hoyas at UConn Huskies",
+       "tag": "College Basketball",
+       "uri_name": "cbb/2026-12-23/gtwn-conn_540p",
+       "source_tag": "SD | NBCSN",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cbb/2026-12-23/gtwn-conn_540p"
+      }
+     ],
+     "viewers": "104"
+    },
+    {
+     "id": 34125,
+     "name": "Detroit Pistons vs. Atlanta Hawks",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/03f47c7316395517764ef6d0962efe73-thumbnail.jpg",
+     "blurhash": "L5FD#|0s*~.ms:WVjtkC00~BcXqZ",
+     "colors": [
+      "#1d428a",
+      "#c8102e"
+     ],
+     "uri_name": "nba/2026-12-23/det-atl",
+     "starts_at": 1798070400,
+     "ends_at": 1798081200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/det-atl",
+     "substreams": [
+      {
+       "id": 1034125,
+       "name": "Detroit Pistons vs. Atlanta Hawks",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/det-atl_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/det-atl_540p"
+      },
+      {
+       "id": 34126,
+       "name": "Detroit Pistons vs. Atlanta Hawks",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/det-atl/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/det-atl/away"
+      },
+      {
+       "id": 1034126,
+       "name": "Detroit Pistons vs. Atlanta Hawks",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/det-atl/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/det-atl/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34127,
+     "name": "Charlotte Hornets vs. Orlando Magic",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/8d1dd349b2a56c9bb167dbdb1f55feab-thumbnail.jpg",
+     "blurhash": "L55sg6YnSgR:s;s:fQWB00nWs,nP",
+     "colors": [
+      "#008ca8",
+      "#0150b5"
+     ],
+     "uri_name": "nba/2026-12-23/cha-orl",
+     "starts_at": 1798070400,
+     "ends_at": 1798081200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/cha-orl",
+     "substreams": [
+      {
+       "id": 1034127,
+       "name": "Charlotte Hornets vs. Orlando Magic",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/cha-orl_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/cha-orl_540p"
+      },
+      {
+       "id": 34128,
+       "name": "Charlotte Hornets vs. Orlando Magic",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/cha-orl/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/cha-orl/away"
+      },
+      {
+       "id": 1034128,
+       "name": "Charlotte Hornets vs. Orlando Magic",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/cha-orl/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/cha-orl/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34129,
+     "name": "Cleveland Cavaliers vs. Washington Wizards",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/445de354ef95b5d9afc0acc2a5085d88-thumbnail.jpg",
+     "blurhash": "L5Ffjw00rDUH$jNaWWso00.9b^:O",
+     "colors": [
+      "#860038",
+      "#e31837"
+     ],
+     "uri_name": "nba/2026-12-23/cle-wsh",
+     "starts_at": 1798070400,
+     "ends_at": 1798081200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/cle-wsh",
+     "substreams": [
+      {
+       "id": 1034129,
+       "name": "Cleveland Cavaliers vs. Washington Wizards",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/cle-wsh_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/cle-wsh_540p"
+      },
+      {
+       "id": 34130,
+       "name": "Cleveland Cavaliers vs. Washington Wizards",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/cle-wsh/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/cle-wsh/away"
+      },
+      {
+       "id": 1034130,
+       "name": "Cleveland Cavaliers vs. Washington Wizards",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/cle-wsh/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/cle-wsh/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34131,
+     "name": "Portland Trail Blazers vs. Boston Celtics",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/eab3e66802f1e6781c67197c869c883a-thumbnail.jpg",
+     "blurhash": "LQD8]|{4wIt7e.jZjtbH4.O=X9NH",
+     "colors": [
+      "#e03a3e",
+      "#008348"
+     ],
+     "uri_name": "nba/2026-12-23/por-bos",
+     "starts_at": 1798072200,
+     "ends_at": 1798083000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/por-bos",
+     "substreams": [
+      {
+       "id": 1034131,
+       "name": "Portland Trail Blazers vs. Boston Celtics",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/por-bos_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/por-bos_540p"
+      },
+      {
+       "id": 34132,
+       "name": "Portland Trail Blazers vs. Boston Celtics",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/por-bos/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/por-bos/away"
+      },
+      {
+       "id": 1034132,
+       "name": "Portland Trail Blazers vs. Boston Celtics",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/por-bos/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/por-bos/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34133,
+     "name": "San Antonio Spurs vs. Brooklyn Nets",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/11cfb7350f3f6a274f438487bd0703f0-thumbnail.jpg",
+     "blurhash": "L884i700IU~qofayayay00_3xu4n",
+     "colors": [
+      "#000000",
+      "#000000"
+     ],
+     "uri_name": "nba/2026-12-23/sa-bkn",
+     "starts_at": 1798072200,
+     "ends_at": 1798083000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/sa-bkn",
+     "substreams": [
+      {
+       "id": 1034133,
+       "name": "San Antonio Spurs vs. Brooklyn Nets",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/sa-bkn_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/sa-bkn_540p"
+      },
+      {
+       "id": 34134,
+       "name": "San Antonio Spurs vs. Brooklyn Nets",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/sa-bkn/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/sa-bkn/away"
+      },
+      {
+       "id": 1034134,
+       "name": "San Antonio Spurs vs. Brooklyn Nets",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/sa-bkn/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/sa-bkn/away_540p"
+      }
+     ],
+     "viewers": "1"
+    },
+    {
+     "id": 34135,
+     "name": "Chicago Bulls vs. Miami Heat",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/150dcb9ad7e48d6f99dbc00333dbe0cb-thumbnail.jpg",
+     "blurhash": "LDFVOK|LenSzozayj@j[0yJ*kWjG",
+     "colors": [
+      "#ce1141",
+      "#98002e"
+     ],
+     "uri_name": "nba/2026-12-23/chi-mia",
+     "starts_at": 1798072200,
+     "ends_at": 1798083000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/chi-mia",
+     "substreams": [
+      {
+       "id": 1034135,
+       "name": "Chicago Bulls vs. Miami Heat",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/chi-mia_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/chi-mia_540p"
+      },
+      {
+       "id": 34136,
+       "name": "Chicago Bulls vs. Miami Heat",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/chi-mia/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/chi-mia/away"
+      },
+      {
+       "id": 1034136,
+       "name": "Chicago Bulls vs. Miami Heat",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/chi-mia/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/chi-mia/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34137,
+     "name": "Utah Jazz vs. New York Knicks",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/21e715dfaabb711099c44535133f4321-thumbnail.jpg",
+     "blurhash": "L38:[E+.M{+Y%3WWRQM{00m%xuGI",
+     "colors": [
+      "#4e008e",
+      "#1d428a"
+     ],
+     "uri_name": "nba/2026-12-23/utah-ny",
+     "starts_at": 1798072200,
+     "ends_at": 1798083000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/utah-ny",
+     "substreams": [
+      {
+       "id": 1034137,
+       "name": "Utah Jazz vs. New York Knicks",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/utah-ny_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/utah-ny_540p"
+      },
+      {
+       "id": 34138,
+       "name": "Utah Jazz vs. New York Knicks",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/utah-ny/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/utah-ny/away"
+      },
+      {
+       "id": 1034138,
+       "name": "Utah Jazz vs. New York Knicks",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/utah-ny/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/utah-ny/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34139,
+     "name": "Houston Rockets vs. Philadelphia 76ers",
+     "tag": "NBA",
+     "source_tag": "HD | Prime Video",
+     "poster": "https://static.ppvservices.st/assets/thumb/72edee6c1c33d4d287d174174878e7a1-thumbnail.jpg",
+     "blurhash": "LKDQsN{Iw|ozR*s:ayWV0xO@WVNH",
+     "colors": [
+      "#ce0e2d",
+      "#1d428a"
+     ],
+     "uri_name": "nba/2026-12-23/hou-phi",
+     "starts_at": 1798072200,
+     "ends_at": 1798083000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/hou-phi",
+     "substreams": [
+      {
+       "id": 1034139,
+       "name": "Houston Rockets vs. Philadelphia 76ers",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/hou-phi_540p",
+       "source_tag": "SD | Prime Video",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/hou-phi_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34140,
+     "name": "Toronto Raptors vs. Memphis Grizzlies",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/488366d8594786109bf251f999c3552c-thumbnail.jpg",
+     "blurhash": "LWEd[3}9niIUj[j[fQf74-ELf+x[",
+     "colors": [
+      "#d91244",
+      "#5d76a9"
+     ],
+     "uri_name": "nba/2026-12-23/tor-mem",
+     "starts_at": 1798074000,
+     "ends_at": 1798084800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/tor-mem",
+     "substreams": [
+      {
+       "id": 1034140,
+       "name": "Toronto Raptors vs. Memphis Grizzlies",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/tor-mem_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/tor-mem_540p"
+      },
+      {
+       "id": 34141,
+       "name": "Toronto Raptors vs. Memphis Grizzlies",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/tor-mem/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/tor-mem/away"
+      },
+      {
+       "id": 1034141,
+       "name": "Toronto Raptors vs. Memphis Grizzlies",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/tor-mem/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/tor-mem/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34142,
+     "name": "Minnesota Timberwolves vs. Milwaukee Bucks",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/ea1c0a458d7d3c43ec078795eb5189d3-thumbnail.jpg",
+     "blurhash": "LG7B_%%jRnMxoej[fRay8wMwt6xu",
+     "colors": [
+      "#266092",
+      "#00471b"
+     ],
+     "uri_name": "nba/2026-12-23/min-mil",
+     "starts_at": 1798074000,
+     "ends_at": 1798084800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/min-mil",
+     "substreams": [
+      {
+       "id": 1034142,
+       "name": "Minnesota Timberwolves vs. Milwaukee Bucks",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/min-mil_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/min-mil_540p"
+      },
+      {
+       "id": 34143,
+       "name": "Minnesota Timberwolves vs. Milwaukee Bucks",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/min-mil/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/min-mil/away"
+      },
+      {
+       "id": 1034143,
+       "name": "Minnesota Timberwolves vs. Milwaukee Bucks",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/min-mil/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/min-mil/away_540p"
+      }
+     ],
+     "viewers": "1"
+    },
+    {
+     "id": 34144,
+     "name": "Oklahoma City Thunder vs. New Orleans Pelicans",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/30d7ad9bcf539899e66da0106add43a5-thumbnail.jpg",
+     "blurhash": "LL5POft:WZRjj[j[fQazI8ROods:",
+     "colors": [
+      "#007ac1",
+      "#0a2240"
+     ],
+     "uri_name": "nba/2026-12-23/okc-no",
+     "starts_at": 1798074000,
+     "ends_at": 1798084800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/okc-no",
+     "substreams": [
+      {
+       "id": 1034144,
+       "name": "Oklahoma City Thunder vs. New Orleans Pelicans",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/okc-no_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/okc-no_540p"
+      },
+      {
+       "id": 34145,
+       "name": "Oklahoma City Thunder vs. New Orleans Pelicans",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/okc-no/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/okc-no/away"
+      },
+      {
+       "id": 1034145,
+       "name": "Oklahoma City Thunder vs. New Orleans Pelicans",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/okc-no/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/okc-no/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34157,
+     "name": "St. John's Red Storm at Seton Hall Pirates",
+     "tag": "College Basketball",
+     "source_tag": "HD | FS1",
+     "poster": "https://static.ppvservices.st/assets/thumb/d50a84c66a758a6e8f81e6e93ed23eb4-thumbnail.jpg",
+     "blurhash": "LPDu4M{I$lS$j]j@f7j[0dKQS1f6",
+     "colors": [
+      "#d10000",
+      "#0857b1"
+     ],
+     "uri_name": "cbb/2026-12-23/sju-hall",
+     "starts_at": 1798074000,
+     "ends_at": 1798084800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/cbb/2026-12-23/sju-hall",
+     "substreams": [
+      {
+       "id": 1034157,
+       "name": "St. John's Red Storm at Seton Hall Pirates",
+       "tag": "College Basketball",
+       "uri_name": "cbb/2026-12-23/sju-hall_540p",
+       "source_tag": "SD | FS1",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cbb/2026-12-23/sju-hall_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34146,
+     "name": "Indiana Pacers vs. Phoenix Suns",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/d43dd75ae7c3ac2012b39a488742d0c1-thumbnail.jpg",
+     "blurhash": "L28WaY3@Dkdc-St3n%It00{B.7lR",
+     "colors": [
+      "#0c2340",
+      "#29127a"
+     ],
+     "uri_name": "nba/2026-12-23/ind-phx",
+     "starts_at": 1798077600,
+     "ends_at": 1798088400,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/ind-phx",
+     "substreams": [
+      {
+       "id": 1034146,
+       "name": "Indiana Pacers vs. Phoenix Suns",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/ind-phx_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/ind-phx_540p"
+      },
+      {
+       "id": 34147,
+       "name": "Indiana Pacers vs. Phoenix Suns",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/ind-phx/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/ind-phx/away"
+      },
+      {
+       "id": 1034147,
+       "name": "Indiana Pacers vs. Phoenix Suns",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/ind-phx/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/ind-phx/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34148,
+     "name": "Denver Nuggets vs. Los Angeles Lakers",
+     "tag": "NBA",
+     "source_tag": "HD | Prime Video",
+     "poster": "https://static.ppvservices.st/assets/thumb/6ff128dc73ca4ad510ddebd135492470-thumbnail.jpg",
+     "blurhash": "L39j1b5fMzXBs:s,j[R+00-tx@RQ",
+     "colors": [
+      "#0e2240",
+      "#552583"
+     ],
+     "uri_name": "nba/2026-12-23/den-lal",
+     "starts_at": 1798081200,
+     "ends_at": 1798092000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/den-lal",
+     "substreams": [
+      {
+       "id": 1034148,
+       "name": "Denver Nuggets vs. Los Angeles Lakers",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/den-lal_540p",
+       "source_tag": "SD | Prime Video",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/den-lal_540p"
+      },
+      {
+       "id": 34149,
+       "name": "Denver Nuggets vs. Los Angeles Lakers",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/den-lal/home",
+       "source_tag": "HD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/den-lal/home"
+      },
+      {
+       "id": 1034149,
+       "name": "Denver Nuggets vs. Los Angeles Lakers",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/den-lal/home_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/den-lal/home_540p"
+      }
+     ],
+     "viewers": "1"
+    },
+    {
+     "id": 34150,
+     "name": "Dallas Mavericks vs. Sacramento Kings",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/a3a1455d062413c7b2ba24823f283f09-thumbnail.jpg",
+     "blurhash": "L497r83Fsm~XajX5j[ah00=ybb9E",
+     "colors": [
+      "#0064b1",
+      "#5a2d81"
+     ],
+     "uri_name": "nba/2026-12-23/dal-sac",
+     "starts_at": 1798081200,
+     "ends_at": 1798092000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/dal-sac",
+     "substreams": [
+      {
+       "id": 1034150,
+       "name": "Dallas Mavericks vs. Sacramento Kings",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/dal-sac_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/dal-sac_540p"
+      },
+      {
+       "id": 34151,
+       "name": "Dallas Mavericks vs. Sacramento Kings",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/dal-sac/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/dal-sac/away"
+      },
+      {
+       "id": 1034151,
+       "name": "Dallas Mavericks vs. Sacramento Kings",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/dal-sac/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/dal-sac/away_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34152,
+     "name": "Golden State Warriors vs. LA Clippers",
+     "tag": "NBA",
+     "source_tag": "HD | Home",
+     "poster": "https://static.ppvservices.st/assets/thumb/c6462fe3cdc4e3d5042c9d848f261423-thumbnail.jpg",
+     "blurhash": "LQEU_T}j$y%2a}azjtj@4.XTS5Ip",
+     "colors": [
+      "#fdb927",
+      "#12173f"
+     ],
+     "uri_name": "nba/2026-12-23/gs-lac",
+     "starts_at": 1798083000,
+     "ends_at": 1798093800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nba/2026-12-23/gs-lac",
+     "substreams": [
+      {
+       "id": 1034152,
+       "name": "Golden State Warriors vs. LA Clippers",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/gs-lac_540p",
+       "source_tag": "SD | Home",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/gs-lac_540p"
+      },
+      {
+       "id": 34153,
+       "name": "Golden State Warriors vs. LA Clippers",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/gs-lac/away",
+       "source_tag": "HD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/gs-lac/away"
+      },
+      {
+       "id": 1034153,
+       "name": "Golden State Warriors vs. LA Clippers",
+       "tag": "NBA",
+       "uri_name": "nba/2026-12-23/gs-lac/away_540p",
+       "source_tag": "SD | Away",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nba/2026-12-23/gs-lac/away_540p"
+      }
+     ],
+     "viewers": "1"
+    },
+    {
+     "id": 34161,
+     "name": "Adelaide 36ers vs. Perth Wildcats",
+     "tag": "NBL",
+     "source_tag": "HD | ESPN",
+     "poster": "https://static.ppvservices.st/assets/thumb/3acd432d7a6819c5ce4ea3af02c557d8-thumbnail.jpg",
+     "blurhash": "L3IdRe7|:Q{fOrKOf6wJ00:+CQB.",
+     "colors": [
+      "#ed302e",
+      "#ec1c23"
+     ],
+     "uri_name": "nbl/2026-12-24/adl-per",
+     "starts_at": 1798099200,
+     "ends_at": 1798110000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Basketball",
+     "iframe": "https://streamer.st/embed/nbl/2026-12-24/adl-per",
+     "substreams": [
+      {
+       "id": 1034161,
+       "name": "Adelaide 36ers vs. Perth Wildcats",
+       "tag": "NBL",
+       "uri_name": "nbl/2026-12-24/adl-per_540p",
+       "source_tag": "SD | ESPN",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nbl/2026-12-24/adl-per_540p"
+      }
+     ],
+     "viewers": "0"
+    }
+   ]
+  },
+  {
+   "category": "Cricket",
+   "id": 47,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 27493,
+     "name": "Willow",
+     "tag": "24/7 channel",
+     "source_tag": "HD | Willow",
+     "poster": "https://static.ppvservices.st/assets/thumb/2e3cba2a94ae6af4b958675e73fe91e9-thumbnail.jpg",
+     "blurhash": "L67CskcJ00f4-=f}O;f#00j2~qf*",
+     "colors": [
+      "#126347",
+      "#124378"
+     ],
+     "uri_name": "247-willow",
+     "starts_at": -3600,
+     "ends_at": 10800,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "Cricket",
+     "iframe": "https://streamer.st/embed/247-willow",
+     "substreams": [
+      {
+       "id": 1027493,
+       "name": "Willow",
+       "tag": "24/7 channel",
+       "uri_name": "247-willow_540p",
+       "source_tag": "SD | Willow",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-willow_540p"
+      },
+      {
+       "id": 27494,
+       "name": "Willow",
+       "tag": "24/7 channel",
+       "uri_name": "247-willow-2",
+       "source_tag": "HD | Willow 2",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-willow-2"
+      },
+      {
+       "id": 1027494,
+       "name": "Willow",
+       "tag": "24/7 channel",
+       "uri_name": "247-willow-2_540p",
+       "source_tag": "SD | Willow 2",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-willow-2_540p"
+      },
+      {
+       "id": 27495,
+       "name": "Willow",
+       "tag": "24/7 channel",
+       "uri_name": "247-willow-sports",
+       "source_tag": "HD | Willow Sports",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-willow-sports"
+      },
+      {
+       "id": 1027495,
+       "name": "Willow",
+       "tag": "24/7 channel",
+       "uri_name": "247-willow-sports_540p",
+       "source_tag": "SD | Willow Sports",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-willow-sports_540p"
+      }
+     ],
+     "viewers": "6"
+    },
+    {
+     "id": 27496,
+     "name": "Fox Cricket",
+     "tag": "24/7 channel",
+     "source_tag": "HD | Kayo",
+     "poster": "https://static.ppvservices.st/assets/thumb/5dfe2fc8e56d59add47afb0f6e996e55-thumbnail.jpg",
+     "blurhash": "L5Bpw+~qRn4TV@xvWVaf00t7aebb",
+     "colors": [
+      "#061c41",
+      "#051d3f"
+     ],
+     "uri_name": "247-fox-cricket",
+     "starts_at": -3600,
+     "ends_at": 10800,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "Cricket",
+     "iframe": "https://streamer.st/embed/247-fox-cricket",
+     "substreams": [
+      {
+       "id": 1027496,
+       "name": "Fox Cricket",
+       "tag": "24/7 channel",
+       "uri_name": "247-fox-cricket_540p",
+       "source_tag": "SD | Kayo",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-fox-cricket_540p"
+      }
+     ],
+     "viewers": "6"
+    }
+   ]
+  },
+  {
+   "category": "Darts",
+   "id": 32,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 34165,
+     "name": "2026/27 World Championships | Day 13 - Evening Session",
+     "tag": "Darts",
+     "source_tag": "HD | PDC TV",
+     "poster": "https://static.ppvservices.st/assets/thumb/dc9cc6790faa637e3154fab50f74fa8f-thumbnail.jpg",
+     "blurhash": "LHKL1.~WoB4zMH^Y%fN3nd$uovt9",
+     "colors": [
+      "#184a2d",
+      "#feef00"
+     ],
+     "uri_name": "darts/2026-12-23/world-championships-day-13-evening-session",
+     "starts_at": 1798052400,
+     "ends_at": 1798070400,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Darts",
+     "iframe": "https://streamer.st/embed/darts/2026-12-23/world-championships-day-13-evening-session",
+     "substreams": [
+      {
+       "id": 1034165,
+       "name": "2026/27 World Championships | Day 13 - Evening Session",
+       "tag": "Darts",
+       "uri_name": "darts/2026-12-23/world-championships-day-13-evening-session_540p",
+       "source_tag": "SD | PDC TV",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/darts/2026-12-23/world-championships-day-13-evening-session_540p"
+      }
+     ],
+     "viewers": "1668"
+    },
+    {
+     "id": 34168,
+     "name": "2026/27 World Championships | Day 14 - Morning Session",
+     "tag": "Darts",
+     "source_tag": "HD | PDC TV",
+     "poster": "https://static.ppvservices.st/assets/thumb/dc9cc6790faa637e3154fab50f74fa8f-thumbnail.jpg",
+     "blurhash": "LHKL1.~WoB4zMH^Y%fN3nd$uovt9",
+     "colors": [
+      "#184a2d",
+      "#feef00"
+     ],
+     "uri_name": "darts/2026-12-27/world-championships-day-14-morning-session",
+     "starts_at": 1798374600,
+     "ends_at": 1798392600,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Darts",
+     "iframe": "https://streamer.st/embed/darts/2026-12-27/world-championships-day-14-morning-session",
+     "substreams": [
+      {
+       "id": 1034168,
+       "name": "2026/27 World Championships | Day 14 - Morning Session",
+       "tag": "Darts",
+       "uri_name": "darts/2026-12-27/world-championships-day-14-morning-session_540p",
+       "source_tag": "SD | PDC TV",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/darts/2026-12-27/world-championships-day-14-morning-session_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34169,
+     "name": "2026/27 World Championships | Day 14 - Evening Session",
+     "tag": "Darts",
+     "source_tag": "HD | PDC TV",
+     "poster": "https://static.ppvservices.st/assets/thumb/dc9cc6790faa637e3154fab50f74fa8f-thumbnail.jpg",
+     "blurhash": "LHKL1.~WoB4zMH^Y%fN3nd$uovt9",
+     "colors": [
+      "#184a2d",
+      "#feef00"
+     ],
+     "uri_name": "darts/2026-12-27/world-championships-day-14-evening-session",
+     "starts_at": 1798398000,
+     "ends_at": 1798416000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Darts",
+     "iframe": "https://streamer.st/embed/darts/2026-12-27/world-championships-day-14-evening-session",
+     "substreams": [
+      {
+       "id": 1034169,
+       "name": "2026/27 World Championships | Day 14 - Evening Session",
+       "tag": "Darts",
+       "uri_name": "darts/2026-12-27/world-championships-day-14-evening-session_540p",
+       "source_tag": "SD | PDC TV",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/darts/2026-12-27/world-championships-day-14-evening-session_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34170,
+     "name": "2026/27 World Championships | Day 15 - Morning Session",
+     "tag": "Darts",
+     "source_tag": "HD | PDC TV",
+     "poster": "https://static.ppvservices.st/assets/thumb/dc9cc6790faa637e3154fab50f74fa8f-thumbnail.jpg",
+     "blurhash": "LHKL1.~WoB4zMH^Y%fN3nd$uovt9",
+     "colors": [
+      "#184a2d",
+      "#feef00"
+     ],
+     "uri_name": "darts/2026-12-28/world-championships-day-15-morning-session",
+     "starts_at": 1798461000,
+     "ends_at": 1798479000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Darts",
+     "iframe": "https://streamer.st/embed/darts/2026-12-28/world-championships-day-15-morning-session",
+     "substreams": [
+      {
+       "id": 1034170,
+       "name": "2026/27 World Championships | Day 15 - Morning Session",
+       "tag": "Darts",
+       "uri_name": "darts/2026-12-28/world-championships-day-15-morning-session_540p",
+       "source_tag": "SD | PDC TV",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/darts/2026-12-28/world-championships-day-15-morning-session_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34171,
+     "name": "2026/27 World Championships | Day 15 - Evening Session",
+     "tag": "Darts",
+     "source_tag": "HD | PDC TV",
+     "poster": "https://static.ppvservices.st/assets/thumb/dc9cc6790faa637e3154fab50f74fa8f-thumbnail.jpg",
+     "blurhash": "LHKL1.~WoB4zMH^Y%fN3nd$uovt9",
+     "colors": [
+      "#184a2d",
+      "#feef00"
+     ],
+     "uri_name": "darts/2026-12-28/world-championships-day-15-evening-session",
+     "starts_at": 1798484400,
+     "ends_at": 1798502400,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Darts",
+     "iframe": "https://streamer.st/embed/darts/2026-12-28/world-championships-day-15-evening-session",
+     "substreams": [
+      {
+       "id": 1034171,
+       "name": "2026/27 World Championships | Day 15 - Evening Session",
+       "tag": "Darts",
+       "uri_name": "darts/2026-12-28/world-championships-day-15-evening-session_540p",
+       "source_tag": "SD | PDC TV",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/darts/2026-12-28/world-championships-day-15-evening-session_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34172,
+     "name": "2026/27 World Championships | Day 16 - Morning Session",
+     "tag": "Darts",
+     "source_tag": "HD | PDC TV",
+     "poster": "https://static.ppvservices.st/assets/thumb/dc9cc6790faa637e3154fab50f74fa8f-thumbnail.jpg",
+     "blurhash": "LHKL1.~WoB4zMH^Y%fN3nd$uovt9",
+     "colors": [
+      "#184a2d",
+      "#feef00"
+     ],
+     "uri_name": "darts/2026-12-29/world-championships-day-16-morning-session",
+     "starts_at": 1798547400,
+     "ends_at": 1798565400,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Darts",
+     "iframe": "https://streamer.st/embed/darts/2026-12-29/world-championships-day-16-morning-session",
+     "substreams": [
+      {
+       "id": 1034172,
+       "name": "2026/27 World Championships | Day 16 - Morning Session",
+       "tag": "Darts",
+       "uri_name": "darts/2026-12-29/world-championships-day-16-morning-session_540p",
+       "source_tag": "SD | PDC TV",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/darts/2026-12-29/world-championships-day-16-morning-session_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34173,
+     "name": "2026/27 World Championships | Day 16 - Evening Session",
+     "tag": "Darts",
+     "source_tag": "HD | PDC TV",
+     "poster": "https://static.ppvservices.st/assets/thumb/dc9cc6790faa637e3154fab50f74fa8f-thumbnail.jpg",
+     "blurhash": "LHKL1.~WoB4zMH^Y%fN3nd$uovt9",
+     "colors": [
+      "#184a2d",
+      "#feef00"
+     ],
+     "uri_name": "darts/2026-12-29/world-championships-day-16-evening-session",
+     "starts_at": 1798570800,
+     "ends_at": 1798588800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Darts",
+     "iframe": "https://streamer.st/embed/darts/2026-12-29/world-championships-day-16-evening-session",
+     "substreams": [
+      {
+       "id": 1034173,
+       "name": "2026/27 World Championships | Day 16 - Evening Session",
+       "tag": "Darts",
+       "uri_name": "darts/2026-12-29/world-championships-day-16-evening-session_540p",
+       "source_tag": "SD | PDC TV",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/darts/2026-12-29/world-championships-day-16-evening-session_540p"
+      }
+     ],
+     "viewers": "0"
+    }
+   ]
+  },
+  {
+   "category": "Football",
+   "id": 34,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 34094,
+     "name": "Aston Villa vs. Leeds United",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/655bcff8c5e4c38dc53cb62635cc1373-thumbnail.jpg",
+     "blurhash": "L59t1M}5RQR3xZt6ayRl00IVxupK",
+     "colors": [
+      "#670e36",
+      "#1d428a"
+     ],
+     "uri_name": "pl/2026-12-26/avl-lee",
+     "starts_at": 1798288200,
+     "ends_at": 1798297200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-26/avl-lee",
+     "substreams": [
+      {
+       "id": 1034094,
+       "name": "Aston Villa vs. Leeds United",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-26/avl-lee_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-26/avl-lee_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34095,
+     "name": "Everton vs. Sunderland",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/2b09accff6a13b590562debaef956f3c-thumbnail.jpg",
+     "blurhash": "LFDQc~2z+zw?jbbHf7ay0v;]S}nn",
+     "colors": [
+      "#003399",
+      "#eb172b"
+     ],
+     "uri_name": "pl/2026-12-26/eve-sun",
+     "starts_at": 1798297200,
+     "ends_at": 1798306200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-26/eve-sun",
+     "substreams": [
+      {
+       "id": 1034095,
+       "name": "Everton vs. Sunderland",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-26/eve-sun_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-26/eve-sun_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34096,
+     "name": "Fulham vs. Brighton & Hove Albion",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/509f935b3f45dbe772b323724a07cf60-thumbnail.jpg",
+     "blurhash": "L49k8ml:IWPDt7s-ayR,00py%KrV",
+     "colors": [
+      "#0033a0",
+      "#0057b7"
+     ],
+     "uri_name": "pl/2026-12-26/ful-bha",
+     "starts_at": 1798297200,
+     "ends_at": 1798306200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-26/ful-bha",
+     "substreams": [
+      {
+       "id": 1034096,
+       "name": "Fulham vs. Brighton & Hove Albion",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-26/ful-bha_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-26/ful-bha_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34097,
+     "name": "Ipswich Town vs. Brentford",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/672e16a2d683ec93aeda769d6651b384-thumbnail.jpg",
+     "blurhash": "LFEwe73G#rt6s:oLfQWV00;_Syrr",
+     "colors": [
+      "#0e63ad",
+      "#ef0107"
+     ],
+     "uri_name": "pl/2026-12-26/ips-bre",
+     "starts_at": 1798297200,
+     "ends_at": 1798306200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-26/ips-bre",
+     "substreams": [
+      {
+       "id": 1034097,
+       "name": "Ipswich Town vs. Brentford",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-26/ips-bre_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-26/ips-bre_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34098,
+     "name": "Tottenham Hotspur vs. AFC Bournemouth",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/f01e4566384babe0f774482ff81b366c-thumbnail.jpg",
+     "blurhash": "L7C#Jh1Q+I%2ayj[bHWB00}WXmn4",
+     "colors": [
+      "#132257",
+      "#da291c"
+     ],
+     "uri_name": "pl/2026-12-26/tot-bou",
+     "starts_at": 1798297200,
+     "ends_at": 1798306200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-26/tot-bou",
+     "substreams": [
+      {
+       "id": 1034098,
+       "name": "Tottenham Hotspur vs. AFC Bournemouth",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-26/tot-bou_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-26/tot-bou_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34163,
+     "name": "Wolverhampton Wanderers vs. Swansea City",
+     "tag": "EFL Championship",
+     "source_tag": "HD | Sky Sports",
+     "poster": "https://static.ppvservices.st/assets/thumb/4abe12af87aa5f4b2985a6d6194888ac-thumbnail.jpg",
+     "blurhash": "LEKm%tHXs@%Nofaxj[j[00%%S1M|",
+     "colors": [
+      "#fcb913",
+      "#ffffff"
+     ],
+     "uri_name": "efl-championship/2026-12-26/wol-swa",
+     "starts_at": 1798297200,
+     "ends_at": 1798306200,
+     "always_live": 0,
+     "locale": "en-gb",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/efl-championship/2026-12-26/wol-swa",
+     "substreams": [
+      {
+       "id": 1034163,
+       "name": "Wolverhampton Wanderers vs. Swansea City",
+       "tag": "EFL Championship",
+       "uri_name": "efl-championship/2026-12-26/wol-swa_540p",
+       "source_tag": "SD | Sky Sports",
+       "locale": "en-gb",
+       "iframe": "https://streamer.st/embed/efl-championship/2026-12-26/wol-swa_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34164,
+     "name": "Lincoln City vs. West Bromwich Albion",
+     "tag": "EFL Championship",
+     "source_tag": "HD | Sky Sports",
+     "poster": "https://static.ppvservices.st/assets/thumb/9e4e633734623117495f15bdc733b330-thumbnail.jpg",
+     "blurhash": "LNDao;{en4Xms:aya|j[0eKPtRV@",
+     "colors": [
+      "#c8142f",
+      "#091452"
+     ],
+     "uri_name": "efl-championship/2026-12-26/lcn-wba",
+     "starts_at": 1798297200,
+     "ends_at": 1798306200,
+     "always_live": 0,
+     "locale": "en-gb",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/efl-championship/2026-12-26/lcn-wba",
+     "substreams": [
+      {
+       "id": 1034164,
+       "name": "Lincoln City vs. West Bromwich Albion",
+       "tag": "EFL Championship",
+       "uri_name": "efl-championship/2026-12-26/lcn-wba_540p",
+       "source_tag": "SD | Sky Sports",
+       "locale": "en-gb",
+       "iframe": "https://streamer.st/embed/efl-championship/2026-12-26/lcn-wba_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34099,
+     "name": "Hull City vs. Liverpool",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/7531b652158f7be30ebd27cc153a97fd-thumbnail.jpg",
+     "blurhash": "LBIVSa~ct0xcofayfQj?02RXX9M{",
+     "colors": [
+      "#f5a11e",
+      "#c8102e"
+     ],
+     "uri_name": "pl/2026-12-26/hul-liv",
+     "starts_at": 1798306200,
+     "ends_at": 1798315200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-26/hul-liv",
+     "substreams": [
+      {
+       "id": 1034099,
+       "name": "Hull City vs. Liverpool",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-26/hul-liv_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-26/hul-liv_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34100,
+     "name": "Newcastle United vs. Manchester City",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/5b6b193c22e5a5f422d5c6d64354f46d-thumbnail.jpg",
+     "blurhash": "L79kdc00Sz^+jFaLaykC00_NxY9t",
+     "colors": [
+      "#0033a0",
+      "#6cabdd"
+     ],
+     "uri_name": "pl/2026-12-26/new-mci",
+     "starts_at": 1798315200,
+     "ends_at": 1798324200,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-26/new-mci",
+     "substreams": [
+      {
+       "id": 1034100,
+       "name": "Newcastle United vs. Manchester City",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-26/new-mci_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-26/new-mci_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34101,
+     "name": "Coventry City vs. Chelsea",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/cf3efa7819ff3670993583d48f8fce94-thumbnail.jpg",
+     "blurhash": "LCAUUM*JX9tSoMayf6j[00nis,Mw",
+     "colors": [
+      "#6bb1e0",
+      "#034694"
+     ],
+     "uri_name": "pl/2026-12-27/cov-che",
+     "starts_at": 1798380000,
+     "ends_at": 1798389000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-27/cov-che",
+     "substreams": [
+      {
+       "id": 1034101,
+       "name": "Coventry City vs. Chelsea",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-27/cov-che_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-27/cov-che_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34102,
+     "name": "Manchester United vs. Nottingham Forest",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/ea7b05a8e10da5423eb028f21ae11881-thumbnail.jpg",
+     "blurhash": "L3IwvYJvq]T4v~kWayaK00WKTxwE",
+     "colors": [
+      "#da020e",
+      "#e30613"
+     ],
+     "uri_name": "pl/2026-12-27/mun-nfo",
+     "starts_at": 1798389000,
+     "ends_at": 1798398000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-27/mun-nfo",
+     "substreams": [
+      {
+       "id": 1034102,
+       "name": "Manchester United vs. Nottingham Forest",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-27/mun-nfo_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-27/mun-nfo_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34103,
+     "name": "Crystal Palace vs. Arsenal",
+     "tag": "Premier League",
+     "source_tag": "HD | Premier League",
+     "poster": "https://static.ppvservices.st/assets/thumb/69813345d31496ef7db3b55725a46446-thumbnail.jpg",
+     "blurhash": "LCEJ_c3G+#$2bIR*a|of0J[nS}n+",
+     "colors": [
+      "#1b458f",
+      "#ef0107"
+     ],
+     "uri_name": "pl/2026-12-27/cry-ars",
+     "starts_at": 1798398000,
+     "ends_at": 1798407000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Football",
+     "iframe": "https://streamer.st/embed/pl/2026-12-27/cry-ars",
+     "substreams": [
+      {
+       "id": 1034103,
+       "name": "Crystal Palace vs. Arsenal",
+       "tag": "Premier League",
+       "uri_name": "pl/2026-12-27/cry-ars_540p",
+       "source_tag": "SD | Premier League",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/pl/2026-12-27/cry-ars_540p"
+      }
+     ],
+     "viewers": "0"
+    }
+   ]
+  },
+  {
+   "category": "Ice Hockey",
+   "id": 39,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 29780,
+     "name": "NHL Network",
+     "tag": "24/7 channel",
+     "source_tag": "HD | NHL Network",
+     "poster": "https://static.ppvservices.st/assets/thumb/4a70bb8cf331b8ab0299fd836b56e2ed-thumbnail.jpg",
+     "blurhash": "L99jy8t700Rj?bofRjWB00ay~qof",
+     "colors": [
+      "#414141",
+      "#1a1a1a"
+     ],
+     "uri_name": "nhl-network-29780",
+     "starts_at": 0,
+     "ends_at": 14400,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "Ice Hockey",
+     "iframe": "https://streamer.st/embed/nhl-network-29780",
+     "substreams": [
+      {
+       "id": 1029780,
+       "name": "NHL Network",
+       "tag": "24/7 channel",
+       "uri_name": "nhl-network-29780_540p",
+       "source_tag": "SD | NHL Network",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/nhl-network-29780_540p"
+      }
+     ],
+     "viewers": "4"
+    }
+   ]
+  },
+  {
+   "category": "Miscellaneous",
+   "id": 44,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 33049,
+     "name": "Kill Tony LIVE New Year's Eve 2026",
+     "tag": "PPV",
+     "source_tag": "HD | PPV",
+     "poster": "https://static.ppvservices.st/assets/thumb/b34215465588fabefc5ed64051b4f8fc-thumbnail.jpg",
+     "blurhash": "L8IEqrhf00ui~WenIUoz00c@^+U^",
+     "colors": [
+      "#6c6c6c",
+      "#6b6b6b"
+     ],
+     "uri_name": "kill-tony-live-new-years-eve-2026-33049",
+     "starts_at": 1798758000,
+     "ends_at": 1798779600,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Miscellaneous",
+     "iframe": "https://streamer.st/embed/kill-tony-live-new-years-eve-2026-33049",
+     "substreams": [
+      {
+       "id": 1033049,
+       "name": "Kill Tony LIVE New Year's Eve 2026",
+       "tag": "PPV",
+       "uri_name": "kill-tony-live-new-years-eve-2026-33049_540p",
+       "source_tag": "SD | PPV",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/kill-tony-live-new-years-eve-2026-33049_540p"
+      }
+     ],
+     "viewers": "0"
+    }
+   ]
+  },
+  {
+   "category": "Rugby",
+   "id": 42,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 27405,
+     "name": "Fox League",
+     "tag": "24/7 channel",
+     "source_tag": "HD | Kayo",
+     "poster": "https://static.ppvservices.st/assets/thumb/5ec4933f4ae6363e151dfe5c75ad24e3-thumbnail.jpg",
+     "blurhash": "LD4|JQfkDGfQahj]k9j]HkfQ*7f6",
+     "colors": [
+      "#051c3e",
+      "#051d3f"
+     ],
+     "uri_name": "247-fox-league",
+     "starts_at": -60,
+     "ends_at": 10740,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "Rugby",
+     "iframe": "https://streamer.st/embed/247-fox-league",
+     "substreams": [
+      {
+       "id": 1027405,
+       "name": "Fox League",
+       "tag": "24/7 channel",
+       "uri_name": "247-fox-league_540p",
+       "source_tag": "SD | Kayo",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-fox-league_540p"
+      }
+     ],
+     "viewers": "0"
+    }
+   ]
+  },
+  {
+   "category": "Tennis",
+   "id": 63,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 17779,
+     "name": "Tennis Channel",
+     "tag": "24/7 channel",
+     "source_tag": "HD | Tennis Channel",
+     "poster": "https://static.ppvservices.st/assets/thumb/cdab425a6142f35617238cfe7a753d18-thumbnail.jpg",
+     "blurhash": "LC9c:df%00j[t7fQR%a{00ay~Xj[",
+     "colors": [
+      "#118411",
+      "#118411"
+     ],
+     "uri_name": "tennis-channel",
+     "starts_at": 60,
+     "ends_at": 10860,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "Tennis",
+     "iframe": "https://streamer.st/embed/tennis-channel",
+     "substreams": [
+      {
+       "id": 1017779,
+       "name": "Tennis Channel",
+       "tag": "24/7 channel",
+       "uri_name": "tennis-channel_540p",
+       "source_tag": "SD | Tennis Channel",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/tennis-channel_540p"
+      }
+     ],
+     "viewers": "5"
+    }
+   ]
+  },
+  {
+   "category": "Wrestling",
+   "id": 38,
+   "always_live": false,
+   "streams": [
+    {
+     "id": 34105,
+     "name": "AEW Wednesday Night Dynamite",
+     "tag": "Wrestling",
+     "source_tag": "HD | TBS",
+     "poster": "https://static.ppvservices.st/assets/thumb/b406ff9100d91b9210600260350246ff-thumbnail.jpg",
+     "blurhash": "LHExeyNWV6M|$dbtRir?ZtWZ~Bwg",
+     "colors": [
+      "#152441",
+      "#9c4ec5"
+     ],
+     "uri_name": "aew/2026-12-23",
+     "starts_at": 1798074000,
+     "ends_at": 1798084800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Wrestling",
+     "iframe": "https://streamer.st/embed/aew/2026-12-23",
+     "substreams": [
+      {
+       "id": 1034105,
+       "name": "AEW Wednesday Night Dynamite",
+       "tag": "Wrestling",
+       "uri_name": "aew/2026-12-23_540p",
+       "source_tag": "SD | TBS",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/aew/2026-12-23_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34106,
+     "name": "TNA Impact",
+     "tag": "Wrestling",
+     "source_tag": "HD | AMC",
+     "poster": "https://static.ppvservices.st/assets/thumb/78f581ee61589a76f6bcdeb095f95c12-thumbnail.jpg",
+     "blurhash": "L6GFdr].0|t700EfGZR*3;J-{gt6",
+     "colors": [
+      "#030303",
+      "#050505"
+     ],
+     "uri_name": "tna/2026-12-24",
+     "starts_at": 1798164000,
+     "ends_at": 1798174800,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Wrestling",
+     "iframe": "https://streamer.st/embed/tna/2026-12-24",
+     "substreams": [
+      {
+       "id": 1034106,
+       "name": "TNA Impact",
+       "tag": "Wrestling",
+       "uri_name": "tna/2026-12-24_540p",
+       "source_tag": "SD | AMC",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/tna/2026-12-24_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34107,
+     "name": "WWE Friday Night Smackdown",
+     "tag": "Wrestling",
+     "source_tag": "HD | USA",
+     "poster": "https://static.ppvservices.st/assets/thumb/ec7810b68fc39115ce3510bcf9687a63-thumbnail.jpg",
+     "blurhash": "LF4ezej]M?s{kFkDf2fKIUWGxsfT",
+     "colors": [
+      "#001b65",
+      "#0001b4"
+     ],
+     "uri_name": "wwe/2026-12-25",
+     "starts_at": 1798246800,
+     "ends_at": 1798257600,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Wrestling",
+     "iframe": "https://streamer.st/embed/wwe/2026-12-25",
+     "substreams": [
+      {
+       "id": 1034107,
+       "name": "WWE Friday Night Smackdown",
+       "tag": "Wrestling",
+       "uri_name": "wwe/2026-12-25_540p",
+       "source_tag": "SD | USA",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/wwe/2026-12-25_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 34108,
+     "name": "AEW Saturday Night Collision",
+     "tag": "Wrestling",
+     "source_tag": "HD | TNT",
+     "poster": "https://static.ppvservices.st/assets/thumb/6e29b1bb679dd5133c85bbaadc2c4b13-thumbnail.jpg",
+     "blurhash": "LDDk_9Na01of}mNwNMbF0TS#^cae",
+     "colors": [
+      "#210e10",
+      "#160c0a"
+     ],
+     "uri_name": "aew/2026-12-26",
+     "starts_at": 1798333200,
+     "ends_at": 1798344000,
+     "always_live": 0,
+     "locale": "en",
+     "category_name": "Wrestling",
+     "iframe": "https://streamer.st/embed/aew/2026-12-26",
+     "substreams": [
+      {
+       "id": 1034108,
+       "name": "AEW Saturday Night Collision",
+       "tag": "Wrestling",
+       "uri_name": "aew/2026-12-26_540p",
+       "source_tag": "SD | TNT",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/aew/2026-12-26_540p"
+      }
+     ],
+     "viewers": "0"
+    }
+   ]
+  },
+  {
+   "category": "24/7 Streams",
+   "id": 14,
+   "always_live": true,
+   "streams": [
+    {
+     "id": 5112,
+     "name": "24/7 South Park",
+     "tag": "24/7 channel",
+     "source_tag": "HD | 24/7 channel",
+     "poster": "https://thumbs.poocloud.in/southpark/preview.jpg",
+     "blurhash": "",
+     "colors": [
+      "#349150",
+      "#510080"
+     ],
+     "uri_name": "247-south-park",
+     "starts_at": 0,
+     "ends_at": 0,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "24/7 Streams",
+     "iframe": "https://streamer.st/embed/247-south-park",
+     "substreams": [
+      {
+       "id": 1005112,
+       "name": "24/7 South Park",
+       "tag": "24/7 channel",
+       "uri_name": "247-south-park_540p",
+       "source_tag": "SD | 24/7 channel",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-south-park_540p"
+      }
+     ],
+     "viewers": "7"
+    },
+    {
+     "id": 3663,
+     "name": "24/7 COWS",
+     "tag": "24/7 channel",
+     "source_tag": "HD | 24/7 channel",
+     "poster": "https://static.ppvservices.st/assets/thumb/213d77252211e1926309f43b38263a4f-thumbnail.jpg",
+     "blurhash": "LLHBJBIU.SIV~WD%.7n#%#nOoJi{",
+     "colors": [
+      "#8c797d",
+      "#746353"
+     ],
+     "uri_name": "247-cows",
+     "starts_at": 1737176400,
+     "ends_at": 1740772800,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "24/7 Streams",
+     "iframe": "https://streamer.st/embed/247-cows",
+     "substreams": [
+      {
+       "id": 1003663,
+       "name": "24/7 COWS",
+       "tag": "24/7 channel",
+       "uri_name": "247-cows_540p",
+       "source_tag": "SD | 24/7 channel",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-cows_540p"
+      }
+     ],
+     "viewers": "0"
+    },
+    {
+     "id": 8008,
+     "name": "24/7 Family Guy",
+     "tag": "24/7 channel",
+     "source_tag": "HD | 24/7 channel",
+     "poster": "https://thumbs.poocloud.in/familyguy/preview.jpg",
+     "blurhash": "",
+     "colors": [
+      "#349150",
+      "#510080"
+     ],
+     "uri_name": "247-family-guy",
+     "starts_at": 1737187200,
+     "ends_at": 1737190800,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "24/7 Streams",
+     "iframe": "https://streamer.st/embed/247-family-guy",
+     "substreams": [
+      {
+       "id": 1008008,
+       "name": "24/7 Family Guy",
+       "tag": "24/7 channel",
+       "uri_name": "247-family-guy_540p",
+       "source_tag": "SD | 24/7 channel",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-family-guy_540p"
+      }
+     ],
+     "viewers": "17"
+    },
+    {
+     "id": 5191,
+     "name": "24/7 The Simpsons",
+     "tag": "24/7 channel",
+     "source_tag": "HD | 24/7 channel",
+     "poster": "https://thumbs.poocloud.in/thesimpsons/preview.jpg",
+     "blurhash": "",
+     "colors": [
+      "#349150",
+      "#510080"
+     ],
+     "uri_name": "247-the-simpsons",
+     "starts_at": 1737196080,
+     "ends_at": 1737196080,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "24/7 Streams",
+     "iframe": "https://streamer.st/embed/247-the-simpsons",
+     "substreams": [
+      {
+       "id": 1005191,
+       "name": "24/7 The Simpsons",
+       "tag": "24/7 channel",
+       "uri_name": "247-the-simpsons_540p",
+       "source_tag": "SD | 24/7 channel",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-the-simpsons_540p"
+      }
+     ],
+     "viewers": "1"
+    },
+    {
+     "id": 16623,
+     "name": "24/7 SpongeBob Squarepants",
+     "tag": "24/7 channel",
+     "source_tag": "HD | 24/7 channel",
+     "poster": "https://static.ppvservices.st/assets/thumb/f8e24d78314ed44b137c90cbf50b1c1d-thumbnail.jpg",
+     "blurhash": "LcL}G?N3R;nA][S5$SW-K4bar@XN",
+     "colors": [
+      "#7d5ab4",
+      "#b5e249"
+     ],
+     "uri_name": "247-spongebob-squarepants",
+     "starts_at": 1769558400,
+     "ends_at": 1769569200,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "24/7 Streams",
+     "iframe": "https://streamer.st/embed/247-spongebob-squarepants",
+     "substreams": [
+      {
+       "id": 1016623,
+       "name": "24/7 SpongeBob Squarepants",
+       "tag": "24/7 channel",
+       "uri_name": "247-spongebob-squarepants_540p",
+       "source_tag": "SD | 24/7 channel",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/247-spongebob-squarepants_540p"
+      }
+     ],
+     "viewers": "2"
+    },
+    {
+     "id": 17270,
+     "name": "Rally TV",
+     "tag": "24/7 channel",
+     "source_tag": "24/7 channel",
+     "poster": "https://static.ppvservices.st/assets/thumb/0b5137de6f5809a3c652fad1b9c1bd57-thumbnail.jpg",
+     "blurhash": "LXSPLkVYxGWBoyj[ayj[_No}NGoL",
+     "colors": [
+      "#ffffff",
+      "#ffffff"
+     ],
+     "uri_name": "rally-tv",
+     "starts_at": 1770854400,
+     "ends_at": 1770865200,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "24/7 Streams",
+     "iframe": "https://streamer.st/embed/rally-tv",
+     "substreams": [],
+     "viewers": "0"
+    },
+    {
+     "id": 31729,
+     "name": "CNN",
+     "tag": "24/7 channel",
+     "source_tag": "HD | CNN",
+     "poster": "https://static.ppvservices.st/assets/thumb/d7f778fdf3a78f715d03d17e67451530-thumbnail.jpg",
+     "blurhash": "LJRaa~niL#ozsofQf6fQHXkCy?aK",
+     "colors": [
+      "#ec1c2e",
+      "#ec1c2e"
+     ],
+     "uri_name": "cnn-31729",
+     "starts_at": 1793664000,
+     "ends_at": 1793678400,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "24/7 Streams",
+     "iframe": "https://streamer.st/embed/cnn-31729",
+     "substreams": [
+      {
+       "id": 1031729,
+       "name": "CNN",
+       "tag": "24/7 channel",
+       "uri_name": "cnn-31729_540p",
+       "source_tag": "SD | CNN",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/cnn-31729_540p"
+      }
+     ],
+     "viewers": "3"
+    },
+    {
+     "id": 31730,
+     "name": "Fox News",
+     "tag": "24/7 channel",
+     "source_tag": "HD | Fox News",
+     "poster": "https://static.ppvservices.st/assets/thumb/d2a0d8cc64b2affb7efc5b466a31f524-thumbnail.jpg",
+     "blurhash": "LCAKE=of00RkOsj[rrWB00j[~pay",
+     "colors": [
+      "#02284d",
+      "#00264b"
+     ],
+     "uri_name": "fox-news-31730",
+     "starts_at": 1793664000,
+     "ends_at": 1793678400,
+     "always_live": 1,
+     "locale": "en",
+     "category_name": "24/7 Streams",
+     "iframe": "https://streamer.st/embed/fox-news-31730",
+     "substreams": [
+      {
+       "id": 1031730,
+       "name": "Fox News",
+       "tag": "24/7 channel",
+       "uri_name": "fox-news-31730_540p",
+       "source_tag": "SD | Fox News",
+       "locale": "en",
+       "iframe": "https://streamer.st/embed/fox-news-31730_540p"
+      }
+     ],
+     "viewers": "3"
+    }
+   ]
+  }
+ ]
+}

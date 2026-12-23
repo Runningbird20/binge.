@@ -1,0 +1,3330 @@
+{
+ "channels": [
+  {
+   "url": "abc",
+   "name": "ABC",
+   "logo": "https://cdn.abcotvs.com/dip/images/11479454_011822-cc-abc-generic-thumb-img.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/nhmzkzez-3028",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "acc-network",
+   "name": "ACC Network",
+   "logo": "https://theacc.com/images/2018/11/30/ACCN_Launch.png",
+   "genre": 2,
+   "flag": "us",
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/aqwidk96-2985",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "ae-network",
+   "name": "AE",
+   "logo": "https://deadline.com/wp-content/uploads/2016/12/ae-network-logo.jpg?w=630&amp;amp;amp;amp;amp;h=383&amp;amp;amp;amp;amp;crop=1",
+   "genre": 1,
+   "flag": "us",
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/mpmo2rq6-2243",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "amc",
+   "name": "AMC",
+   "logo": "https://tvseriesfinale.com/wp-content/uploads/2014/08/amc02.jpg",
+   "genre": 1,
+   "flag": "us",
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/q4o68v8x-1092",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "american-heroes-channel",
+   "name": "American Heroes Channel",
+   "logo": "https://payload.cargocollective.com/1/10/342209/9724942/AHC_15a_3_1340_c.jpg",
+   "genre": 1,
+   "flag": "us",
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/yebuybr2-6867",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "animal-planet",
+   "name": "Animal Planet",
+   "logo": "https://imagescdn.designweek.co.uk/uploads/2018/10/25115647/AnimalPlanet_Vertical_OneLineLarge_RGB-002.jpg?fit=max&amp;amp;amp;amp;amp;amp;crop=faces&amp;amp;amp;amp;amp;amp;q=50&amp;amp;amp;amp;amp;amp;auto=compress,format&amp;amp;amp;amp;amp;amp;cs=origin&amp;amp;amp;amp;amp;amp;w=2559&amp;amp;amp;amp;amp;amp;h=1.0",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/wmsxcqty-6769",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "axs-tv",
+   "name": "AXS TV",
+   "logo": "https://www.hcc.net/wp-content/uploads/2012/06/AXS_TV_BlueWhite.jpg",
+   "genre": 1,
+   "flag": "us",
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/5evzdk49-4997",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bbc-america",
+   "name": "BBC America",
+   "logo": "https://variety.com/wp-content/uploads/2014/02/bbc-america-logo1.jpg",
+   "genre": 1,
+   "flag": "us",
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ha5xbugi-7768",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bbc-news",
+   "name": "BBC News",
+   "logo": "https://ichef.bbci.co.uk/images/ic/1200x675/p0g6j1tq.jpg",
+   "genre": 5,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/2hiftim8-7030",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bbc-one-london",
+   "name": "BBC One London",
+   "logo": "https://ichef.bbci.co.uk/images/ic/1200x675/p0dkt7rv.jpg",
+   "genre": 1,
+   "flag": "gb",
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/evqaao47-8923",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bbc-two",
+   "name": "BBC Two",
+   "logo": "https://ichef.bbci.co.uk/images/ic/1200x675/p0bvs8dg.jpg",
+   "genre": 1,
+   "flag": "gb",
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/i1999ji2-8495",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports",
+   "name": "beIN Sports",
+   "logo": "https://assets-us-01.kc-usercontent.com/31dbcbc6-da4c-0033-328a-d7621d0fa726/1318873e-8501-4f79-bb69-182d741cf9ad/beIN%20SPORTS%20Portada.jpg?ver=03-06-2025?w=3840&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;q=75",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/9shjacii-7101",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-francais-1",
+   "name": "beIN Sports Francais 1",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/gbw09ann-983",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-francais-2",
+   "name": "beIN Sports Francais 2",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ahl77cgo-3597",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-francais-3",
+   "name": "beIN Sports Francais 3",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/beinsports.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/fcxpeb2i-9275",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-mena-1",
+   "name": "beIN Sports MENA 1",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/gh9m7u89-8471",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-mena-2",
+   "name": "beIN Sports MENA 2",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/klk0j7p2-3347",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-mena-3",
+   "name": "beIN Sports MENA 3",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ketbclv0-4795",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-mena-4",
+   "name": "beIN Sports MENA 4",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/pxx4l615-6526",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-mena-5",
+   "name": "beIN Sports MENA 5",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/59b89cub-6825",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-mena-6",
+   "name": "beIN Sports MENA 6",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/5u81h0on-8286",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-mena-7",
+   "name": "beIN Sports MENA 7",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/mmww1kss-3568",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-mena-8",
+   "name": "beIN Sports MENA 8",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/80ynbnuv-5382",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bein-sports-mena-9",
+   "name": "beIN Sports MENA 9",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/beIN%20SPORTS%20Portada.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ltcqnszh-6218",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "big-ten-network",
+   "name": "Big Ten Network",
+   "logo": "https://gopsusports.com/imgproxy/k91lOV2DCMvY-TlDrKf6wFdFPL2C-VUkzBYcnteT1zs/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2dvcHN1c3BvcnRzLXByb2QvMjAyMy8wNy8xMy9yT004VFFtV0t0Y09WOHlsZ1JsZXJKSGFWN0lxNzVLRmlQY3NPUmo3LndlYnA.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/tkdttav3-2582",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "boomerang",
+   "name": "Boomerang",
+   "logo": "https://cdn.broadbandtvnews.com/wp-content/uploads/2024/08/05120702/Boomerang.jpg",
+   "genre": 3,
+   "flag": "us",
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/riwrf6tw-8417",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "bravo",
+   "name": "Bravo",
+   "logo": "https://www.bravotv.com/sites/bravo/files/2024/05/bravo-logo-2jpg.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/uzqsbyl8-4700",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "canal-extra-1",
+   "name": "CANAL+ Extra 1",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/canalextra.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/9nllxks8-4883",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "canal-extra-2",
+   "name": "CANAL+ Extra 2",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/canalextra.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/fudllnwj-3516",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "canal-sport-2-pl",
+   "name": "CANAL+ Sport 2 PL",
+   "logo": "https://i.postimg.cc/ZRtsQkk0/Frame-(3).png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/vz0b8dai-3533",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "canal-sport-3-pl",
+   "name": "CANAL+ Sport 3 PL",
+   "logo": "https://i.postimg.cc/ZRtsQkk0/Frame-(3).png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/f9q2whgc-7787",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "canal-sport-4-pl",
+   "name": "CANAL+ Sport 4 PL",
+   "logo": "https://i.postimg.cc/ZRtsQkk0/Frame-(3).png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/rcbsp9o1-5913",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "canal-sport-5-pl",
+   "name": "CANAL+ Sport 5 PL",
+   "logo": "https://i.postimg.cc/ZRtsQkk0/Frame-(3).png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ayehdrp1-4306",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "canal-sport-6-pl",
+   "name": "CANAL+ Sport 6 PL",
+   "logo": "https://i.postimg.cc/ZRtsQkk0/Frame-(3).png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Timstreams",
+     "url": "https://prodigyliquise.ddns.net/qrmke5x4-2028",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "canal-sport-360-france",
+   "name": "CANAL+ Sport 360 FRANCE",
+   "logo": "https://alloforfait.fr/wp-content/uploads/2026/10/Sport-1200x675.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/d66um4yn-1266",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "canal-sport-pl",
+   "name": "CANAL+ Sport PL",
+   "logo": "https://i.postimg.cc/ZRtsQkk0/Frame-(3).png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/jr4cynbo-9272",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "cartoon-network",
+   "name": "Cartoon Network",
+   "logo": "https://1000logos.net/wp-content/uploads/2016/10/Cartoon-Network-logo.jpg",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/b3sfc94n-2399",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "cbeebies",
+   "name": "CBeebies",
+   "logo": "https://static.files.bbci.co.uk/core/website/assets/static/childrens-web/images/metadata/cbeebies-poster-1024x576.8eb27aa32e.png",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/t38chq57-470",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "cbs",
+   "name": "CBS",
+   "logo": "https://wwwimage-tve.cbsstatic.com/base/files/seo/cbs_seo_1200x627_1.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ngmu9mth-4214",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "cbs-sports-network",
+   "name": "CBS Sports Network",
+   "logo": "https://www.paramountshop.com/cdn/shop/files/cbssportsnetwork-mobile-min.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/9c2jwr40-3407",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "cnbc",
+   "name": "CNBC",
+   "logo": "https://cdn.versantmedia.com/versantmedia/styles/newsroom/s3/2025-11/cnbc%281600x900%29.png",
+   "genre": 5,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/575o95wh-4336",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "cnn",
+   "name": "CNN",
+   "logo": "https://media.cnn.com/api/v1/images/cnn/cnn-placeholder-image.jpeg",
+   "genre": 5,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/jmbt4tra-3346",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "comedy-central",
+   "name": "Comedy Central",
+   "logo": "https://wwwimage-us.pplusstatic.com/base/files/seo/og-brand-comedy-central.jpg?format=webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/aoeb77xq-9510",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "cw",
+   "name": "CW",
+   "logo": "https://www.wavy.com/wp-content/uploads/sites/3/2024/08/cw-logo-white-on-blue-wavy-background.jpg?w=1280",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/8x015102-6452",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dazn-1-germany",
+   "name": "DAZN 1 Germany",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=12dpnhddhmpm71228raanhyxs2_image-header_pDach_1723627450000&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;quality=70",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/3dk8rxui-6212",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dazn-1-italia",
+   "name": "DAZN 1 Italia",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=pterrit4f2xu1pa2r6x87y5e9_image-header_pIt_1724315365000&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;quality=70",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/gmoqoz7b-4945",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dazn-1-portugal",
+   "name": "DAZN 1 Portugal",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=1o4eamzb4env61ddc8wv4ra06l_image-header_pRow_1720521601000&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;quality=70",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/3zhczzbl-9086",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dazn-1-spain",
+   "name": "DAZN 1 Spain",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=hn9vkic8rbfi1ndrym8sw2qh7_image-header_pEs_1723035920000",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/sq26inyf-2660",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dazn-1-usa",
+   "name": "DAZN 1 USA",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=1owzb99m9mnzy15hjxolpukwul_image-header_pUs_1771501796000&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;quality=70",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/jyqzet0b-2901",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dazn-2-germany",
+   "name": "DAZN 2 Germany",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=1ni1lpwjtnxmr1xklfoptrt2mz_image-header_pDach_1723628653000",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/tnifspj6-852",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dazn-2-spain",
+   "name": "DAZN 2 Spain",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=2ouwtae8ad7l1fxviow9bowpk_image-header_pEs_1723118632000&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;quality=70",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/0o3vlabk-4088",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dazn-f1",
+   "name": "DAZN F1",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=14ln25pmjdv031ejxsmg8dczsu_image-header_pEs_1723117975000&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;quality=70",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/5rvazszz-6983",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dazn-laliga",
+   "name": "DAZN LaLiga",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=1weziux6zy5mb16pev002ax1yu_image-header_pEs_1723118324000",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/fw2jrum9-448",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "dirtvision-now-24-7",
+   "name": "Dirtvision Now 24/7",
+   "logo": "https://dirtvision.asset.viewlift.com/images/2025/10/17/1715300867054-64c720a301f24f34820b4c7143ff5bd2-1737996577673-1742219029838-1760724870716.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/2uhz8pq7-2322",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "discovery-channel",
+   "name": "Discovery Channel",
+   "logo": "https://i.ibb.co/k2rbB1jc/e35d6be84084fed1d756c39242f13163.webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/5hibihrx-459",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "discovery-family",
+   "name": "Discovery Family",
+   "logo": "https://i.ibb.co/wFmT9Q5t/Discovery-Family-ID-Let-s-Go-Yellow.webp",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/mcop8cbp-4",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "discovery-turbo",
+   "name": "Discovery Turbo",
+   "logo": "https://i.ibb.co/20MgSXjy/featured-Image-1767979538707.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/hgf4qg78-649",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "disney-channel",
+   "name": "Disney Channel",
+   "logo": "https://vignette4.wikia.nocookie.net/logopedia/images/9/93/Disney_Channel_Original_2014.png/revision/latest?cb=20140705213010",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/epuze5e9-1777",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "disney-junior",
+   "name": "Disney Junior",
+   "logo": "https://thewaltdisneycompany.com/app/uploads/2021/02/021221_Disney-Junior-10th-Anniversary-00.jpg",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/mxh9xhyk-6349",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "disney-xd",
+   "name": "Disney XD",
+   "logo": "https://www.laughingplace.com/uploads/2015/10/d128457e3b3ab8c050f306aa8e23666b9b05d3cc.jpg",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/6czz80kp-2326",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "eleven-sports-1",
+   "name": "Eleven Sports 1",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/100659.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/gg28wwh4-6849",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "eleven-sports-2",
+   "name": "Eleven Sports 2",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/100659.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/pw0y0gzx-7614",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "eleven-sports-3",
+   "name": "Eleven Sports 3",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/100659.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ytjrtde4-6087",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "eleven-sports-4",
+   "name": "Eleven Sports 4",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/100659.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/boc7cv4y-6161",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "espn",
+   "name": "ESPN",
+   "logo": "https://a1.espncdn.com/combiner/i?img=%2Fi%2Fespn%2Fespn_logos%2Fespn_red.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/o9bl8cai-7223",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "espn-deportes",
+   "name": "ESPN Deportes",
+   "logo": "https://i.ibb.co/Y7zHmbbz/i.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/6trsant7-1421",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "espn2",
+   "name": "ESPN2",
+   "logo": "https://discgolf.ultiworld.com/wp-content/uploads/2020/10/ESPN2.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/33jhpzfr-936",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "espnews",
+   "name": "ESPNEWS",
+   "logo": "https://i.ibb.co/5h4LGFHq/image.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/mftslez4-3364",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "espnu",
+   "name": "ESPNU",
+   "logo": "https://i.ibb.co/Lh5jHVDm/ESPNU-logo-1-jpg.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/u2zt5c5h-1214",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "food-network",
+   "name": "Food Network",
+   "logo": "https://i.ibb.co/5WcnZbYf/food-network-jpg.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/cnomxno0-1987",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox",
+   "name": "Fox",
+   "logo": "https://i.ibb.co/8JdwqP4/foxusa.png",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/bhg7rkug-6924",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-deportes",
+   "name": "Fox Deportes",
+   "logo": "https://foxsports-wordpress-www-prsupports-prod.s3.amazonaws.com/uploads/sites/2/2016/12/LOGO-DEPORTES-1040x585.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/8p0wjr6t-3317",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-news",
+   "name": "Fox News",
+   "logo": "https://a57.foxnews.com/cf-images.us-east-1.prod.boltdns.net/v1/static/694940094001/15de0523-3be4-4a9a-8159-7020114e7036/b6ff623a-26d6-4fd9-8bb8-0856adbf38ce/1280x720/match/896/500/image.jpg",
+   "genre": 5,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/mtyz736v-1199",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-sports-1",
+   "name": "Fox Sports 1",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/2015_Fox_Sports_1_logo.svg/1280px-2015_Fox_Sports_1_logo.svg.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/f4ijr4sl-187",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-sports-2",
+   "name": "Fox Sports 2",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/FS2_logo_2015.svg/1280px-FS2_logo_2015.svg.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Timstreams",
+     "url": "https://prodigyliquise.ddns.net/p5562bwm-3285",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-sports-501-cricket",
+   "name": "Fox Sports 501 (Cricket)",
+   "logo": "https://i.ibb.co/Y4bTS1p7/image.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/imifneoj-1417",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-sports-502-league",
+   "name": "Fox Sports 502 (League)",
+   "logo": "https://i.ibb.co/tppZhDrb/image.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/caxq9d5g-1854",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-sports-503",
+   "name": "Fox Sports 503",
+   "logo": "https://i.ibb.co/xS4MkGSL/image.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/t1ilns5i-746",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-sports-504-footy",
+   "name": "Fox Sports 504 (Footy)",
+   "logo": "https://i.ibb.co/SXvQLc0M/image.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/m5ys2t2z-7410",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-sports-505",
+   "name": "Fox Sports 505",
+   "logo": "https://i.ibb.co/prKZGNLt/image.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/p0jkpm12-1140",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-sports-506",
+   "name": "Fox Sports 506",
+   "logo": "https://i.ibb.co/Swks4Lmj/image.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/9hg9rzzh-2937",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fox-sports-507",
+   "name": "Fox Sports 507",
+   "logo": "https://i.ibb.co/7d6VgDVL/image.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/s1npqmod-9335",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "freeform",
+   "name": "Freeform",
+   "logo": "https://d2z00kf51ll94q.cloudfront.net//archive/2023/large/ADC102_BCD021B_0.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/cex5ctvv-7743",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fx",
+   "name": "FX",
+   "logo": "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/01/gold-fx-channel-logo-1.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/fn3pa1gb-93",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fxm",
+   "name": "FXM",
+   "logo": "https://www.awn.com/sites/default/files/styles/original/public/image/featured/50716-buster-creates-brand-id-new-fxm-programming-block_0.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/af5nt902-6744",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "fxx",
+   "name": "FXX",
+   "logo": "https://thestreamable.com/media/pages/channels/fxx/b6fc72ce3d-1756344305/fxx-banner-1536x864-crop.png",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/8lysgd83-4863",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "golf-channel",
+   "name": "GOLF Channel",
+   "logo": "https://corporate.comcast.com/media/img/1000w/2020/01/corporate_golf-channel-16x9-social.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/p8wos5q1-1333",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "hbo",
+   "name": "HBO",
+   "logo": "https://static.hbo.com/2021-11/hbo-static-1920.jpg",
+   "genre": 4,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ot03jqpb-4126",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "hbo-comedy",
+   "name": "HBO Comedy",
+   "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLyenDc7wucCDm_3vYBURzz0cfYKw5tVWpm4rtCOfILlOua2dcpiTwG5JZ&amp;amp;amp;amp;amp;amp;s=10",
+   "genre": 4,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/g8rltva2-1155",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "hbo-drama",
+   "name": "HBO Drama",
+   "logo": "https://i.ibb.co/Qv2Mz3ZB/https-archive-images-prod-global-a201836-reutersmedia-net-2016-10-30-LYNXMPEC9-T08-O.avif",
+   "genre": 4,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/30owqrck-7840",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "hbo-latino",
+   "name": "HBO Latino",
+   "logo": "https://i.ibb.co/TMzmbVYq/maxresdefault.jpg",
+   "genre": 4,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ym6y4zya-9910",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "hbo-movies",
+   "name": "HBO Movies",
+   "logo": "https://i.ibb.co/Qv2Mz3ZB/https-archive-images-prod-global-a201836-reutersmedia-net-2016-10-30-LYNXMPEC9-T08-O.avif",
+   "genre": 4,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/uionhys2-461",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "hgtv",
+   "name": "HGTV",
+   "logo": "https://i.ibb.co/gbtDnLhS/hgtv-jpg.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/okj3w6e7-7294",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "mlb-network",
+   "name": "MLB Network",
+   "logo": "https://img.mlbstatic.com/mlb-images/image/private/t_16x9/t_w2208/mlb/xtkynqe5wgtzaddnsus2.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/kbrqp0d5-1689",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "motogp-channel",
+   "name": "MotoGP Channel",
+   "logo": "https://sportbikesincmag.com/wp-content/uploads/2024/11/New-MotoGP-Logo-sportbikesincmag.com-4.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/sv7a4sfc-9210",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "movistar-deportes",
+   "name": "Movistar Deportes",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/movistardeportes.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/gzli3jta-570",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "movistar-deportes-2",
+   "name": "Movistar Deportes 2",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/movistardeportes.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/1gv2rhxc-4292",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "movistar-deportes-3",
+   "name": "Movistar Deportes 3",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/movistardeportes.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/wtnngz3p-4867",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "movistar-laliga",
+   "name": "Movistar LaLiga",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/movistarlaliga.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/vowrwhdn-2491",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "movistar-plus",
+   "name": "Movistar Plus",
+   "logo": "https://imagenes.hobbyconsolas.com/uploads/imagenes/2026/05/11/6a01f2422d3b19-96205427.jpeg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/b6a3cjbx-9022",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "mtv",
+   "name": "MTV",
+   "logo": "https://static0.colliderimages.com/wordpress/wp-content/uploads/2025/12/mtv-logo-1.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/m7dxbt6s-6381",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nba-tv",
+   "name": "NBA TV",
+   "logo": "https://static.cdn.turner.com/styles/header_image_1500x500_cropped/s3/nba-tv-16x9-1.jpg?itok=6H8mrlyR",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/8tl2ksef-2775",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nbc",
+   "name": "NBC",
+   "logo": "https://cdn.mos.cms.futurecdn.net/zP42nmS7MRj2kvBqNEs8CE.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/bdl7my34-1862",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nbc-sports-bay-area",
+   "name": "NBC Sports Bay Area",
+   "logo": "https://cdn.mos.cms.futurecdn.net/d7jWexxhtezRZ6ryLHyKmd.jpeg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Timstreams",
+     "url": "https://prodigyliquise.ddns.net/soipf80d-8441",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nbc-sports-boston",
+   "name": "NBC Sports Boston",
+   "logo": "https://media.nbcsportsboston.com/2023/04/Boston-Landmark.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/rw4ni5vo-5348",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nbc-sports-philadelphia",
+   "name": "NBC Sports Philadelphia",
+   "logo": "https://media.nbcsportsphiladelphia.com/2023/04/Philly-Landmark.png?resize=1200%2C675&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;quality=85&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;strip=all",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/03uxmg2p-8674",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nfl-network",
+   "name": "NFL Network",
+   "logo": "https://i.ibb.co/ZRsTndvV/tfki7njrm3y8jycbtkrx.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/a40czx8e-4022",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nhl-network",
+   "name": "NHL Network",
+   "logo": "https://media.d3.nhle.com/image/private/t_ratio16_9-size50/prd/lhum6z3hyaga9ahnjow0.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/kelcwql2-1938",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nick-jr",
+   "name": "Nick Jr.",
+   "logo": "https://i.ibb.co/xS6CMxZD/nick-jr-logo-2023-4.jpg",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/mkq4q2a4-9321",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nickelodeon",
+   "name": "Nickelodeon",
+   "logo": "https://i.ibb.co/xSM8bDYh/roger-nickelodeon-graphic-design-format-webp-width-2880-8-Yj-L2u3-KSI20j-HDQ.webp",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/81giyo7o-5495",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "nicktoons",
+   "name": "Nicktoons",
+   "logo": "https://i.ibb.co/XfX32tyx/nicktoons-logo-2023-rebrand-2.png",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/u2aujyxv-2952",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "polsat",
+   "name": "Polsat",
+   "logo": "https://i.ibb.co/1YTCVJ7W/image.png",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Stream 1",
+     "url": "https://prodigyliquise.ddns.net/dnr1b6k5-3961",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "polsat-sport-1",
+   "name": "Polsat Sport 1",
+   "logo": "https://staticeu.sweet.tv/images/cache/v2/channel_banner/COEd/3809-polsat-sport-1-hd.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/pi5dqsjd-8964",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "polsat-sport-2",
+   "name": "Polsat Sport 2",
+   "logo": "https://staticeu.sweet.tv/images/cache/v2/channel_banner/COId/3810-polsat-sport-2-hd.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/njs5pc6k-5347",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "polsat-sport-3",
+   "name": "Polsat Sport 3",
+   "logo": "https://staticeu.sweet.tv/images/cache/v2/channel_banner/COMd/3811-polsat-sport-3-hd.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/r1ehwgde-9139",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "polsat-sport-fight",
+   "name": "Polsat Sport Fight",
+   "logo": "https://staticeu.sweet.tv/images/cache/v2/channel_banner/COUd/3813-polsat-sport-fight-hd.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/mkr6nvqt-4662",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "premier-sports-1-ie",
+   "name": "Premier Sports 1 IE",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/premiersports.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/nf1skh2l-1926",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "premier-sports-2-ie",
+   "name": "Premier Sports 2 IE",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/premiersports.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/c8prf9yh-2498",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "premiere",
+   "name": "Premiere",
+   "logo": "https://s3.glbimg.com/v1/AUTH_36abb2af534644878388f516c38b89ac/prod/home-share-1b75cdaa.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/hx8nkn5h-2645",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "racer-network",
+   "name": "RACER Network",
+   "logo": "https://cdn-cs-images.racer.com/v3/assets/blte77f57883ea46be1/bltb30b537c79808b35/680f2c517c8c98109d720e49/Racer_Network_1920x1080_Presser_V1.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/c08i94j7-8999",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sec-network",
+   "name": "SEC Network",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/images/2NRKBDE2CLIGI5XHHHHMY2BCAQ.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/2p9ptshb-3537",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "showtime",
+   "name": "Showtime",
+   "logo": "https://i.ibb.co/v7vcNY4/Showtime-Logo.webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/lbf8b9qx-5795",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "showtime-2",
+   "name": "Showtime 2",
+   "logo": "https://i.ibb.co/8gCRbv0s/Showtime-2-svg.webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/dutm6aqf-1631",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "showtime-extreme",
+   "name": "Showtime Extreme",
+   "logo": "https://i.ibb.co/1t5fNwpQ/Showtime-Closing-2013.webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/5capzra0-4025",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "showtime-family-zone",
+   "name": "Showtime Family Zone",
+   "logo": "https://i.ibb.co/1t5fNwpQ/Showtime-Closing-2013.webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/tqpk78xi-3172",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "showtime-next",
+   "name": "Showtime Next",
+   "logo": "https://i.ibb.co/1t5fNwpQ/Showtime-Closing-2013.webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/1n90vg6y-224",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "showtime-women",
+   "name": "Showtime Women",
+   "logo": "https://i.ibb.co/1t5fNwpQ/Showtime-Closing-2013.webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/g4nghv2r-2516",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-arts",
+   "name": "Sky Arts",
+   "logo": "https://www.advanced-television.com/wp-content/uploads/2020/07/SkyArts-e1596120009794.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/bjpuxy0v-636",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-atlantic",
+   "name": "Sky Atlantic",
+   "logo": "https://news.virginmediao2.co.uk/wp-content/uploads/2026/02/Screenshot-2026-02-23-at-08.44.25.png",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/lkz8kkmu-2821",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-comedy",
+   "name": "Sky Comedy",
+   "logo": "https://i.imgur.com/wKLxOY3.jpeg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/yeelvfrn-353",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-crime",
+   "name": "Sky Crime",
+   "logo": "https://i.imgur.com/A6zkJB3.jpeg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/lj7sa6yf-2457",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-documentaries",
+   "name": "Sky Documentaries",
+   "logo": "https://i.imgur.com/zlR5nbe.jpeg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/9z4cqq8i-8179",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-kids",
+   "name": "Sky Kids",
+   "logo": "https://i.imgur.com/EPPYzm6.png",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/8duxc8wz-191",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-nature",
+   "name": "Sky Nature",
+   "logo": "https://static.wikia.nocookie.net/logosfake/images/a/ad/Sky_Nature_Generic_ID_2020.png",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/adfmf81h-6160",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-news",
+   "name": "Sky News",
+   "logo": "https://videos.skynews.com/image/v1/static/6058004172001/8eed3dc3-7e5b-434c-8a86-db429eda4fc5/d8918560-71dd-450b-810c-ae8137f2f6ad/1280x720/match/image.jpg",
+   "genre": 5,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ys99t6uq-4735",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-one",
+   "name": "Sky One",
+   "logo": "https://www.newscaststudio.com/wp-content/uploads/2021/07/sky-one-logo.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/0aegx40g-995",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sci-fi",
+   "name": "Sky Sci-Fi",
+   "logo": "https://cdn.broadbandtvnews.com/wp-content/uploads/2022/06/14105945/Sky-SciFi-Main.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/n1bvkqup-1709",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-1-nz",
+   "name": "Sky Sport 1 NZ",
+   "logo": "https://i.ibb.co/v4NvkZst/Untitled-design.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/8num3afh-8204",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-2-nz",
+   "name": "Sky Sport 2 NZ",
+   "logo": "https://i.ibb.co/v4NvkZst/Untitled-design.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/sl9un97j-4474",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-3-nz",
+   "name": "Sky Sport 3 NZ",
+   "logo": "https://i.ibb.co/v4NvkZst/Untitled-design.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ldfbs8gf-7885",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-4-nz",
+   "name": "Sky Sport 4 NZ",
+   "logo": "https://i.ibb.co/v4NvkZst/Untitled-design.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/h0ryosf9-1736",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-5-nz",
+   "name": "Sky Sport 5 NZ",
+   "logo": "https://i.ibb.co/v4NvkZst/Untitled-design.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/32f9u4no-5828",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-6-nz",
+   "name": "Sky Sport 6 NZ",
+   "logo": "https://i.ibb.co/v4NvkZst/Untitled-design.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/wghuk9nx-1967",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-7-nz",
+   "name": "Sky Sport 7 NZ",
+   "logo": "https://i.ibb.co/v4NvkZst/Untitled-design.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/dohvga1l-2284",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-8-nz",
+   "name": "Sky Sport 8 NZ",
+   "logo": "https://i.ibb.co/v4NvkZst/Untitled-design.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/asxdfczr-9050",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-9-nz",
+   "name": "Sky Sport 9 NZ",
+   "logo": "https://i.ibb.co/v4NvkZst/Untitled-design.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/kb1ngcei-9972",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sport-bundesliga",
+   "name": "Sky Sport Bundesliga",
+   "logo": "https://www.sportsvideo.org/wp-content/uploads/2024/12/Sky-Sports-Bundesliega-featured.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/bsudwrf4-653",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-action",
+   "name": "Sky Sports Action",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/skysportsaction.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/3ym6q5iy-878",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-cricket",
+   "name": "Sky Sports Cricket",
+   "logo": "https://e0.365dm.com/17/07/2048x1152/skysports-sky-sports-cricket-podcast-sky-cricket-podcast_4004801.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/qfx4038p-95",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-f1",
+   "name": "Sky Sports F1",
+   "logo": "https://e0.365dm.com/21/03/1600x900/skysports-f1-2021-graphic_5299452.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "English",
+     "url": "https://prodigyliquise.ddns.net/f596f98r-6977",
+     "vip": false
+    },
+    {
+     "name": "Italian",
+     "url": "https://prodigyliquise.ddns.net/t5mpn192-6504",
+     "vip": false
+    },
+    {
+     "name": "German",
+     "url": "https://prodigyliquise.ddns.net/78hy66n6-8198",
+     "vip": false
+    },
+    {
+     "name": "4K HEVC",
+     "url": "https://prodigyliquise.ddns.net/c89vxrvc-5087",
+     "vip": true
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-football",
+   "name": "Sky Sports Football",
+   "logo": "https://images.squarespace-cdn.com/content/v1/6380a5b12f7b6f632e16ce77/46d62da8-e650-4d2b-a5bc-48a5648edb8e/Beth_Mead.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/a80q8j3i-2187",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-golf",
+   "name": "Sky Sports Golf",
+   "logo": "https://e0.365dm.com/23/05/1600x900/skysports-golf-sky-sports-golf_6158933.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/0bydvmgs-4755",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-main-event",
+   "name": "Sky Sports Main Event",
+   "logo": "https://e0.365dm.com/17/07/1600x900/skysports-all-new-rebrand-f1-premier-league-golf-cricket_4001810.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/n58ajgfx-472",
+     "vip": false
+    },
+    {
+     "name": "4K HEVC",
+     "url": "https://prodigyliquise.ddns.net/iy500hzq-7651",
+     "vip": true
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-mix",
+   "name": "Sky Sports Mix",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/Sky_Sports_Mix_Generic_ID_2017.webp",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/kt8jus5e-7693",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-news",
+   "name": "Sky Sports News",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/image.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/sawtuw4t-1803",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-premier-league",
+   "name": "Sky Sports Premier League",
+   "logo": "https://e0.365dm.com/25/06/2048x1152/skysports-premier-league-fixtures_6937276.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/kzd3hrqz-4314",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-racing",
+   "name": "Sky Sports Racing",
+   "logo": "https://e0.365dm.com/23/07/2048x1152/skysports-racing-league-sky-sports-racing_6230990.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/2jlx4p7r-552",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-tennis",
+   "name": "Sky Sports Tennis",
+   "logo": "https://e0.365dm.com/24/01/2048x1152/skysports-sky-sports-tennis_6437709.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/kkbb5x8i-1991",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-sports-plus",
+   "name": "Sky Sports+",
+   "logo": "https://e0.365dm.com/24/07/2048x1152/skysports-ssplus-sky-sports-plus_6644064.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/jwrj2d6p-8874",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-uno",
+   "name": "Sky Uno",
+   "logo": "https://b.imgur.gg/EMkFu2s-336616838-e1fd487240eb7f937e344a3714569e0d2e25423f8178953150b879fa07366c37-d.avif",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Timstreams",
+     "url": "https://prodigyliquise.ddns.net/wmexaezp-3816",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sky-witness",
+   "name": "Sky Witness",
+   "logo": "https://i.imgur.com/arXl5qa.jpeg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/bje2rae0-84",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sony-sports-network",
+   "name": "Sony Sports Network",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/toarnao3-525",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sony-sports-network-2",
+   "name": "Sony Sports Network 2",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/umicawgj-6598",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sony-sports-network-3",
+   "name": "Sony Sports Network 3",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/iit0e7qs-6560",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sony-sports-network-4",
+   "name": "Sony Sports Network 4",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/dxclfs9n-2151",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sony-sports-network-5",
+   "name": "Sony Sports Network 5",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/085457534.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/oay9sxar-3985",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sport-tv1",
+   "name": "Sport TV1",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/oqq5c86g-7521",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sport-tv2",
+   "name": "Sport TV2",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/6dw9r22a-7192",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sport-tv3",
+   "name": "Sport TV3",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/dbo09jwh-5404",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sport-tv4",
+   "name": "Sport TV4",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/t218wwwk-3361",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sport-tv5",
+   "name": "Sport TV5",
+   "logo": "https://cdn.jsdelivr.net/gh/willthequeencome/img-cdn/sportv-pt.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/twg31g84-6394",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sportdigital-fussball",
+   "name": "SPORTDIGITAL FUSSBALL",
+   "logo": "https://image.discovery.indazn.com/ca/v2/ca/image?id=712wbfqz8apl1k09rf681eqxd_image-header_pDach_1661948855000&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;quality=70",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/9bn5lr9r-5959",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sportsnet-360",
+   "name": "Sportsnet 360",
+   "logo": "https://www.rogerssportsandmedia.com/wp-content/uploads/2021/08/Media-Site-1.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/2xlhqjrk-6905",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sportsnet-east",
+   "name": "Sportsnet East",
+   "logo": "https://www.rogerssportsandmedia.com/wp-content/uploads/2021/08/Media-Site-1.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/lf68xgiv-5330",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sportsnet-one",
+   "name": "Sportsnet ONE",
+   "logo": "https://www.rogerssportsandmedia.com/wp-content/uploads/2021/08/Media-Site-1.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/u9xtikyc-3505",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sportsnet-ontario",
+   "name": "Sportsnet Ontario",
+   "logo": "https://www.rogerssportsandmedia.com/wp-content/uploads/2021/08/Media-Site-1.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/dwgnk56r-2165",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sportsnet-pacific",
+   "name": "Sportsnet Pacific",
+   "logo": "https://www.rogerssportsandmedia.com/wp-content/uploads/2021/08/Media-Site-1.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/knfcj743-854",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sportsnet-west",
+   "name": "Sportsnet West",
+   "logo": "https://www.rogerssportsandmedia.com/wp-content/uploads/2021/08/Media-Site-1.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/lw26wyor-3227",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "sportsnet-world",
+   "name": "Sportsnet World",
+   "logo": "https://www.rogerssportsandmedia.com/wp-content/uploads/2021/08/Media-Site-1.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/8obn27vp-1449",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "starz",
+   "name": "STARZ",
+   "logo": "https://careers.starz.com/wp-content/uploads/2025/01/STARZ-LOGO-IMAGE.png",
+   "genre": 4,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Timstreams",
+     "url": "https://prodigyliquise.ddns.net/mmuqk3b6-6934",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "starz-cinema",
+   "name": "STARZ Cinema",
+   "logo": "https://careers.starz.com/wp-content/uploads/2025/01/STARZ-LOGO-IMAGE.png",
+   "genre": 4,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/7kshly84-4550",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "starz-comedy",
+   "name": "STARZ Comedy",
+   "logo": "https://careers.starz.com/wp-content/uploads/2025/01/STARZ-LOGO-IMAGE.png",
+   "genre": 4,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ps7hzjaz-6830",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "starz-kids-and-family",
+   "name": "STARZ Kids and Family",
+   "logo": "https://careers.starz.com/wp-content/uploads/2025/01/STARZ-LOGO-IMAGE.png",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/k4cl3go0-8777",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "supersport-cricket",
+   "name": "SuperSport Cricket",
+   "logo": "/247img/supersport.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/77jkgpj2-8058",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "supersport-laliga",
+   "name": "SuperSport LaLiga",
+   "logo": "/247img/supersport.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/k8j5ueyz-2235",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "supersport-motorsport",
+   "name": "SuperSport MotorSport",
+   "logo": "/247img/supersport.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/o1go0bro-1198",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "supersport-premier-league",
+   "name": "SuperSport Premier League",
+   "logo": "/247img/supersport.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ozdaxj35-7742",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "supersport-rugby",
+   "name": "SuperSport Rugby",
+   "logo": "/247img/supersport.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/4ad5uzwo-6165",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "syfy",
+   "name": "SYFY",
+   "logo": "https://assets.goal.com/images/v3/blt1be56273baf0440d/syfy%20logo.jpg?auto=webp&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;format=pjpg&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;width=3840&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;quality=60",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/eymmdvm3-8294",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tbs",
+   "name": "TBS",
+   "logo": "https://cdn.sanity.io/images/1pn9obcz/production/a6971fbe09c85f2deeb480fc494a39219d039135-1920x1080.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/2rqv6c3g-406",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "teenick",
+   "name": "TeenNick",
+   "logo": "https://i.ibb.co/3yCJDVrW/Teen-Nick-2023.webp",
+   "genre": 3,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/3hgqbesu-3649",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "telemundo",
+   "name": "Telemundo",
+   "logo": "https://media-cldnry.s-nbcnews.com/image/upload/newscms/2020_20/3352176/telemundo-social-default.png",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ha535kz3-8701",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tennis-channel",
+   "name": "Tennis Channel",
+   "logo": "https://s10019.cdn.ncms.io/wp-content/uploads/2026/05/tenn2.jpg.jpeg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/80nrh660-13",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "the-weather-channel",
+   "name": "The Weather Channel",
+   "logo": "https://i.ibb.co/bRJqL6WK/LWRBPBUMCVFA3-G5-Q4-ZH3-XJYDNY.avif",
+   "genre": 5,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/izgv9di1-4429",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tnt",
+   "name": "TNT",
+   "logo": "https://i.ytimg.com/vi/F-AHKcxi3pY/maxresdefault.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/2szx41ik-7079",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tnt-sports-1",
+   "name": "TNT Sports 1",
+   "logo": "https://cdn.mos.cms.futurecdn.net/y3oPitXYAwGJnyTHFYo5qB.jpeg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/e0lyrkhr-1002",
+     "vip": false
+    },
+    {
+     "name": "4K HEVC (Select Events Only)",
+     "url": "https://prodigyliquise.ddns.net/d9db4gnt-4039",
+     "vip": true
+    }
+   ]
+  },
+  {
+   "url": "tnt-sports-2",
+   "name": "TNT Sports 2",
+   "logo": "https://cdn.mos.cms.futurecdn.net/y3oPitXYAwGJnyTHFYo5qB.jpeg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/it7aytqh-1540",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tnt-sports-3",
+   "name": "TNT Sports 3",
+   "logo": "https://cdn.mos.cms.futurecdn.net/y3oPitXYAwGJnyTHFYo5qB.jpeg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/bjarzxf9-1713",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tnt-sports-4",
+   "name": "TNT Sports 4",
+   "logo": "https://cdn.mos.cms.futurecdn.net/y3oPitXYAwGJnyTHFYo5qB.jpeg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/3u2rfhmp-8468",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "trutv",
+   "name": "TruTV",
+   "logo": "https://i.ibb.co/DfGcnjXY/Header-tru-TV.webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/qpwihhq2-6590",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tsn1",
+   "name": "TSN1",
+   "logo": "https://www.bellmedia.ca/lede/wp-content/uploads/2024/09/18581592_10155403529061055_8240563011649656197_n.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/ieodbgj5-4982",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tsn2",
+   "name": "TSN2",
+   "logo": "https://www.bellmedia.ca/lede/wp-content/uploads/2024/09/18581592_10155403529061055_8240563011649656197_n.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/n8b6znpc-4841",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tsn3",
+   "name": "TSN3",
+   "logo": "https://www.bellmedia.ca/lede/wp-content/uploads/2024/09/18581592_10155403529061055_8240563011649656197_n.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/nk28fbsy-5863",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tsn4",
+   "name": "TSN4",
+   "logo": "https://www.bellmedia.ca/lede/wp-content/uploads/2024/09/18581592_10155403529061055_8240563011649656197_n.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/oyndbpro-9756",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tsn5",
+   "name": "TSN5",
+   "logo": "https://www.bellmedia.ca/lede/wp-content/uploads/2024/09/18581592_10155403529061055_8240563011649656197_n.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/3gfmmljg-8556",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tudn",
+   "name": "TUDN",
+   "logo": "https://cdn.aptoide.com/imgs/e/e/6/ee65573e3ed2c5fcafa0191860afdf51_fgraphic.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/q2u5urq3-3910",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "tyc-sports-internacional",
+   "name": "TYC Sports Internacional",
+   "logo": "https://assets.goal.com/images/v3/blta396e76391fffdfa/TyC_Sports_logo.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/gq4ysifk-1154",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "ufc-fight-pass-24-7",
+   "name": "UFC Fight Pass 24/7",
+   "logo": "https://fightrecord.co.uk/wp-content/uploads/2020/12/ufc-fight-pass-lion-fight-muay-thai.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/c2g6ggzm-2981",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "unimas",
+   "name": "UniMas",
+   "logo": "https://www.cabletv.com/app/uploads/2026/01/UniMas-Channel-Guide.webp",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/bwmdfd5u-3733",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "unite8-sports-1-zee-caf",
+   "name": "Unite8 Sports 1 / ZEE CAFÉ",
+   "logo": "https://exchange4media.gumlet.io/news-photo/155155-Z1.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Stream 1",
+     "url": "https://prodigyliquise.ddns.net/tnxwmkhb-3003",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "univision",
+   "name": "Univision",
+   "logo": "https://tvnewscheck.com/wp-content/uploads/2018/08/Univision_logo_hi.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/13knzaci-8056",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "usa-network",
+   "name": "USA Network",
+   "logo": "https://variety.com/wp-content/uploads/2013/10/usa-network-logo1.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/nloc37sc-2693",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "wapa-america",
+   "name": "WAPA America",
+   "logo": "https://m.media-amazon.com/images/I/81AEkpHaIPL._SL1920_.png",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/mi0i094s-121",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "wapa-deportes",
+   "name": "WAPA Deportes",
+   "logo": "https://i.ibb.co/pBzhsJ17/WAPA-Deportes.jpg",
+   "genre": 1,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/aataox5b-8264",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "willow-cricket",
+   "name": "Willow Cricket",
+   "logo": "https://mgpindia.com/wp-content/uploads/2021/10/willow-logo.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/spd8gpoh-6586",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "willow-cricket-2",
+   "name": "Willow Cricket 2",
+   "logo": "https://d229kpbsb5jevy.cloudfront.net/tv/1920/1080/languages/WILLOW-2.jpg",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "TimStreams",
+     "url": "https://prodigyliquise.ddns.net/14quawd5-8819",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "ziggo-sport-1-nl",
+   "name": "Ziggo Sport 1 NL",
+   "logo": "https://iili.io/o9kw1G2.png",
+   "genre": 2,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Stream 1",
+     "url": "https://prodigyliquise.ddns.net/igt9rkg7-6621",
+     "vip": false
+    }
+   ]
+  },
+  {
+   "url": "hbo-malaysia",
+   "name": "HBO Malaysia",
+   "logo": "https://iili.io/oovH2nV.png",
+   "genre": 4,
+   "vip": false,
+   "viewers": 0,
+   "streams": [
+    {
+     "name": "Stream 1",
+     "url": "https://prodigyliquise.ddns.net/pr9jkugr-3582",
+     "vip": false
+    }
+   ]
+  }
+ ],
+ "genres": [
+  {
+   "id": 1,
+   "name": "Entertainment"
+  },
+  {
+   "id": 2,
+   "name": "Sports"
+  },
+  {
+   "id": 3,
+   "name": "Cartoons"
+  },
+  {
+   "id": 4,
+   "name": "Movies/Cinema"
+  },
+  {
+   "id": 5,
+   "name": "News/Politics"
+  }
+ ]
+}

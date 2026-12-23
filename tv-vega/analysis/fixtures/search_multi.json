@@ -1,0 +1,679 @@
+{
+ "page": 1,
+ "results": [
+  {
+   "adult": false,
+   "backdrop_path": "/fAccm71iLrz8MTZ5ite2hgWV7I4.jpg",
+   "genre_ids": [
+    878,
+    12
+   ],
+   "id": 438631,
+   "title": "Dune",
+   "original_language": "en",
+   "original_title": "Dune",
+   "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
+   "popularity": 119.2791,
+   "poster_path": "/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+   "release_date": "2021-09-15",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.789,
+   "vote_count": 16417,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
+   "genre_ids": [
+    878,
+    18,
+    28
+   ],
+   "id": 1170608,
+   "title": "Dune: Part Three",
+   "original_language": "en",
+   "original_title": "Dune: Part Three",
+   "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+   "popularity": 399.3686,
+   "poster_path": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+   "release_date": "2026-12-15",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.46,
+   "vote_count": 642,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
+   "genre_ids": [
+    878,
+    12
+   ],
+   "id": 693134,
+   "title": "Dune: Part Two",
+   "original_language": "en",
+   "original_title": "Dune: Part Two",
+   "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+   "popularity": 130.8093,
+   "poster_path": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+   "release_date": "2024-02-27",
+   "softcore": false,
+   "video": false,
+   "vote_average": 8.144,
+   "vote_count": 9419,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/lBoHzOgft2QfpjkVVvZCqeM4ttT.jpg",
+   "genre_ids": [
+    10765,
+    18,
+    10759
+   ],
+   "id": 90228,
+   "name": "Dune: Prophecy",
+   "original_language": "en",
+   "original_name": "Dune: Prophecy",
+   "overview": "Ten thousand years before the ascension of Paul Atreides, sisters Valya and Tula Harkonnen establish the fabled sect and female order that would become known as the Bene Gesserit to control the future of humankind.",
+   "popularity": 26.9937,
+   "poster_path": "/oWVohNsxkxA3u92EzRo8fTuXIS0.jpg",
+   "first_air_date": "2024-11-17",
+   "softcore": false,
+   "vote_average": 7.22,
+   "vote_count": 722,
+   "media_type": "tv",
+   "origin_country": [
+    "US"
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/5wJ2tckpvwcxGCAgZiccodwEJpf.jpg",
+   "genre_ids": [
+    28,
+    878,
+    12
+   ],
+   "id": 841,
+   "title": "Dune",
+   "original_language": "en",
+   "original_title": "Dune",
+   "overview": "In the year 10,191, the most precious substance in the universe is the spice Melange. The spice extends life. The spice expands consciousness. The spice is vital to space travel.  The spice exists on only one planet in the entire universe, the vast desert planet Arrakis, also known as Dune.  Its native inhabitants, the Fremen, have long held a prophecy that a man would come, a messiah who would lead them to true freedom.",
+   "popularity": 20.6749,
+   "poster_path": "/4kJmUCE7mkVJjXa7A0g2rY4IGTm.jpg",
+   "release_date": "1984-12-14",
+   "softcore": false,
+   "video": false,
+   "vote_average": 6.203,
+   "vote_count": 3690,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/rAJmWCqmEeRwlV5CxzbeQ3lSN5N.jpg",
+   "genre_ids": [
+    10765,
+    10759,
+    18
+   ],
+   "id": 19566,
+   "name": "Frank Herbert's Dune",
+   "original_language": "en",
+   "original_name": "Frank Herbert's Dune",
+   "overview": "In the year 10,191, the most precious substance in the universe is the spice Melange. The spice extends life. The spice expands consciousness. The spice is vital to space travel. The spice exists on only one planet in the entire universe, the vast desert planet Arrakis, also known as Dune. Its native inhabitants, the Fremen, have long held a prophecy that a man would come, a messiah who would lead them to true freedom.",
+   "popularity": 9.1548,
+   "poster_path": "/iIf5XeuuBKPtG6H7MfWLirbJGrQ.jpg",
+   "first_air_date": "2000-12-03",
+   "softcore": false,
+   "vote_average": 6.8,
+   "vote_count": 402,
+   "media_type": "tv",
+   "origin_country": [
+    "US"
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/l6bFb6gurrDwja9w7wcyhZPBBpG.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 86046,
+   "name": "Le temps d'une paix",
+   "original_language": "fr",
+   "original_name": "Le temps d'une paix",
+   "overview": "",
+   "popularity": 9.4633,
+   "poster_path": "/9ohxN0ekXsLzKgOG9op46axpyEY.jpg",
+   "first_air_date": "1980-10-29",
+   "softcore": false,
+   "vote_average": 9.0,
+   "vote_count": 1,
+   "media_type": "tv",
+   "origin_country": [
+    "CA"
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/vnd5yDWhO2KH4zsZQ88hxjtZwXt.jpg",
+   "genre_ids": [
+    16,
+    9648,
+    53
+   ],
+   "id": 697620,
+   "title": "Dune",
+   "original_language": "hu",
+   "original_title": "Dűne",
+   "overview": "Sounds as witnesses. They blurr into memories, half-dreams, it is undecided if they are real or not. A fluctuation between imagination and reality.",
+   "popularity": 0.6614,
+   "poster_path": "/CecUPdnnP22wV1NoRFQaG231zj.jpg",
+   "release_date": "2020-06-15",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.4,
+   "vote_count": 37,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/lDVl2jf6VB8ODl1olZ6FLvOV1gX.jpg",
+   "genre_ids": [
+    53,
+    9648,
+    80
+   ],
+   "id": 915935,
+   "title": "Anatomy of a Fall",
+   "original_language": "fr",
+   "original_title": "Anatomie d'une chute",
+   "overview": "A woman is suspected of her husband's murder, and their blind son faces a moral dilemma as the sole witness.",
+   "popularity": 12.577,
+   "poster_path": "/1ho0d4LNZw3Y0voeKmSvPSgJOJ2.jpg",
+   "release_date": "2023-08-23",
+   "softcore": false,
+   "video": false,
+   "vote_average": 7.508,
+   "vote_count": 3684,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/eXUaXcwvuqzWcMNA2Uh1Qfljlfx.jpg",
+   "genre_ids": [
+    10765,
+    10759
+   ],
+   "id": 9156,
+   "name": "Frank Herbert's Children of Dune",
+   "original_language": "en",
+   "original_name": "Frank Herbert's Children of Dune",
+   "overview": "Twelve years following the events of Dune, the Atreides family must overcome a conspiracy that threatens to destroy their legacy and undermine their House in the eyes of The Empire. Only Paul's children can prevent this catastrophe from destroying everything and saving House Atreides from this malevolent force.",
+   "popularity": 10.2429,
+   "poster_path": "/yCP8lKXBMtcG1CU9K3NsWlu1RgF.jpg",
+   "first_air_date": "2003-03-16",
+   "softcore": false,
+   "vote_average": 6.917,
+   "vote_count": 264,
+   "media_type": "tv",
+   "origin_country": [
+    "US"
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": null,
+   "genre_ids": [
+    18,
+    80
+   ],
+   "id": 627150,
+   "title": "Dune",
+   "original_language": "ru",
+   "original_title": "Бархан",
+   "overview": "A completely prosperous couple on their own brand new Volga got lost in the desert. And when they joyfully rushed towards the truck, counting on help, it turned out that there were two recidivists in the cab who had just escaped from the colony ...",
+   "popularity": 0.346,
+   "poster_path": "/f1G59dEnJ6NNE0kibsKJcJBMeta.jpg",
+   "release_date": "1989-04-19",
+   "softcore": false,
+   "video": false,
+   "vote_average": 6.7,
+   "vote_count": 3,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "id": 3084139,
+   "name": "Aggy Dune",
+   "original_name": "Aggy Dune",
+   "popularity": 0.4286,
+   "media_type": "person",
+   "gender": 2,
+   "known_for_department": "Acting",
+   "profile_path": "/z7hWsshBaVFhNaRYkEnzuLDWlyu.jpg",
+   "known_for": [
+    {
+     "adult": false,
+     "backdrop_path": "/5WpDhpCOAsrkVMehbwjXLQY4Fut.jpg",
+     "id": 782150,
+     "title": "Workhorse Queen",
+     "original_title": "Workhorse Queen",
+     "overview": "After an unlikely casting onto a reality television show, 47-year old suburban telemarketer Ed Popil leaves his job to pursue a full-time entertainment industry career as his drag queen alter ego, 1960’s era housewife Mrs. Kasha Davis.",
+     "poster_path": "/rnZ5w0rGf8qDS4XZepsBgDCl924.jpg",
+     "media_type": "movie",
+     "original_language": "en",
+     "genre_ids": [
+      99
+     ],
+     "popularity": 1.0582,
+     "release_date": "2021-05-08",
+     "softcore": false,
+     "video": false,
+     "vote_average": 5.6,
+     "vote_count": 7
+    },
+    {
+     "adult": false,
+     "backdrop_path": "/c6c7RyX97X3Pr2MgI50QdLeVmbE.jpg",
+     "id": 8514,
+     "name": "RuPaul's Drag Race",
+     "original_name": "RuPaul's Drag Race",
+     "overview": "Join RuPaul, the world's most famous drag queen, as the host, mentor and judge for the ultimate in drag queen competitions. The top drag queens in the U.S. will vie for drag stardom as RuPaul, in full glamazon drag, will reign supreme in all judging and eliminations while helping guide the contestants as they prepare for each challenge.",
+     "poster_path": "/5uJqA1IwhY1z9MEyGWBOiMiKODp.jpg",
+     "media_type": "tv",
+     "original_language": "en",
+     "genre_ids": [
+      10764
+     ],
+     "popularity": 75.8294,
+     "first_air_date": "2009-02-02",
+     "softcore": false,
+     "vote_average": 7.4,
+     "vote_count": 304,
+     "origin_country": [
+      "US"
+     ]
+    },
+    {
+     "adult": false,
+     "backdrop_path": "/uk2uZ4RYHgp84PxKFQ3YcNrLKqd.jpg",
+     "id": 38409,
+     "name": "RuPaul's Drag Race: UNTUCKED",
+     "original_name": "RuPaul's Drag Race: UNTUCKED",
+     "overview": "The access-all-areas pass to the drama that you didn't see on the runway—the backstage bitchiness, the catfights, the struggles, the tears and the secrets. See what happens behind the scenes of RuPaul's Drag Race when the queens let their tucks breathe... and let their emotions flow.",
+     "poster_path": "/NPVbPCoLmpq99rJ6O1xrBxfXKs.jpg",
+     "media_type": "tv",
+     "original_language": "en",
+     "genre_ids": [
+      10764
+     ],
+     "popularity": 30.9985,
+     "first_air_date": "2010-02-01",
+     "softcore": false,
+     "vote_average": 5.9,
+     "vote_count": 52,
+     "origin_country": [
+      "US"
+     ]
+    }
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/3HpMbtAvtxn2CWlKHWi5lM8jVGC.jpg",
+   "genre_ids": [
+    18
+   ],
+   "id": 271683,
+   "title": "The Dune",
+   "original_language": "fr",
+   "original_title": "La dune",
+   "overview": "Through the course of several accidents and chance encounters, Hanoch and Ruben will meet and each of them will have to face a page of his personal history, a page that they both need to turn for good.",
+   "popularity": 0.3916,
+   "poster_path": "/qNnFzvRyXk0FkHOGuxS4jWqj1vO.jpg",
+   "release_date": "2014-08-13",
+   "softcore": false,
+   "video": false,
+   "vote_average": 5.5,
+   "vote_count": 21,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "id": 1482685,
+   "name": "Nea Dune",
+   "original_name": "Nea Dune",
+   "popularity": 0.5005,
+   "media_type": "person",
+   "gender": 1,
+   "known_for_department": "Acting",
+   "profile_path": null,
+   "known_for": [
+    {
+     "adult": false,
+     "backdrop_path": "/aJn9XeesqsrSLKcHfHP4u5985hn.jpg",
+     "id": 283995,
+     "title": "Guardians of the Galaxy Vol. 2",
+     "original_title": "Guardians of the Galaxy Vol. 2",
+     "overview": "The Guardians must fight to keep their newfound family together as they unravel the mysteries of Peter Quill's true parentage.",
+     "poster_path": "/y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg",
+     "media_type": "movie",
+     "original_language": "en",
+     "genre_ids": [
+      878,
+      12,
+      28
+     ],
+     "popularity": 24.8749,
+     "release_date": "2017-04-25",
+     "softcore": false,
+     "video": false,
+     "vote_average": 7.606,
+     "vote_count": 23974
+    },
+    {
+     "adult": false,
+     "backdrop_path": "/uSB5Qjieirfvy5nUoCyWaGzOizY.jpg",
+     "id": 1061474,
+     "title": "Superman",
+     "original_title": "Superman",
+     "overview": "Superman, a journalist in Metropolis, embarks on a journey to reconcile his Kryptonian heritage with his human upbringing as Clark Kent.",
+     "poster_path": "/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+     "media_type": "movie",
+     "original_language": "en",
+     "genre_ids": [
+      878,
+      12,
+      28
+     ],
+     "popularity": 24.9612,
+     "release_date": "2025-07-09",
+     "softcore": false,
+     "video": false,
+     "vote_average": 7.305,
+     "vote_count": 5945
+    },
+    {
+     "adult": false,
+     "backdrop_path": "/xtHonIIIQXverDQM08TMQXjn9Fe.jpg",
+     "id": 214756,
+     "title": "Ted 2",
+     "original_title": "Ted 2",
+     "overview": "Newlywed couple Ted and Tami-Lynn want to have a baby, but in order to qualify to be a parent, Ted will have to prove he's a person in a court of law.",
+     "poster_path": "/38C91I7Xft0gyY7BITm8i4yvuRb.jpg",
+     "media_type": "movie",
+     "original_language": "en",
+     "genre_ids": [
+      35,
+      14
+     ],
+     "popularity": 12.6495,
+     "release_date": "2015-06-25",
+     "softcore": false,
+     "video": false,
+     "vote_average": 6.3,
+     "vote_count": 8354
+    }
+   ]
+  },
+  {
+   "adult": false,
+   "id": 3193287,
+   "name": "Dune Kossatz",
+   "original_name": "Dune Kossatz",
+   "popularity": 0.1694,
+   "media_type": "person",
+   "gender": 0,
+   "known_for_department": "Acting",
+   "profile_path": null,
+   "known_for": [
+    {
+     "adult": false,
+     "backdrop_path": "/muSdbwHzlwEtam7gdUWmqFYukZb.jpg",
+     "id": 68716,
+     "title": "Venus & Vegas",
+     "original_title": "Venus & Vegas",
+     "overview": "When three Vegas buddies attempt the score of a lifetime, they have to walk a fine line between their girlfriends who want their heads, and the mobsters who want them dead.",
+     "poster_path": "/m67gJbZrhhWh8mK6Z2WcbDoY78G.jpg",
+     "media_type": "movie",
+     "original_language": "en",
+     "genre_ids": [
+      28,
+      35
+     ],
+     "popularity": 1.1547,
+     "release_date": "2010-11-01",
+     "softcore": false,
+     "video": false,
+     "vote_average": 4.0,
+     "vote_count": 27
+    },
+    {
+     "adult": false,
+     "backdrop_path": "/k16YijUgyXWnDCQPLTuVr7dVPFl.jpg",
+     "id": 1940,
+     "name": "Entourage",
+     "original_name": "Entourage",
+     "overview": "Film star Vince Chase navigates the vapid terrain of Los Angeles with a close circle of friends and his trusty agent.",
+     "poster_path": "/pDueLVvdrR2jSMrQ2pFXI9ff5zB.jpg",
+     "media_type": "tv",
+     "original_language": "en",
+     "genre_ids": [
+      35,
+      18
+     ],
+     "popularity": 49.4825,
+     "first_air_date": "2004-07-18",
+     "softcore": false,
+     "vote_average": 7.378,
+     "vote_count": 713,
+     "origin_country": [
+      "US"
+     ]
+    },
+    {
+     "adult": false,
+     "backdrop_path": "/mlEkLMkyL9ldRz4fnLANV4XsHsl.jpg",
+     "id": 2389,
+     "name": "Las Vegas",
+     "original_name": "Las Vegas",
+     "overview": "Ed Deline is a strict ex-CIA officer who went from being Head of Security to becoming President of Operations of the Montecito, whose job is to run the day-to-day operations of the casino. Following his departure, former Marine Danny McCoy, Ed's former protégé, becomes the Montecito's new President of Operations.",
+     "poster_path": "/AknZ6uDYvswlIrUKDm2Nte32xge.jpg",
+     "media_type": "tv",
+     "original_language": "en",
+     "genre_ids": [
+      18,
+      10759,
+      80
+     ],
+     "popularity": 37.6016,
+     "first_air_date": "2003-09-22",
+     "softcore": false,
+     "vote_average": 7.014,
+     "vote_count": 283,
+     "origin_country": [
+      "US"
+     ]
+    }
+   ]
+  },
+  {
+   "adult": false,
+   "id": 4969607,
+   "name": "Nicky Dune",
+   "original_name": "Nicky Dune",
+   "popularity": 0.1686,
+   "media_type": "person",
+   "gender": 0,
+   "known_for_department": "Acting",
+   "profile_path": "/xrUoc8RgTJ9ksDH8NQkKRq4WqcW.jpg",
+   "known_for": [
+    {
+     "adult": false,
+     "backdrop_path": "/lHuKjDlEcdiyu3Lgx67FMAOq3Pd.jpg",
+     "id": 1363464,
+     "title": "The Aegean",
+     "original_title": "The Aegean",
+     "overview": "A widowed Greek fisherman and a teenage refugee form an emotional bond while sailing the azure waters of the Aegean Sea.",
+     "poster_path": "/dOj9xbUbSBcmZOZJeIvHB7z5CoH.jpg",
+     "media_type": "movie",
+     "original_language": "en",
+     "genre_ids": [
+      18
+     ],
+     "popularity": 0.5988,
+     "release_date": "2024-10-26",
+     "softcore": false,
+     "video": false,
+     "vote_average": 6.0,
+     "vote_count": 3
+    },
+    {
+     "adult": false,
+     "backdrop_path": null,
+     "id": 1497591,
+     "title": "Too Young for Love",
+     "original_title": "Too Young for Love",
+     "overview": "Two teenagers, blissfully in love, have notions of performing together and becoming pop stars. Their illusions shatter to delusions when one of the lovebird's family leaves the country for good, throwing their relationship into chaos.",
+     "poster_path": null,
+     "media_type": "movie",
+     "original_language": "en",
+     "genre_ids": [],
+     "popularity": 0.2963,
+     "release_date": "2024-05-01",
+     "softcore": false,
+     "video": false,
+     "vote_average": 0.0,
+     "vote_count": 0
+    }
+   ]
+  },
+  {
+   "adult": false,
+   "id": 2522265,
+   "name": "Herman Dune",
+   "original_name": "Herman Dune",
+   "popularity": 0.0988,
+   "media_type": "person",
+   "gender": 0,
+   "known_for_department": "Writing",
+   "profile_path": null,
+   "known_for": [
+    {
+     "adult": false,
+     "backdrop_path": null,
+     "id": 667387,
+     "title": "Morts à l'aveugle",
+     "original_title": "Morts à l'aveugle",
+     "overview": "Las Sangres 1856. Women from a small religious community are found dead and mutilated. Jakob the patriarch of the community asks James, a taciturn cow-boy to investigate the murders.",
+     "poster_path": "/n2cL4qmJeoxlNA0hKztyi31adp6.jpg",
+     "media_type": "movie",
+     "original_language": "fr",
+     "genre_ids": [
+      37
+     ],
+     "popularity": 0.7615,
+     "release_date": "2020-01-25",
+     "softcore": false,
+     "video": false,
+     "vote_average": 10.0,
+     "vote_count": 1
+    }
+   ]
+  },
+  {
+   "adult": false,
+   "id": 4063700,
+   "name": "Dune Ketelaar",
+   "original_name": "Dune Ketelaar",
+   "popularity": 0.2067,
+   "media_type": "person",
+   "gender": 0,
+   "known_for_department": "Lighting",
+   "profile_path": null,
+   "known_for": [
+    {
+     "adult": false,
+     "backdrop_path": null,
+     "id": 1127299,
+     "title": "Mannequin",
+     "original_title": "Mannequin",
+     "overview": "An aspiring photographer trying to make a name for himself stumbles upon a mannequin that he thinks can help him achieve just that.",
+     "poster_path": "/aRAXm7ruFvKfxF90SmWIzfS8LOo.jpg",
+     "media_type": "movie",
+     "original_language": "en",
+     "genre_ids": [
+      27,
+      53,
+      18
+     ],
+     "popularity": 0.5312,
+     "release_date": "",
+     "softcore": false,
+     "video": false,
+     "vote_average": 0.0,
+     "vote_count": 0
+    }
+   ]
+  },
+  {
+   "adult": false,
+   "backdrop_path": "/3BBwgGaZmM8KqEdCqovoTwLQHBY.jpg",
+   "genre_ids": [
+    878,
+    27,
+    12
+   ],
+   "id": 881460,
+   "title": "Planet Dune",
+   "original_language": "en",
+   "original_title": "Planet Dune",
+   "overview": "A crew on a mission to rescue a marooned base on a desert planet turns deadly when the crew finds themselves hunted and attacked by the planet’s apex predators: giant sand worms.",
+   "popularity": 1.8963,
+   "poster_path": "/cPSPghn6tr6fGY6hTi78SrxBcqY.jpg",
+   "release_date": "2021-10-29",
+   "softcore": false,
+   "video": false,
+   "vote_average": 5.033,
+   "vote_count": 75,
+   "media_type": "movie"
+  },
+  {
+   "adult": false,
+   "id": 1325979,
+   "name": "Dune Landenberg",
+   "original_name": "Dune Landenberg",
+   "popularity": 0.3431,
+   "media_type": "person",
+   "gender": 0,
+   "known_for_department": "Acting",
+   "profile_path": null,
+   "known_for": [
+    {
+     "adult": false,
+     "backdrop_path": null,
+     "id": 272891,
+     "title": "On dirait le sud",
+     "original_title": "On dirait le sud",
+     "overview": "A young, recently divorced father attempts a reconciliation with his wife and children. Accompanied by a friend from work, who thinks he is going off for a few quiet days by the seaside, he turns up unexpectedly at the little house in the south of France where his family has moved to. Too anxious to go back home, in too much of a hurry to explain himself, he draws everyone into a weekend that is explosive but rich in incident.",
+     "poster_path": "/3MsWtMRmzCb7qM1IGu4DzARzONn.jpg",
+     "media_type": "movie",
+     "original_language": "en",
+     "genre_ids": [],
+     "popularity": 0.5367,
+     "release_date": "2002-08-01",
+     "softcore": false,
+     "video": false,
+     "vote_average": 9.0,
+     "vote_count": 1
+    }
+   ]
+  }
+ ],
+ "total_pages": 67,
+ "total_results": 1334
+}

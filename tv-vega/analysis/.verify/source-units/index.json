@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "type": "index",
+  "appType": "native",
+  "classification": "webview_shell",
+  "sourceRole": "migration",
+  "labels": [
+    "route_override"
+  ],
+  "counts": {
+    "screen": 1,
+    "service": 0,
+    "receiver": 0,
+    "provider": 0,
+    "application": 1,
+    "worker": 0,
+    "dependency": 16,
+    "data_file": 0,
+    "raster_asset": 2,
+    "vector": 0,
+    "font": 4,
+    "media": 0
+  },
+  "unverifiable": [
+    {
+      "type": "dependency",
+      "reason": "some dependencies are not literal coordinates or catalog entries (ext maps, buildSrc objects, apply from, add()): app/build.gradle.kts"
+    }
+  ],
+  "collisions": [],
+  "notes": []
+}

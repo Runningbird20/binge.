@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "type": "dependency",
+  "units": [
+    {
+      "id": "dependency:activity-compose",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.activity:activity-compose",
+      "framework": true
+    },
+    {
+      "id": "dependency:coil-compose",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "io.coil-kt:coil-compose"
+    },
+    {
+      "id": "dependency:foundation",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.compose.foundation:foundation",
+      "framework": true
+    },
+    {
+      "id": "dependency:kotlinx-coroutines-android",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+      "framework": true
+    },
+    {
+      "id": "dependency:kotlinx-serialization-json",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "framework": true
+    },
+    {
+      "id": "dependency:lifecycle-runtime-compose",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.lifecycle:lifecycle-runtime-compose",
+      "framework": true
+    },
+    {
+      "id": "dependency:material-icons-extended",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.compose.material:material-icons-extended",
+      "framework": true
+    },
+    {
+      "id": "dependency:media3-datasource-okhttp",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.media3:media3-datasource-okhttp",
+      "framework": true
+    },
+    {
+      "id": "dependency:media3-exoplayer",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.media3:media3-exoplayer",
+      "framework": true
+    },
+    {
+      "id": "dependency:media3-exoplayer-dash",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.media3:media3-exoplayer-dash",
+      "framework": true
+    },
+    {
+      "id": "dependency:media3-exoplayer-hls",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.media3:media3-exoplayer-hls",
+      "framework": true
+    },
+    {
+      "id": "dependency:media3-ui",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.media3:media3-ui",
+      "framework": true
+    },
+    {
+      "id": "dependency:okhttp",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "com.squareup.okhttp3:okhttp"
+    },
+    {
+      "id": "dependency:tv-material",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.tv:tv-material",
+      "framework": true
+    },
+    {
+      "id": "dependency:ui",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.compose.ui:ui",
+      "framework": true
+    },
+    {
+      "id": "dependency:webkit",
+      "type": "dependency",
+      "source": "app/build.gradle.kts",
+      "coordinates": "androidx.webkit:webkit",
+      "framework": true
+    }
+  ]
+}
