@@ -1,4 +1,4 @@
-import { createCollectionFeed, fillParams, visibleCollections } from './collections';
+import { createCollectionFeed, fillParams, topicLine, visibleCollections } from './collections';
 import data from '../../public/collections.json';
 
 const tmdb = (id, date, extra = {}) => ({ id, title: `T${id}`, release_date: date, ...extra });
@@ -22,10 +22,29 @@ test('every collection in the list is well formed and its group exists', () => {
     expect(ids.has(c.id)).toBe(false);
     ids.add(c.id);
     expect(c.title && c.subtitle && c.sources.length).toBeTruthy();
+    // One line on a set's card, even two to a row on a 360px phone (about
+    // 130px at 0.8rem: "Highest grossing ever" is as wide as fits).
+    expect(c.subtitle.length).toBeLessThanOrEqual(24);
     for (const s of c.sources) expect(['discover', 'list', 'collection', 'titles', 'person']).toContain(s.type);
   }
   expect(data.collections.length).toBeGreaterThan(100);
-  expect(data.collections.filter((c) => c.group === 'malayalam').length).toBeGreaterThan(10);
+  // Malayalam is one set, every Malayalam film and series, first in Around
+  // the world, the first topic.
+  const world = data.collections.filter((c) => c.group === 'languages');
+  expect(data.groups[0].id).toBe('languages');
+  expect(world[0]).toMatchObject({ id: 'malayalam', title: 'Malayalam' });
+  expect(world[0].sources.map((s) => `${s.media}:${s.params.with_original_language}`)).toEqual(['movie:ml', 'tv:ml']);
+  const malayalamOnly = data.collections.filter((c) => c.sources.every((s) => s.params?.with_original_language === 'ml'));
+  expect(malayalamOnly.map((c) => c.id)).toEqual(['malayalam']);
+});
+
+test('The Hunger Games has the prequels its TMDB collection leaves out', () => {
+  const set = data.collections.find((c) => c.id === 'hunger-games');
+  expect(set.sources).toEqual([
+    { type: 'collection', media: 'movie', ids: [131635] },
+    { type: 'titles', media: 'movie', ids: [695721, 1300968] }, // Songbirds & Snakes, Sunrise on the Reaping
+  ]);
+  expect(set.order).toBe('release');
 });
 
 test('restricted profiles lose the mature sets, and empty groups with them', () => {
@@ -64,4 +83,13 @@ test('a limit stops the set (All-time top 100)', async () => {
   expect((await feed.next()).length).toBe(20);
   expect((await feed.next()).length).toBe(10);
   expect(feed.done).toBe(true);
+});
+
+test('a topic tile names its first two sets and counts the rest', () => {
+  const sets = (...titles) => ({ collections: titles.map((title) => ({ title })) });
+  expect(topicLine(sets('Marvel Studios', 'DC', 'Star Wars', 'Harry Potter', 'Bond'))).toBe('Marvel Studios, DC and 3 more');
+  expect(topicLine(sets('Pixar', 'Studio Ghibli', 'DreamWorks'))).toBe('Pixar, Studio Ghibli and DreamWorks');
+  expect(topicLine(sets('Pixar', 'Studio Ghibli'))).toBe('Pixar and Studio Ghibli');
+  expect(topicLine(sets('Pixar'))).toBe('Pixar');
+  expect(topicLine(sets())).toBe('');
 });

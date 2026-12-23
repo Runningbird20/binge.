@@ -2,8 +2,8 @@
  "version": 1,
  "groups": [
   {
-   "id": "malayalam",
-   "title": "Malayalam"
+   "id": "languages",
+   "title": "Around the world"
   },
   {
    "id": "franchises",
@@ -12,10 +12,6 @@
   {
    "id": "holidays",
    "title": "Holidays"
-  },
-  {
-   "id": "languages",
-   "title": "Around the world"
   },
   {
    "id": "top",
@@ -44,10 +40,10 @@
  ],
  "collections": [
   {
-   "id": "malayalam-popular",
-   "group": "malayalam",
-   "title": "Malayalam movies",
-   "subtitle": "The most watched Malayalam films right now",
+   "id": "malayalam",
+   "group": "languages",
+   "title": "Malayalam",
+   "subtitle": "Every film and series",
    "sources": [
     {
      "type": "discover",
@@ -57,101 +53,7 @@
       "sort_by": "popularity.desc",
       "primary_release_date.lte": "{today+30}"
      }
-    }
-   ]
-  },
-  {
-   "id": "malayalam-new",
-   "group": "malayalam",
-   "title": "New Malayalam releases",
-   "subtitle": "In theatres and just out, newest first",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "ml",
-      "sort_by": "primary_release_date.desc",
-      "primary_release_date.lte": "{today+30}",
-      "vote_count.gte": "1"
-     }
-    }
-   ]
-  },
-  {
-   "id": "malayalam-top",
-   "group": "malayalam",
-   "title": "Malayalam all-time greats",
-   "subtitle": "The highest rated Malayalam films",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "ml",
-      "sort_by": "vote_average.desc",
-      "vote_count.gte": "40"
-     }
-    }
-   ]
-  },
-  {
-   "id": "malayalam-classics",
-   "group": "malayalam",
-   "title": "Malayalam classics",
-   "subtitle": "Before 2000: Kireedam, Manichitrathazhu, Sandhesam and more",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "ml",
-      "sort_by": "vote_count.desc",
-      "primary_release_date.lte": "1999-12-31"
-     }
-    }
-   ]
-  },
-  {
-   "id": "malayalam-thrillers",
-   "group": "malayalam",
-   "title": "Malayalam thrillers",
-   "subtitle": "Crime, mystery and suspense",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "ml",
-      "with_genres": "53|80|9648",
-      "sort_by": "vote_count.desc"
-     }
-    }
-   ]
-  },
-  {
-   "id": "malayalam-comedy",
-   "group": "malayalam",
-   "title": "Malayalam comedies",
-   "subtitle": "Feel-good and laugh-out-loud",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "ml",
-      "with_genres": "35",
-      "sort_by": "vote_count.desc"
-     }
-    }
-   ]
-  },
-  {
-   "id": "malayalam-series",
-   "group": "malayalam",
-   "title": "Malayalam series",
-   "subtitle": "Shows made in Malayalam",
-   "sources": [
+    },
     {
      "type": "discover",
      "media": "tv",
@@ -164,119 +66,243 @@
    ]
   },
   {
-   "id": "star-mohanlal",
-   "group": "malayalam",
-   "title": "Mohanlal",
-   "subtitle": "Mohanlal's films, newest first",
+   "id": "bollywood",
+   "group": "languages",
+   "title": "Bollywood",
+   "subtitle": "Hindi hits right now",
    "sources": [
     {
      "type": "discover",
      "media": "movie",
      "params": {
-      "with_cast": "82732",
-      "sort_by": "primary_release_date.desc",
+      "with_original_language": "hi",
+      "sort_by": "popularity.desc",
       "primary_release_date.lte": "{today+30}"
      }
     }
    ]
   },
   {
-   "id": "star-mammootty",
-   "group": "malayalam",
-   "title": "Mammootty",
-   "subtitle": "Mammootty's films, newest first",
+   "id": "tamil",
+   "group": "languages",
+   "title": "Tamil cinema",
+   "subtitle": "Kollywood hits now",
    "sources": [
     {
      "type": "discover",
      "media": "movie",
      "params": {
-      "with_cast": "124111",
-      "sort_by": "primary_release_date.desc",
+      "with_original_language": "ta",
+      "sort_by": "popularity.desc",
       "primary_release_date.lte": "{today+30}"
      }
     }
    ]
   },
   {
-   "id": "star-fahadh",
-   "group": "malayalam",
-   "title": "Fahadh Faasil",
-   "subtitle": "Fahadh Faasil's films, newest first",
+   "id": "telugu",
+   "group": "languages",
+   "title": "Telugu cinema",
+   "subtitle": "Tollywood hits now",
    "sources": [
     {
      "type": "discover",
      "media": "movie",
      "params": {
-      "with_cast": "1072750",
-      "sort_by": "primary_release_date.desc",
+      "with_original_language": "te",
+      "sort_by": "popularity.desc",
       "primary_release_date.lte": "{today+30}"
      }
     }
    ]
   },
   {
-   "id": "star-dulquer",
-   "group": "malayalam",
-   "title": "Dulquer Salmaan",
-   "subtitle": "Dulquer Salmaan's films, newest first",
+   "id": "kannada",
+   "group": "languages",
+   "title": "Kannada cinema",
+   "subtitle": "Sandalwood hits now",
    "sources": [
     {
      "type": "discover",
      "media": "movie",
      "params": {
-      "with_cast": "1115225",
-      "sort_by": "primary_release_date.desc",
+      "with_original_language": "kn",
+      "sort_by": "popularity.desc",
       "primary_release_date.lte": "{today+30}"
      }
     }
    ]
   },
   {
-   "id": "star-prithviraj",
-   "group": "malayalam",
-   "title": "Prithviraj Sukumaran",
-   "subtitle": "Prithviraj Sukumaran's films, newest first",
+   "id": "indian-series",
+   "group": "languages",
+   "title": "Indian series",
+   "subtitle": "Shows from India",
+   "sources": [
+    {
+     "type": "discover",
+     "media": "tv",
+     "params": {
+      "with_original_language": "hi|ta|te|ml",
+      "sort_by": "popularity.desc",
+      "first_air_date.lte": "{today+30}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "k-dramas",
+   "group": "languages",
+   "title": "K-dramas",
+   "subtitle": "Korean drama series",
+   "sources": [
+    {
+     "type": "discover",
+     "media": "tv",
+     "params": {
+      "with_original_language": "ko",
+      "with_genres": "18",
+      "sort_by": "popularity.desc",
+      "first_air_date.lte": "{today+30}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "korean-films",
+   "group": "languages",
+   "title": "Korean films",
+   "subtitle": "Parasite and beyond",
    "sources": [
     {
      "type": "discover",
      "media": "movie",
      "params": {
-      "with_cast": "117690",
-      "sort_by": "primary_release_date.desc",
+      "with_original_language": "ko",
+      "sort_by": "vote_count.desc",
       "primary_release_date.lte": "{today+30}"
      }
     }
    ]
   },
   {
-   "id": "star-nivin",
-   "group": "malayalam",
-   "title": "Nivin Pauly",
-   "subtitle": "Nivin Pauly's films, newest first",
+   "id": "anime-series",
+   "group": "languages",
+   "title": "Anime series",
+   "subtitle": "Japanese animation",
+   "sources": [
+    {
+     "type": "discover",
+     "media": "tv",
+     "params": {
+      "with_original_language": "ja",
+      "with_genres": "16",
+      "sort_by": "popularity.desc",
+      "first_air_date.lte": "{today+30}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "anime-films",
+   "group": "languages",
+   "title": "Anime films",
+   "subtitle": "Animated from Japan",
    "sources": [
     {
      "type": "discover",
      "media": "movie",
      "params": {
-      "with_cast": "1071561",
-      "sort_by": "primary_release_date.desc",
+      "with_original_language": "ja",
+      "with_genres": "16",
+      "sort_by": "vote_count.desc",
       "primary_release_date.lte": "{today+30}"
      }
     }
    ]
   },
   {
-   "id": "star-tovino",
-   "group": "malayalam",
-   "title": "Tovino Thomas",
-   "subtitle": "Tovino Thomas's films, newest first",
+   "id": "spanish-series",
+   "group": "languages",
+   "title": "Spanish-language series",
+   "subtitle": "Series en español",
+   "sources": [
+    {
+     "type": "discover",
+     "media": "tv",
+     "params": {
+      "with_original_language": "es",
+      "sort_by": "popularity.desc",
+      "first_air_date.lte": "{today+30}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "turkish-dramas",
+   "group": "languages",
+   "title": "Turkish dramas",
+   "subtitle": "Dizi: Turkish series",
+   "sources": [
+    {
+     "type": "discover",
+     "media": "tv",
+     "params": {
+      "with_original_language": "tr",
+      "sort_by": "popularity.desc",
+      "first_air_date.lte": "{today+30}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c-dramas",
+   "group": "languages",
+   "title": "C-dramas",
+   "subtitle": "Chinese drama series",
+   "sources": [
+    {
+     "type": "discover",
+     "media": "tv",
+     "params": {
+      "with_original_language": "zh",
+      "with_genres": "18",
+      "sort_by": "popularity.desc",
+      "first_air_date.lte": "{today+30}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "french-films",
+   "group": "languages",
+   "title": "French films",
+   "subtitle": "Le cinéma français",
    "sources": [
     {
      "type": "discover",
      "media": "movie",
      "params": {
-      "with_cast": "1263974",
-      "sort_by": "primary_release_date.desc",
+      "with_original_language": "fr",
+      "sort_by": "vote_count.desc",
+      "primary_release_date.lte": "{today+30}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "japanese-films",
+   "group": "languages",
+   "title": "Japanese films",
+   "subtitle": "Japanese live action",
+   "sources": [
+    {
+     "type": "discover",
+     "media": "movie",
+     "params": {
+      "with_original_language": "ja",
+      "without_genres": "16",
+      "sort_by": "vote_count.desc",
       "primary_release_date.lte": "{today+30}"
      }
     }
@@ -286,7 +312,7 @@
    "id": "marvel",
    "group": "franchises",
    "title": "Marvel Studios",
-   "subtitle": "Marvel Studios films and series from Iron Man on, in release order",
+   "subtitle": "From Iron Man on",
    "sources": [
     {
      "type": "discover",
@@ -317,7 +343,7 @@
    "id": "dc",
    "group": "franchises",
    "title": "DC",
-   "subtitle": "Batman, Superman, Wonder Woman and the rest of DC",
+   "subtitle": "Gotham and beyond",
    "sources": [
     {
      "type": "discover",
@@ -344,7 +370,7 @@
    "id": "star-wars",
    "group": "franchises",
    "title": "Star Wars",
-   "subtitle": "The saga and its stories, in release order",
+   "subtitle": "The saga, in order",
    "sources": [
     {
      "type": "collection",
@@ -378,7 +404,7 @@
    "id": "wizarding-world",
    "group": "franchises",
    "title": "Harry Potter & the Wizarding World",
-   "subtitle": "All the Harry Potter and Fantastic Beasts films",
+   "subtitle": "Back to Hogwarts",
    "sources": [
     {
      "type": "collection",
@@ -395,7 +421,7 @@
    "id": "bond",
    "group": "franchises",
    "title": "James Bond",
-   "subtitle": "007 from Dr. No to today",
+   "subtitle": "Every 007 mission",
    "sources": [
     {
      "type": "collection",
@@ -411,7 +437,7 @@
    "id": "fast",
    "group": "franchises",
    "title": "Fast & Furious",
-   "subtitle": "The whole family, in order",
+   "subtitle": "The family, in order",
    "sources": [
     {
      "type": "collection",
@@ -427,7 +453,7 @@
    "id": "mission-impossible",
    "group": "franchises",
    "title": "Mission: Impossible",
-   "subtitle": "Every Ethan Hunt mission",
+   "subtitle": "Every IMF mission",
    "sources": [
     {
      "type": "collection",
@@ -443,7 +469,7 @@
    "id": "middle-earth",
    "group": "franchises",
    "title": "Middle-earth",
-   "subtitle": "The Lord of the Rings and The Hobbit",
+   "subtitle": "Rings & Hobbit films",
    "sources": [
     {
      "type": "collection",
@@ -460,7 +486,7 @@
    "id": "jurassic",
    "group": "franchises",
    "title": "Jurassic Park & World",
-   "subtitle": "Every film with the dinosaurs",
+   "subtitle": "Life finds a way",
    "sources": [
     {
      "type": "collection",
@@ -509,7 +535,7 @@
    "id": "pirates",
    "group": "franchises",
    "title": "Pirates of the Caribbean",
-   "subtitle": "Captain Jack Sparrow's voyages",
+   "subtitle": "Jack Sparrow at sea",
    "sources": [
     {
      "type": "collection",
@@ -525,7 +551,7 @@
    "id": "toy-story",
    "group": "franchises",
    "title": "Toy Story",
-   "subtitle": "Woody, Buzz and the gang",
+   "subtitle": "Woody and Buzz",
    "sources": [
     {
      "type": "collection",
@@ -573,7 +599,7 @@
    "id": "rocky-creed",
    "group": "franchises",
    "title": "Rocky & Creed",
-   "subtitle": "From Rocky to Adonis Creed",
+   "subtitle": "Rocky, then Adonis",
    "sources": [
     {
      "type": "collection",
@@ -672,13 +698,21 @@
    "id": "hunger-games",
    "group": "franchises",
    "title": "The Hunger Games",
-   "subtitle": "The Hunger Games films",
+   "subtitle": "The films of Panem",
    "sources": [
     {
      "type": "collection",
      "media": "movie",
      "ids": [
       131635
+     ]
+    },
+    {
+     "type": "titles",
+     "media": "movie",
+     "ids": [
+      695721,
+      1300968
      ]
     }
    ],
@@ -982,7 +1016,7 @@
    "id": "dark-knight",
    "group": "franchises",
    "title": "The Dark Knight Trilogy",
-   "subtitle": "Christopher Nolan's Batman",
+   "subtitle": "Nolan's Batman",
    "sources": [
     {
      "type": "collection",
@@ -998,7 +1032,7 @@
    "id": "christmas",
    "group": "holidays",
    "title": "Christmas",
-   "subtitle": "Christmas movies and specials",
+   "subtitle": "Movies and specials",
    "sources": [
     {
      "type": "discover",
@@ -1022,7 +1056,7 @@
    "id": "halloween",
    "group": "holidays",
    "title": "Halloween",
-   "subtitle": "Spooky picks for October",
+   "subtitle": "For spooky season",
    "sources": [
     {
      "type": "discover",
@@ -1039,7 +1073,7 @@
    "id": "thanksgiving",
    "group": "holidays",
    "title": "Thanksgiving",
-   "subtitle": "Family, food and too much of both",
+   "subtitle": "Family and food",
    "sources": [
     {
      "type": "discover",
@@ -1055,7 +1089,7 @@
    "id": "valentines",
    "group": "holidays",
    "title": "Valentine's Day",
-   "subtitle": "Love stories for the 14th",
+   "subtitle": "Love is in the air",
    "sources": [
     {
      "type": "discover",
@@ -1101,253 +1135,10 @@
    ]
   },
   {
-   "id": "bollywood",
-   "group": "languages",
-   "title": "Bollywood",
-   "subtitle": "Hindi films, most watched now",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "hi",
-      "sort_by": "popularity.desc",
-      "primary_release_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "tamil",
-   "group": "languages",
-   "title": "Tamil cinema",
-   "subtitle": "Kollywood, most watched now",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "ta",
-      "sort_by": "popularity.desc",
-      "primary_release_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "telugu",
-   "group": "languages",
-   "title": "Telugu cinema",
-   "subtitle": "Tollywood, most watched now",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "te",
-      "sort_by": "popularity.desc",
-      "primary_release_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "kannada",
-   "group": "languages",
-   "title": "Kannada cinema",
-   "subtitle": "Sandalwood, most watched now",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "kn",
-      "sort_by": "popularity.desc",
-      "primary_release_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "indian-series",
-   "group": "languages",
-   "title": "Indian series",
-   "subtitle": "Hindi, Tamil, Telugu and Malayalam shows",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "tv",
-     "params": {
-      "with_original_language": "hi|ta|te|ml",
-      "sort_by": "popularity.desc",
-      "first_air_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "k-dramas",
-   "group": "languages",
-   "title": "K-dramas",
-   "subtitle": "Korean drama series",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "tv",
-     "params": {
-      "with_original_language": "ko",
-      "with_genres": "18",
-      "sort_by": "popularity.desc",
-      "first_air_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "korean-films",
-   "group": "languages",
-   "title": "Korean films",
-   "subtitle": "From Parasite to the newest hits",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "ko",
-      "sort_by": "vote_count.desc",
-      "primary_release_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "anime-series",
-   "group": "languages",
-   "title": "Anime series",
-   "subtitle": "Japanese animation",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "tv",
-     "params": {
-      "with_original_language": "ja",
-      "with_genres": "16",
-      "sort_by": "popularity.desc",
-      "first_air_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "anime-films",
-   "group": "languages",
-   "title": "Anime films",
-   "subtitle": "Japanese animated films",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "ja",
-      "with_genres": "16",
-      "sort_by": "vote_count.desc",
-      "primary_release_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "spanish-series",
-   "group": "languages",
-   "title": "Spanish-language series",
-   "subtitle": "From Spain and Latin America",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "tv",
-     "params": {
-      "with_original_language": "es",
-      "sort_by": "popularity.desc",
-      "first_air_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "turkish-dramas",
-   "group": "languages",
-   "title": "Turkish dramas",
-   "subtitle": "Dizi: Turkish series",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "tv",
-     "params": {
-      "with_original_language": "tr",
-      "sort_by": "popularity.desc",
-      "first_air_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c-dramas",
-   "group": "languages",
-   "title": "C-dramas",
-   "subtitle": "Chinese drama series",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "tv",
-     "params": {
-      "with_original_language": "zh",
-      "with_genres": "18",
-      "sort_by": "popularity.desc",
-      "first_air_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "french-films",
-   "group": "languages",
-   "title": "French films",
-   "subtitle": "Le cinéma français",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "fr",
-      "sort_by": "vote_count.desc",
-      "primary_release_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
-   "id": "japanese-films",
-   "group": "languages",
-   "title": "Japanese films",
-   "subtitle": "Live-action Japanese cinema",
-   "sources": [
-    {
-     "type": "discover",
-     "media": "movie",
-     "params": {
-      "with_original_language": "ja",
-      "without_genres": "16",
-      "sort_by": "vote_count.desc",
-      "primary_release_date.lte": "{today+30}"
-     }
-    }
-   ]
-  },
-  {
    "id": "top-100",
    "group": "top",
    "title": "All-time top 100",
-   "subtitle": "The highest rated films with over 5,000 ratings (TMDB)",
+   "subtitle": "Top rated on TMDB",
    "sources": [
     {
      "type": "discover",
@@ -1364,7 +1155,7 @@
    "id": "top-series",
    "group": "top",
    "title": "Top rated series",
-   "subtitle": "The highest rated shows with over 1,000 ratings (TMDB)",
+   "subtitle": "Best shows on TMDB",
    "sources": [
     {
      "type": "discover",
@@ -1381,7 +1172,7 @@
    "id": "trending",
    "group": "top",
    "title": "Trending this week",
-   "subtitle": "What everyone is watching now",
+   "subtitle": "Everyone's watching",
    "sources": [
     {
      "type": "list",
@@ -1399,7 +1190,7 @@
    "id": "blockbusters",
    "group": "top",
    "title": "Biggest box office hits",
-   "subtitle": "The highest grossing films ever",
+   "subtitle": "Highest grossing ever",
    "sources": [
     {
      "type": "discover",
@@ -1415,7 +1206,7 @@
    "id": "hidden-gems",
    "group": "top",
    "title": "Hidden gems",
-   "subtitle": "Loved by the few who found them",
+   "subtitle": "Loved by the few",
    "sources": [
     {
      "type": "discover",
@@ -1436,7 +1227,7 @@
    "id": "superheroes",
    "group": "moods",
    "title": "Superheroes",
-   "subtitle": "Capes, masks and powers",
+   "subtitle": "Capes and powers",
    "sources": [
     {
      "type": "discover",
@@ -1468,7 +1259,7 @@
    "id": "time-travel",
    "group": "moods",
    "title": "Time travel",
-   "subtitle": "Loops, paradoxes and second chances",
+   "subtitle": "Loops and paradoxes",
    "sources": [
     {
      "type": "discover",
@@ -1532,7 +1323,7 @@
    "id": "spies",
    "group": "moods",
    "title": "Spies",
-   "subtitle": "Secret agents and double crosses",
+   "subtitle": "Secret agents",
    "sources": [
     {
      "type": "discover",
@@ -1548,7 +1339,7 @@
    "id": "martial-arts",
    "group": "moods",
    "title": "Martial arts",
-   "subtitle": "Kicks, fists and fight scenes",
+   "subtitle": "Fists and kicks",
    "sources": [
     {
      "type": "discover",
@@ -1564,7 +1355,7 @@
    "id": "road-trips",
    "group": "moods",
    "title": "Road trips",
-   "subtitle": "Getting there is the point",
+   "subtitle": "On the open road",
    "sources": [
     {
      "type": "discover",
@@ -1596,7 +1387,7 @@
    "id": "disaster",
    "group": "moods",
    "title": "Disaster movies",
-   "subtitle": "Earthquakes, storms and the end of the world",
+   "subtitle": "The end of the world",
    "sources": [
     {
      "type": "discover",
@@ -1644,7 +1435,7 @@
    "id": "sports-stories",
    "group": "moods",
    "title": "Sports stories",
-   "subtitle": "Underdogs and big games",
+   "subtitle": "Underdog stories",
    "sources": [
     {
      "type": "discover",
@@ -1660,7 +1451,7 @@
    "id": "twist-endings",
    "group": "moods",
    "title": "Twist endings",
-   "subtitle": "You won't see it coming",
+   "subtitle": "Never saw it coming",
    "sources": [
     {
      "type": "discover",
@@ -1692,7 +1483,7 @@
    "id": "post-apocalyptic",
    "group": "moods",
    "title": "After the apocalypse",
-   "subtitle": "What's left of the world",
+   "subtitle": "Ruins and survivors",
    "sources": [
     {
      "type": "discover",
@@ -1708,7 +1499,7 @@
    "id": "cyberpunk",
    "group": "moods",
    "title": "Cyberpunk",
-   "subtitle": "Neon, hackers and megacorps",
+   "subtitle": "Neon and hackers",
    "sources": [
     {
      "type": "discover",
@@ -1724,7 +1515,7 @@
    "id": "cooking",
    "group": "moods",
    "title": "Food & cooking",
-   "subtitle": "Kitchens, chefs and feasts",
+   "subtitle": "Chefs and feasts",
    "sources": [
     {
      "type": "discover",
@@ -1807,7 +1598,7 @@
    "id": "found-footage",
    "group": "moods",
    "title": "Found footage",
-   "subtitle": "The tape was never meant to be seen",
+   "subtitle": "Caught on tape",
    "sources": [
     {
      "type": "discover",
@@ -1841,7 +1632,7 @@
    "id": "true-crime",
    "group": "moods",
    "title": "True crime",
-   "subtitle": "Docuseries and dramas about real cases",
+   "subtitle": "Real cases, retold",
    "sources": [
     {
      "type": "discover",
@@ -1874,7 +1665,7 @@
    "id": "animated-family",
    "group": "moods",
    "title": "Animated family films",
-   "subtitle": "For everyone on the couch",
+   "subtitle": "For the whole family",
    "sources": [
     {
      "type": "discover",
@@ -1890,7 +1681,7 @@
    "id": "documentaries",
    "group": "moods",
    "title": "Documentaries",
-   "subtitle": "The best non-fiction films",
+   "subtitle": "Non-fiction greats",
    "sources": [
     {
      "type": "discover",
@@ -1956,7 +1747,7 @@
    "id": "ghibli",
    "group": "studios",
    "title": "Studio Ghibli",
-   "subtitle": "Miyazaki, Takahata and friends",
+   "subtitle": "Totoro and friends",
    "sources": [
     {
      "type": "discover",
@@ -1973,7 +1764,7 @@
    "id": "disney-animation",
    "group": "studios",
    "title": "Disney Animation",
-   "subtitle": "Walt Disney Animation Studios",
+   "subtitle": "From Snow White on",
    "sources": [
     {
      "type": "discover",
@@ -1990,7 +1781,7 @@
    "id": "dreamworks",
    "group": "studios",
    "title": "DreamWorks Animation",
-   "subtitle": "Shrek, Dragons and more",
+   "subtitle": "Shrek and friends",
    "sources": [
     {
      "type": "discover",
@@ -2007,7 +1798,7 @@
    "id": "illumination",
    "group": "studios",
    "title": "Illumination",
-   "subtitle": "Minions, Sing and Mario",
+   "subtitle": "Minions and Mario",
    "sources": [
     {
      "type": "discover",
@@ -2024,7 +1815,7 @@
    "id": "a24",
    "group": "studios",
    "title": "A24",
-   "subtitle": "Bold, strange and acclaimed",
+   "subtitle": "Bold and strange",
    "sources": [
     {
      "type": "discover",
@@ -2060,7 +1851,7 @@
    "id": "aardman",
    "group": "studios",
    "title": "Aardman",
-   "subtitle": "Wallace & Gromit, Shaun the Sheep",
+   "subtitle": "Wallace & Gromit",
    "sources": [
     {
      "type": "discover",
@@ -2094,7 +1885,7 @@
    "id": "director-nolan",
    "group": "directors",
    "title": "Christopher Nolan",
-   "subtitle": "Every film directed by Christopher Nolan",
+   "subtitle": "Every film, in order",
    "sources": [
     {
      "type": "person",
@@ -2110,7 +1901,7 @@
    "id": "director-tarantino",
    "group": "directors",
    "title": "Quentin Tarantino",
-   "subtitle": "Every film directed by Quentin Tarantino",
+   "subtitle": "Every film, in order",
    "sources": [
     {
      "type": "person",
@@ -2127,7 +1918,7 @@
    "id": "director-spielberg",
    "group": "directors",
    "title": "Steven Spielberg",
-   "subtitle": "Every film directed by Steven Spielberg",
+   "subtitle": "Every film, in order",
    "sources": [
     {
      "type": "person",
@@ -2143,7 +1934,7 @@
    "id": "director-scorsese",
    "group": "directors",
    "title": "Martin Scorsese",
-   "subtitle": "Every film directed by Martin Scorsese",
+   "subtitle": "Every film, in order",
    "sources": [
     {
      "type": "person",
@@ -2160,7 +1951,7 @@
    "id": "director-villeneuve",
    "group": "directors",
    "title": "Denis Villeneuve",
-   "subtitle": "Every film directed by Denis Villeneuve",
+   "subtitle": "Every film, in order",
    "sources": [
     {
      "type": "person",
@@ -2176,7 +1967,7 @@
    "id": "director-miyazaki",
    "group": "directors",
    "title": "Hayao Miyazaki",
-   "subtitle": "Every film directed by Hayao Miyazaki",
+   "subtitle": "Every film, in order",
    "sources": [
     {
      "type": "person",
@@ -2192,7 +1983,7 @@
    "id": "director-bong",
    "group": "directors",
    "title": "Bong Joon Ho",
-   "subtitle": "Every film directed by Bong Joon Ho",
+   "subtitle": "Every film, in order",
    "sources": [
     {
      "type": "person",
@@ -2209,7 +2000,7 @@
    "id": "star-srk",
    "group": "stars",
    "title": "Shah Rukh Khan",
-   "subtitle": "Shah Rukh Khan's films, newest first",
+   "subtitle": "Newest films first",
    "sources": [
     {
      "type": "discover",
@@ -2226,7 +2017,7 @@
    "id": "star-rajinikanth",
    "group": "stars",
    "title": "Rajinikanth",
-   "subtitle": "Rajinikanth's films, newest first",
+   "subtitle": "Newest films first",
    "sources": [
     {
      "type": "discover",
@@ -2243,7 +2034,7 @@
    "id": "star-vijay",
    "group": "stars",
    "title": "Vijay",
-   "subtitle": "Vijay's films, newest first",
+   "subtitle": "Newest films first",
    "sources": [
     {
      "type": "discover",
@@ -2260,7 +2051,7 @@
    "id": "star-allu-arjun",
    "group": "stars",
    "title": "Allu Arjun",
-   "subtitle": "Allu Arjun's films, newest first",
+   "subtitle": "Newest films first",
    "sources": [
     {
      "type": "discover",
@@ -2277,7 +2068,7 @@
    "id": "star-tom-cruise",
    "group": "stars",
    "title": "Tom Cruise",
-   "subtitle": "Tom Cruise's films, newest first",
+   "subtitle": "Newest films first",
    "sources": [
     {
      "type": "discover",
@@ -2294,7 +2085,7 @@
    "id": "star-dicaprio",
    "group": "stars",
    "title": "Leonardo DiCaprio",
-   "subtitle": "Leonardo DiCaprio's films, newest first",
+   "subtitle": "Newest films first",
    "sources": [
     {
      "type": "discover",
@@ -2311,7 +2102,7 @@
    "id": "star-denzel",
    "group": "stars",
    "title": "Denzel Washington",
-   "subtitle": "Denzel Washington's films, newest first",
+   "subtitle": "Newest films first",
    "sources": [
     {
      "type": "discover",
@@ -2328,7 +2119,7 @@
    "id": "star-keanu",
    "group": "stars",
    "title": "Keanu Reeves",
-   "subtitle": "Keanu Reeves's films, newest first",
+   "subtitle": "Newest films first",
    "sources": [
     {
      "type": "discover",
@@ -2345,7 +2136,7 @@
    "id": "decade-70s",
    "group": "decades",
    "title": "The 70s",
-   "subtitle": "The most loved films of 1970–1979",
+   "subtitle": "Most loved, 1970–79",
    "sources": [
     {
      "type": "discover",
@@ -2362,7 +2153,7 @@
    "id": "decade-80s",
    "group": "decades",
    "title": "The 80s",
-   "subtitle": "The most loved films of 1980–1989",
+   "subtitle": "Most loved, 1980–89",
    "sources": [
     {
      "type": "discover",
@@ -2379,7 +2170,7 @@
    "id": "decade-90s",
    "group": "decades",
    "title": "The 90s",
-   "subtitle": "The most loved films of 1990–1999",
+   "subtitle": "Most loved, 1990–99",
    "sources": [
     {
      "type": "discover",
@@ -2396,7 +2187,7 @@
    "id": "decade-2000s",
    "group": "decades",
    "title": "The 2000s",
-   "subtitle": "The most loved films of 2000–2009",
+   "subtitle": "Most loved, 2000–09",
    "sources": [
     {
      "type": "discover",
@@ -2413,7 +2204,7 @@
    "id": "decade-2010s",
    "group": "decades",
    "title": "The 2010s",
-   "subtitle": "The most loved films of 2010–2019",
+   "subtitle": "Most loved, 2010–19",
    "sources": [
     {
      "type": "discover",

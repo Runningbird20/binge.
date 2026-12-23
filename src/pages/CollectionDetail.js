@@ -8,12 +8,14 @@ import { useAuth } from '../contexts/AuthContext';
 import { maturityRestriction } from '../utils/kidsMode';
 import { loadCollections, sharedFeed, visibleCollections } from '../utils/collections';
 
-// /collections/:id: one set as a grid that keeps loading as you scroll.
+// /collections/:id: one set as a grid that keeps loading as you scroll. Its
+// back link goes to the set's topic (/collections?group=…).
 export default function CollectionDetail() {
   const { id } = useParams();
   const { activeProfile } = useAuth();
   const kidsSafe = maturityRestriction(activeProfile);
   const [collection, setCollection] = useState(undefined); // undefined: loading, null: no such set
+  const [topic, setTopic] = useState(null);
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState('loading'); // loading | more | idle | done | error
   const feedRef = useRef(null);
@@ -22,13 +24,16 @@ export default function CollectionDetail() {
   useEffect(() => {
     let cancelled = false;
     setCollection(undefined);
+    setTopic(null);
     setItems([]);
     setStatus('loading');
     loadCollections()
       .then((data) => {
         if (cancelled) return;
-        const found = visibleCollections(data, { kidsSafe }).collections.find((c) => c.id === id) || null;
+        const visible = visibleCollections(data, { kidsSafe });
+        const found = visible.collections.find((c) => c.id === id) || null;
         setCollection(found);
+        setTopic(found ? visible.groups.find((g) => g.id === found.group) || null : null);
         if (!found) return;
         feedRef.current = sharedFeed(found, { kidsSafe });
         const kept = feedRef.current.items();
@@ -65,7 +70,9 @@ export default function CollectionDetail() {
     <div className="app-layout">
       <Navbar />
       <main className="page-content coll-page">
-        <Link to="/collections" className="coll-back"><CaretLeft size={16} weight="bold" aria-hidden="true" /> All collections</Link>
+        <Link to={topic ? `/collections?group=${encodeURIComponent(topic.id)}` : '/collections'} className="coll-back">
+          <CaretLeft size={16} weight="bold" aria-hidden="true" /> {topic ? topic.title : 'Collections'}
+        </Link>
         {collection === null && status !== 'error' && (
           <div className="coll-empty"><p>That collection doesn't exist any more.</p><Link className="st-btn" to="/collections">See all collections</Link></div>
         )}

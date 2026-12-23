@@ -2983,8 +2983,46 @@ body input:is([type='text'], [type='email'], [type='password'], [type='number'],
    COLLECTIONS (/collections, /collections/:id; pages/Collections.js)
 ═══════════════════════════════════════════════════════════════ */
 
-.coll-page .genre-bar-outer { margin: 0.25rem 0 0.5rem; }
-.coll-group { margin-top: 2rem; }
+/* /collections: a tile per topic, its name on the left and the first poster
+   of its first sets fanned in from the right edge. */
+.coll-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.coll-topic {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 176px;
+  padding: 1.25rem 0 1.25rem 1.35rem;
+  overflow: hidden;
+  border-radius: var(--exp-radius-lg, 16px);
+  background: var(--exp-surface);
+  border: 1px solid var(--exp-border);
+  color: var(--exp-text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.coll-topic:hover { border-color: var(--exp-border-strong); transform: translateY(-2px); }
+.coll-topic:focus-visible { outline: none; box-shadow: var(--st-focus); }
+.coll-topic-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.coll-topic-title { font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+.coll-topic .coll-sub {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.coll-topic-art { position: relative; flex: none; display: block; width: 210px; height: 136px; }
+.coll-topic-art .coll-poster { height: 136px; left: auto; transform-origin: right center; }
+.coll-topic-art .coll-poster--0 { right: -12px; z-index: 4; }
+.coll-topic-art .coll-poster--1 { right: 40px; z-index: 3; transform: scale(0.92); }
+.coll-topic-art .coll-poster--2 { right: 88px; z-index: 2; transform: scale(0.84); }
+.coll-topic-art .coll-poster--3 { right: 130px; z-index: 1; transform: scale(0.76); }
+
+/* A topic's page: a card per set. */
 .coll-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
@@ -3017,12 +3055,17 @@ body input:is([type='text'], [type='email'], [type='password'], [type='number'],
   background: rgba(255, 255, 255, 0.06);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
+/* Still loading: solid, so the fanned placeholders don't show through each other. */
+.coll-poster--empty { background: #1b1f28; }
 .coll-poster--0 { left: 0; z-index: 3; }
 .coll-poster--1 { left: 64px; z-index: 2; transform: scale(0.92); transform-origin: left center; }
 .coll-poster--2 { left: 122px; z-index: 1; transform: scale(0.84); transform-origin: left center; }
 .coll-text { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
 .coll-title { font-weight: 700; font-size: 1.05rem; }
 .coll-sub { color: var(--exp-text-dim); font-size: 0.88rem; line-height: 1.35; }
+/* A set's description is one line (scripts/generate-collections.js keeps
+   them short enough for a 360px phone); anything narrower ends in "…". */
+.coll-card .coll-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .coll-back {
   display: inline-flex;
   align-items: center;
@@ -3037,8 +3080,20 @@ body input:is([type='text'], [type='email'], [type='password'], [type='number'],
 .coll-empty { margin: 2rem 0; color: var(--exp-text-dim); display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
 .coll-more { display: flex; justify-content: center; margin: 1.5rem 0 2rem; }
 
-@media (prefers-reduced-motion: reduce) { .coll-card { transition: none; } .coll-card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .coll-card, .coll-topic { transition: none; }
+  .coll-card:hover, .coll-topic:hover { transform: none; }
+}
 @media (max-width: 600px) {
+  .coll-topics { gap: 0.7rem; }
+  .coll-topic { min-height: 128px; gap: 0.75rem; padding: 0.9rem 0 0.9rem 1rem; }
+  .coll-topic-title { font-size: 1.15rem; }
+  .coll-topic-art { width: 150px; height: 100px; }
+  .coll-topic-art .coll-poster { height: 100px; }
+  .coll-topic-art .coll-poster--0 { right: -10px; }
+  .coll-topic-art .coll-poster--1 { right: 28px; }
+  .coll-topic-art .coll-poster--2 { right: 63px; }
+  .coll-topic-art .coll-poster--3 { right: 94px; }
   .coll-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
   .coll-card { padding: 0.65rem; }
   .coll-art, .coll-poster { height: 110px; }
