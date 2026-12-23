@@ -1,24 +1,10 @@
 // Household queue: one profile sends a title to another ("Mom sent you
-// this"). Rows live in profile_shares, scoped to the account by RLS.
+// this"). Rows live in profile_shares, scoped to the account by RLS. The TV
+// apps send ("Send to…"); the website shows what was sent (Home's "Sent to
+// you" row).
 import { supabase } from './supabase';
 import { getActiveProfileId } from './activeProfile';
 import { enrichMediaRecords } from './supabaseData';
-
-export async function sendToProfile({ toProfile, mediaType, mediaId, note = null }) {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error('Sign in to send titles.');
-  const { error } = await supabase.from('profile_shares').upsert({
-    user_id: user.id,
-    from_profile: getActiveProfileId(),
-    to_profile: toProfile,
-    media_type: mediaType,
-    media_id: Number(mediaId),
-    note: note ? String(note).slice(0, 140) : null,
-    created_at: new Date().toISOString(),
-    seen_at: null,
-  }, { onConflict: 'to_profile,media_type,media_id' });
-  if (error) throw new Error(error.message || 'Could not send that.');
-}
 
 // Titles other profiles sent to the active one, newest first, with their
 // catalog details and who sent them.

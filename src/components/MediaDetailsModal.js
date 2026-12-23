@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, FilmStrip, Play, Plus, Star, X } from '@phosphor-icons/react';
 import EmbedPlayer from './EmbedPlayer';
 import AlertsBell from './AlertsBell';
-import SendToProfileButton from './SendToProfileButton';
+import ShareTitleButton from './ShareTitleButton';
 import OutsideRatings from './OutsideRatings';
 import EndsAt from './EndsAt';
 import WhereToWatch from './WhereToWatch';
@@ -427,7 +427,7 @@ export default function MediaDetailsModal({
                     </div>
                   )}
                   {allowActions && isTV && <AlertsBell item={item} />}
-                  {allowActions && <SendToProfileButton item={item} mediaType={mediaType} />}
+                  <ShareTitleButton item={item} mediaType={mediaType} />
                 </div>
               </div>
             )}

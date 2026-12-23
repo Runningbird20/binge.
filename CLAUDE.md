@@ -304,7 +304,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
     - **Picks.** Each chosen profile with a history brings its own candidates, and every candidate is scored with each profile's taste: the group score is the average less half the spread (`groupScore`), so what one would love and another dislike sinks. Anything any of them has watched (`fetchWatchedTitleKeys`) or hidden is left out. No reasons are attached ("Because you watched …" would tell one what another watched).
     - **Rating.** The picks keep to the youngest viewer's rating, the strictest maturity level in the group (`strictestRestriction` in `kidsMode.js`), for movies and series alike; the dialog says whose rating when it's stricter than yours. Home's trending titles stand in when nobody has a history, but only if the group's level is yours (they were filtered for it).
     - **Reading another profile.** The history reads (`fetchSupabaseRatings`, `fetchSupabaseWatchlist`, `fetchSupabaseContinueWatching`, `fetchEpisodeProgressCounts`, `fetchHiddenRecommendations`, `fetchWatchedTitleKeys`) take an optional `profile: { id, ownsLegacy }`; without it they read the active profile, as everywhere else. `ownsLegacy` is the default-profile rule of `scopeToProfile`.
-- **Sent to you** — the household queue (`profile_shares`; RLS requires both profiles to belong to the account). Sent with `SendToProfileButton` on the title popup (`utils/profileShares.js`); the TV apps have "Send to…" and the same row.
+- **Sent to you** — the household queue (`profile_shares`; RLS requires both profiles to belong to the account; read by `utils/profileShares.js`). Titles are sent from the TV apps ("Send to…"), which have the same row. The website no longer sends (2026-12-23): its title popup's share button copies the title's link instead.
 
 ### Title popup (movies, series)
 
@@ -344,7 +344,7 @@ Movies/TV land on a Netflix-style rows view (`src/components/BrowseView.js`: a `
   - OMDb (IMDb/RT/Metacritic) is looked up server-side and cached in `title_ratings` (shared; public read).
   - Cards only read that cache, in batches (`useCachedImdb`). Never spend OMDb quota per card.
   - Needs `OMDB_API_KEY`; falls back to the TMDB score.
-- **The alerts bell** (`AlertsBell`, series only) and **Send to profile** (`SendToProfileButton`) sit with the actions. Movies have no bell, by decision.
+- **The alerts bell** (`AlertsBell`, series only) and **Share** (`ShareTitleButton`) sit with the actions. Movies have no bell, by decision. Share copies the title's link (`titleLink` / `copyText` in `utils/shareLink.js`: `/movie/{id}` or `/tv-show/{id}`, whose preview card comes from `server/routes/og.js`), with a hidden-field fallback where the Clipboard API is refused, and says "Link copied". It replaced the paper-airplane "Send to another profile" menu.
 - **"Ends at 11:42 PM"** (`EndsAt.js`, `utils/endsAt.js`; movies only, website only). In the popup it sits beside the runtime once the movie is out, counting from now what the Resume button has left, else the TMDB runtime. In the player's bar (`player/useEndTime.js`; the phone's portrait header) it follows the server's own length and position where it reports them, so it moves later while paused, and otherwise the TMDB runtime from when the load began, less the second it started at. Both re-check every 15 seconds.
 - Image sizing goes through `src/utils/imageQuality.js` (TMDB srcsets).
 

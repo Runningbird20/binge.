@@ -5,8 +5,9 @@ import { formatClock } from '../../utils/playbackPositions';
 import {
   CATCH_UP_SECONDS, PARTY_MIGRATION, SYNCED_SERVERS, commandPlayer, describeDrift, describePartyAction,
   detectLocalAction, isPartyId, joinPartyChannel, newMemberKey, newPartyId, partyControl, partyLink,
-  partyMembers, planFollow, shareLink, timekeeper,
+  partyMembers, planFollow, timekeeper,
 } from '../../utils/watchParty';
+import { shareLink } from '../../utils/shareLink';
 
 const TICK_MS = 10000;
 // A load's first seconds (starting, jumping to its start) aren't the viewer's doing.

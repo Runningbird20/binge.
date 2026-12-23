@@ -184,25 +184,6 @@ export function membersLabel(members) {
   return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 }
 
-// Hands the link on: the share sheet on phones, else the clipboard.
-// 'shared' | 'copied' | 'failed' | 'cancelled' (the sheet was closed).
-export async function shareLink(url, title, { preferSheet = false } = {}) {
-  if (preferSheet && typeof navigator !== 'undefined' && navigator.share) {
-    try {
-      await navigator.share({ title: `Watch ${title} together`, url });
-      return 'shared';
-    } catch (error) {
-      if (error?.name === 'AbortError') return 'cancelled';
-    }
-  }
-  try {
-    await navigator.clipboard.writeText(url);
-    return 'copied';
-  } catch {
-    return 'failed';
-  }
-}
-
 // A party link opened while signed out (ProtectedRoute) is kept through
 // sign-in and the profile picker, for an hour at most, then opened
 // (AuthContext's switchProfile) instead of Home.

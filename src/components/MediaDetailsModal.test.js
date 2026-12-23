@@ -6,7 +6,6 @@ import { positionKey, savePosition } from '../utils/playbackPositions';
 jest.mock('react-router-dom', () => require('../testUtils/pageTestSetup').routerMock, { virtual: true });
 jest.mock('./EmbedPlayer', () => () => null);
 jest.mock('./AlertsBell', () => () => <span>alerts bell</span>);
-jest.mock('./SendToProfileButton', () => () => null);
 jest.mock('./OutsideRatings', () => () => null);
 jest.mock('./WhereToWatch', () => () => null);
 jest.mock('./EpisodeHeatmap', () => () => null);
@@ -228,6 +227,23 @@ test('a series has the alerts bell; a movie has no bell', () => {
   unmount();
   render(<MediaDetailsModal item={{ id: 7, title: 'The Film', media_type: 'movie', source_key: 'tmdb:movie:2' }} mediaType="movie" onClose={() => {}} />);
   expect(screen.queryByText('alerts bell')).not.toBeInTheDocument();
+});
+
+test('the share button copies the title’s link: a movie’s, a series’', async () => {
+  const writeText = jest.fn(() => Promise.resolve());
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+  try {
+    const { unmount } = render(<MediaDetailsModal item={{ id: 7, title: 'The Film', media_type: 'movie', source_key: 'tmdb:movie:2' }} mediaType="movie" onClose={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link to The Film' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('http://localhost/movie/7'));
+    unmount();
+    open();
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link to The Show' }));
+    await waitFor(() => expect(writeText).toHaveBeenLastCalledWith('http://localhost/tv-show/42'));
+    expect(screen.queryByRole('button', { name: /Send to/ })).not.toBeInTheDocument();
+  } finally {
+    delete navigator.clipboard;
+  }
 });
 
 test('More Like This keeps to a restricted profile’s maturity level', async () => {
