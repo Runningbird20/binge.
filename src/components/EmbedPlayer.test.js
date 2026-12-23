@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import EmbedPlayer from './EmbedPlayer';
 import useDeviceType from '../hooks/useDeviceType';
 import * as supabaseData from '../utils/supabaseData';
@@ -148,7 +148,7 @@ test('phone TV player, portrait and landscape with the episode picker open', asy
   expect(container.innerHTML).toMatchSnapshot('portrait');
   unmount();
   const landscape = await setup({ mobile: true, landscape: true });
-  fireEvent.click(screen.getByRole('button', { name: 'Episodes and servers' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Episodes, servers and more' }));
   expect(landscape.container.innerHTML).toMatchSnapshot('landscape');
 });
 
@@ -342,6 +342,25 @@ test('phone: the sleep timer is a row of chips under the video', async () => {
   fireEvent.click(screen.getByRole('button', { name: '30 min' }));
   expect(screen.getByText('Sleep timer · stops in 30 min')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: '30 min' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('phone landscape: a movie gets the panel too, with its servers, the sleep timer and Watch together', async () => {
+  await setup({ item: MOVIE, mediaType: 'movie', mobile: true, landscape: true });
+  fireEvent.click(screen.getByRole('button', { name: 'Servers and more' }));
+  const panel = within(screen.getByRole('group', { name: 'Servers and more' }));
+  expect(panel.getByText('Server')).toBeInTheDocument();
+  fireEvent.click(panel.getByRole('button', { name: '30 min' }));
+  expect(panel.getByText('Sleep timer · stops in 30 min')).toBeInTheDocument();
+  expect(panel.getByRole('button', { name: 'Start a watch party' })).toBeInTheDocument();
+});
+
+test('a series’ landscape panel has its episodes above the rest', async () => {
+  await setup({ mobile: true, landscape: true });
+  fireEvent.click(screen.getByRole('button', { name: 'Episodes, servers and more' }));
+  const panel = within(screen.getByRole('group', { name: 'Episodes, servers and more' }));
+  expect(panel.getByText(/^Episode/)).toBeInTheDocument();
+  expect(panel.getByRole('group', { name: 'Sleep timer' })).toBeInTheDocument();
+  expect(panel.getByRole('group', { name: 'Watch together' })).toBeInTheDocument();
 });
 
 test('a title the player stays open on goes on the list as Watching, once', async () => {

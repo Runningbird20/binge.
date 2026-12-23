@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowsOut, Check, DeviceRotate, ListNumbers, LockSimple, LockSimpleOpen, Plus, ShieldCheck, X } from '@phosphor-icons/react';
+import { ArrowsOut, Check, DeviceRotate, LockSimple, LockSimpleOpen, Plus, ShieldCheck, SlidersHorizontal, X } from '@phosphor-icons/react';
 import { MobilePlaybackPickers } from '../PlaybackOptions';
 import EndsAt from '../EndsAt';
 import { SERVER_LABELS } from '../../utils/embedProviders';
@@ -10,9 +10,11 @@ import { SleepTimerRow } from './SleepTimer';
 import { PartyNotice, WatchPartyRow } from './WatchParty';
 
 // Phone layout, on the same black stage as the desktop one: a slim header,
-// the video at 16:9 (filling the screen in landscape, with corner buttons and
-// a slide-up episode/server picker), one quiet line for notices, then the
-// season and episode chips and the server/audio/subtitle pickers below it.
+// the video at 16:9, one quiet line for notices, then the season and episode
+// chips, the server/audio/subtitle pickers, the sleep timer and Watch together
+// below it. In landscape the video fills the screen, with a column of buttons
+// beside it; one opens a panel with the episodes (series), servers, sleep
+// timer and Watch together.
 export default function MobilePlayer({
   item, isTV, isLandscape, season, episode, onClose, modalRef, frame, frameKey, overlays,
   failoverBar, lookupState, lookupError, episodes, watchedNow, canTrackEpisodes, markingWatched,
@@ -32,6 +34,7 @@ export default function MobilePlayer({
   }, [episode, season]);
 
   const { episodeCount, watchedInSeason } = episodes;
+  const lsPanelName = isTV ? 'Episodes, servers and more' : 'Servers and more';
   const { rotateHint, canLockRotation, rotationLocked, toggleRotationLock, toggleFullscreen } = fullscreen;
 
   return (
@@ -82,24 +85,23 @@ export default function MobilePlayer({
               {rotationLocked ? <LockSimple size={16} weight="bold" /> : <LockSimpleOpen size={16} weight="bold" />}
             </button>
           )}
-          {isTV && (
-            <button
-              className={`mp-btn${lsControlsOpen ? ' active' : ''}`}
-              onClick={() => setLsControlsOpen(v => !v)}
-              type="button"
-              title="Episodes and servers"
-              aria-label="Episodes and servers"
-              aria-expanded={lsControlsOpen}
-            >
-              <ListNumbers size={16} weight="bold" aria-hidden="true" />
-            </button>
-          )}
+          <button
+            className={`mp-btn${lsControlsOpen ? ' active' : ''}`}
+            onClick={() => setLsControlsOpen(v => !v)}
+            type="button"
+            title={lsPanelName}
+            aria-label={lsPanelName}
+            aria-expanded={lsControlsOpen}
+            aria-controls="mp-ls-panel"
+          >
+            <SlidersHorizontal size={16} weight="bold" aria-hidden="true" />
+          </button>
           {isTV && <span className="mp-ls-ep-badge">S{season} E{episode}</span>}
         </div>
 
-        {/* Landscape episode/source picker — slides up from bottom of video area */}
+        {/* Landscape panel (episodes, servers, sleep timer, Watch together): slides up from the bottom of the video area */}
         {isLandscape && lsControlsOpen && (
-          <div className="mp-ls-controls">
+          <div className="mp-ls-controls" id="mp-ls-panel" role="group" aria-label={lsPanelName}>
             {isTV && (
               <MobileEpisodeRows
                 {...episodes}
@@ -128,6 +130,10 @@ export default function MobilePlayer({
                 })}
               </div>
             </div>
+
+            <SleepTimerRow sleep={sleep} />
+
+            <WatchPartyRow party={party} />
           </div>
         )}
       </div>

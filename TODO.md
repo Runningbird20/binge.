@@ -12,8 +12,6 @@ Ideas for binge., roughly in priority order within each section. Each item names
 
 ## UI/UX
 
-- [ ] **Sleep timer, Watch together and servers in the phone's landscape player.** In landscape `.mp-controls` is hidden (`src/styles/mobile.css`), and the landscape picker (`mp-ls-controls` in `src/components/player/MobilePlayer.js`) has only episodes and servers, behind a button shown only for series. So the sleep timer and Watch together need the phone turned upright, and a movie's server can't be changed in landscape at all. Show the button for movies too, and add the two rows to the picker.
-- [ ] **The sleep timer pill shrinks on narrow computer screens.** Below 1000px Watch together keeps only its icon (`.player-pill-label` in `src/styles/player.css`); the sleep timer should too (its label while running stays), so a series title isn't cut to a few letters on a tablet held upright: `src/components/player/SleepTimer.js`.
 - [ ] **Trending in the empty search box.** Before typing, the header dropdown shows only recent searches, so a new profile gets an empty box. Add a short "Trending now" list from TMDB's trending request (the spotlight already loads it, and `tmdb.js` caches it): `src/components/GlobalSearch.js`, `src/utils/searchExtras.js`.
 - [ ] **Back to top on long grids.** The `?view=all` grids and Collections load page after page; after a few screens, a round arrow button (the default `--btn-*` kind) jumps back to the filters: `src/components/catalog/CatalogView.js`, `src/pages/Collections.js`.
 - [ ] **"This month" on the release calendar.** After paging ahead there's no quick way back. A button beside the month arrows, shown only away from the current month: `src/components/calendar/MonthView.js`.
