@@ -761,6 +761,35 @@
 
 @media (hover: none) { .st-grid-status .watchlist-status-add { opacity: 1; } }
 
+/* On My List: the status symbol (StatusIcon, as on the title popup) in the add
+   button's ring, always shown. It's a ThemedSelect whose control is just the
+   icon: clicking it opens the status menu (Plan to Watch, Watching, Watched). */
+.st-grid-status .watchlist-status-select.themed-select { width: auto; }
+
+.st-grid-status .watchlist-status-select .themed-select-control {
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  justify-content: center;
+  border-radius: var(--btn-icon-radius);
+  border: var(--btn-ring-width) solid var(--btn-ring-color);
+  background: var(--btn-ring-bg);
+  color: var(--btn-text);
+  backdrop-filter: blur(6px);
+}
+
+/* My List status symbols: white, and green once watched. */
+.status-icon { flex: none; color: #fff; }
+
+.status-icon--watched { color: var(--st-match); }
+
+.st-grid-status .watchlist-status-select .themed-select-control:hover:not(:disabled),
+.st-grid-status .watchlist-status-select.themed-select--open .themed-select-control {
+  border-color: #fff;
+  background: var(--btn-bg-hover);
+}
+
 .infinite-scroll-footer {
   display: flex;
   flex-direction: column;

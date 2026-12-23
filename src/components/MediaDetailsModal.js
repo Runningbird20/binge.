@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, FilmStrip, Play, Plus, Star, X } from '@phosphor-icons/react';
+import { FilmStrip, Play, Plus, Star, X } from '@phosphor-icons/react';
 import EmbedPlayer from './EmbedPlayer';
 import AlertsBell from './AlertsBell';
 import ShareTitleButton from './ShareTitleButton';
+import StatusIcon from './StatusIcon';
 import OutsideRatings from './OutsideRatings';
 import EndsAt from './EndsAt';
 import WhereToWatch from './WhereToWatch';
@@ -415,7 +416,7 @@ export default function MediaDetailsModal({
                   )}
                   {onWatchlist && saved && (
                     <div className="td-status">
-                      <Check size={16} weight="bold" aria-hidden="true" />
+                      <StatusIcon status={watchlistEntry.status} size={16} />
                       <ThemedSelect
                         className="td-status-select"
                         variant="pill"

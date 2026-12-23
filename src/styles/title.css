@@ -785,15 +785,15 @@
 
 .fr-poster img { width: 100%; height: 100%; object-fit: cover; }
 
-.fr-check { position: absolute; right: 6px; bottom: 6px; color: var(--st-match); background: #0b0d12; border-radius: 50%; }
+/* Watched: the same bold green check as the popup's status pill, top right,
+   on a dark chip so it reads on any poster. The poster keeps its colours. */
+.fr-check { position: absolute; top: 6px; right: 6px; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; color: var(--st-match); background: rgba(11, 13, 18, 0.82); border: 1px solid rgba(255, 255, 255, 0.25); }
 
 .fr-started { position: absolute; left: 6px; bottom: 6px; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(0, 0, 0, 0.75); font-size: 0.65rem; font-weight: 800; }
 
 .fr-title { font-size: 0.8rem; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .fr-year { font-size: 0.72rem; }
-
-.fr-list li.watched .fr-poster img { opacity: 0.55; }
 
 .fr-list li.current .fr-poster { box-shadow: 0 0 0 2px #fff; }
 

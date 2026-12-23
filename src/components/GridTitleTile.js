@@ -7,7 +7,7 @@ import { languageName } from '../utils/tmdb';
 
 // "Browse all" grid tile: the same card language as the browse rows
 // (TitleCard), as a button that opens the page's details modal, plus the
-// quick My List control in the corner.
+// quick My List control in the corner (a green check once it's on the list).
 export default function GridTitleTile({
   item,
   mediaType,
@@ -72,6 +72,7 @@ export default function GridTitleTile({
         <div className="st-grid-status" onClick={(event) => event.stopPropagation()}>
           <WatchlistStatusControl
             mediaType={mediaType}
+            title={item.title}
             status={watchlistEntry?.status}
             adding={addingWatchlist}
             onAdd={() => onAddWatchlist(item)}
