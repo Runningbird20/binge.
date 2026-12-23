@@ -37,10 +37,7 @@ Ideas for binge., roughly in priority order within each section. Each item names
 
 - [ ] **Unit tests for the untested utils.** 33 of 91 `src/utils` modules have no test file. Next, logic that changes what users see: `catalogQueries`, `franchises`, `profileSettings`, `watchlistStatus`, `aiSearch`.
 - [ ] **Run the signed-in E2E specs.** Create a dedicated test account and set `E2E_EMAIL`/`E2E_PASSWORD` (`.env`). `e2e/catalog.spec.js` (Home and Movies rows have titles from the catalog) and `e2e/profile-pin.spec.js` (PIN set → wrong PIN refused → right PIN opens; removes the PIN after) have never run signed in, nor have the older signed-in specs here.
-
 - [ ] **Try a watch party for real.** Once `supabase/migrations/20261208120000_watch_parties.sql` is applied: two browsers signed in to two accounts, on VidRift and on CineSrc (play, pause and jumps reach the other), on a server that can't be moved (the notice and Catch up), and in the phone app (every server). So far only a stand-in channel has run it (`src/components/player/useWatchParty.test.js`).
-
-## TV apps
 
 ## Mobile
 
