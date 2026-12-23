@@ -9,7 +9,9 @@ import { STATUS_LABELS, getStatusOptions } from '../utils/watchlistStatus';
 // symbol (StatusIcon, as on the title popup), which opens the status menu, so
 // status can be changed without navigating to the watchlist page. Choosing
 // the status it already has takes it off the list (onRemove), and the "+"
-// comes back, with focus on it.
+// comes back, with focus on it. controlLabel / tooltip replace the words where
+// the title isn't on My List (a rated title on Profile counts as Watched).
+// Used on the Movies/Series grid (GridTitleTile) and Profile's three tabs.
 export default function WatchlistStatusControl({
   mediaType,
   status,
@@ -17,8 +19,11 @@ export default function WatchlistStatusControl({
   onChange,
   onRemove,
   adding = false,
+  disabled = false,
   className,
   title = '',
+  controlLabel = '',
+  tooltip = '',
 }) {
   const addRef = useRef(null);
   const removedRef = useRef(false);
@@ -66,8 +71,9 @@ export default function WatchlistStatusControl({
     <ThemedSelect
       className={className || 'watchlist-status-select'}
       value={status}
-      aria-label={`My List status${title ? ` for ${title}` : ''}: ${statusLabel}`}
-      title={onRemove ? `My List: ${statusLabel} (choose it again to remove)` : `My List: ${statusLabel}`}
+      aria-label={controlLabel || `My List status${title ? ` for ${title}` : ''}: ${statusLabel}`}
+      title={tooltip || (onRemove ? `My List: ${statusLabel} (choose it again to remove)` : `My List: ${statusLabel}`)}
+      disabled={disabled}
       trigger={<StatusIcon status={status} />}
       options={getStatusOptions(mediaType).map((value) => ({ value, label: STATUS_LABELS[value] }))}
       onChange={(event) => choose(event.target.value)}

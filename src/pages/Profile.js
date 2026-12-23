@@ -2,20 +2,24 @@ import LoadingBar from '../components/LoadingBar';
 import SlidingTabs from '../components/SlidingTabs';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FilmSlate, MonitorPlay, X, Star, PencilSimple, Users, ClockCounterClockwise, Sparkle, SlidersHorizontal, CalendarBlank } from '@phosphor-icons/react';
+import { FilmSlate, MonitorPlay, Star, PencilSimple, Users, ClockCounterClockwise, Sparkle, SlidersHorizontal, CalendarBlank } from '@phosphor-icons/react';
 import Navbar from '../components/Navbar';
 import UserAvatar from '../components/UserAvatar';
 import ProfileAvatar from '../components/ProfileAvatar';
 import ThemedSelect from '../components/ThemedSelect';
+import WatchlistStatusControl from '../components/WatchlistStatusControl';
 import RatingArtifact, { computeStarRating, computeNormalizedScore } from '../components/RatingArtifact';
 import { useAuth } from '../contexts/AuthContext';
 import {
+  addSupabaseWatchlistItem,
+  deleteSupabaseRating,
   fetchSupabaseWatchlist,
+  fetchSupabaseWatchlistStatusMap,
   fetchSupabaseRatings,
   updateSupabaseWatchlistStatus,
   removeSupabaseWatchlistItem,
 } from '../utils/supabaseData';
-import { STATUS_LABELS, getStatusOptions } from '../utils/watchlistStatus';
+import { STATUS_LABELS } from '../utils/watchlistStatus';
 import { computeProgressBadge } from '../utils/continueWatching';
 import { excludeRated, countCompleted, computeWatchMinutes, describeWatchTime, formatWatchTime, isFinished, splitFinished } from '../utils/libraryStats';
 import { posterSrc, posterSrcSet } from '../utils/imageQuality';
@@ -36,6 +40,24 @@ const STATUS_FILTER_OPTIONS = [
     .filter(([value]) => !isFinished({ status: value }))
     .map(([value, label]) => ({ value, label })),
 ];
+
+// A rating's Undo key: its table and row id.
+function ratingKey(rating) {
+  return `rating:${rating.media_type}:${rating.id}`;
+}
+
+// A rated title going back on My List. Rating it normally took its list row
+// off, but that's best-effort, so a row left over is reused.
+async function putOnList(rating, status) {
+  try {
+    return await addSupabaseWatchlistItem({ mediaType: rating.media_type, mediaId: rating.media_id, status });
+  } catch (error) {
+    const existing = (await fetchSupabaseWatchlistStatusMap(rating.media_type).catch(() => ({})))[rating.media_id];
+    if (!existing?.id) throw error;
+    await updateSupabaseWatchlistStatus(existing.id, status);
+    return { id: existing.id, status };
+  }
+}
 
 function getMediaUrl(item) {
   return item.media_type === 'tv_show' ? `/tv-show/${item.media_id}` : `/movie/${item.media_id}`;
@@ -90,41 +112,31 @@ function CardPoster({ item, children }) {
   );
 }
 
+// My List and Watched: the status symbol in the poster's corner, as on the
+// Movies/Series grid. Its menu changes the status; choosing the current one
+// takes the title off the list (with Undo). A title still on its way from
+// Ratings & Reviews (pendingMove) can't be changed until it's saved.
 function WatchlistCard({ item, location, onStatusChange, onRemove }) {
   const progressBadge = computeProgressBadge(item);
 
   return (
     <article className="st-grid-cell pf-card">
       <div className="pf-card-poster-wrap">
-      <Link to={getMediaUrl(item)} state={{ backgroundLocation: location }} className="st-card" aria-label={item.title}>
-        <CardPoster item={item}>
-          {progressBadge && <span className="st-badge">{progressBadge}</span>}
-        </CardPoster>
-      </Link>
-        <button
-          type="button"
-          className="st-cw-remove"
-          onClick={() => onRemove(item)}
-          title={`Remove ${item.title}`}
-          aria-label={`Remove ${item.title}`}
-        >
-          <X size={14} weight="bold" />
-        </button>
-      </div>
-
-      <div className="pf-card-controls">
-        <ThemedSelect
-          className="pf-status-select"
-          variant="pill"
-          value={item.status}
-          aria-label={`Status for ${item.title}`}
-          options={getStatusOptions(item.media_type).map((status) => ({
-            value: status,
-            label: STATUS_LABELS[status],
-          }))}
-          onChange={(event) => onStatusChange(item, event.target.value)}
-        />
-
+        <Link to={getMediaUrl(item)} state={{ backgroundLocation: location }} className="st-card" aria-label={item.title}>
+          <CardPoster item={item}>
+            {progressBadge && <span className="st-badge">{progressBadge}</span>}
+          </CardPoster>
+        </Link>
+        <div className="st-grid-status">
+          <WatchlistStatusControl
+            mediaType={item.media_type}
+            title={item.title}
+            status={item.status}
+            disabled={Boolean(item.pendingMove)}
+            onChange={(nextStatus) => onStatusChange(item, nextStatus)}
+            onRemove={() => onRemove(item)}
+          />
+        </div>
       </div>
     </article>
   );
@@ -246,21 +258,37 @@ function WatchlistTab({
   );
 }
 
-function RatingCard({ rating, location }) {
+// A rating counts as Watched, so its corner shows the green check. Choosing
+// Watched again takes the rating off; Plan to Watch or Watching takes it off
+// and puts the title back on My List with that status (onChange).
+function RatingCard({ rating, location, onChange }) {
   const [breakdownOpen, setBreakdownOpen] = useState(false);
   const stars = computeStarRating(rating.media_type, rating);
 
   return (
     <article className="st-grid-cell pf-card">
-      <Link to={getMediaUrl(rating)} state={{ backgroundLocation: location }} className="st-card" aria-label={rating.title}>
-        <CardPoster item={rating}>
-          {stars != null && (
-            <span className="pf-stars" aria-label={`Rated ${stars} out of 5`}>
-              <Star size={13} weight="fill" /> {Number(stars).toFixed(1)}
-            </span>
-          )}
-        </CardPoster>
-      </Link>
+      <div className="pf-card-poster-wrap">
+        <Link to={getMediaUrl(rating)} state={{ backgroundLocation: location }} className="st-card" aria-label={rating.title}>
+          <CardPoster item={rating}>
+            {stars != null && (
+              <span className="pf-stars" aria-label={`Rated ${stars} out of 5`}>
+                <Star size={13} weight="fill" /> {Number(stars).toFixed(1)}
+              </span>
+            )}
+          </CardPoster>
+        </Link>
+        <div className="st-grid-status">
+          <WatchlistStatusControl
+            mediaType={rating.media_type}
+            title={rating.title}
+            status="watched"
+            controlLabel={`Status for ${rating.title}: Watched (rated)`}
+            tooltip="Rated, so Watched (choose it again to remove the rating)"
+            onChange={(nextStatus) => onChange(rating, nextStatus)}
+            onRemove={() => onChange(rating, null)}
+          />
+        </div>
+      </div>
       <button type="button" className="pf-link-btn" onClick={() => setBreakdownOpen((open) => !open)}>
         {breakdownOpen ? 'Hide breakdown' : 'View breakdown'}
       </button>
@@ -269,7 +297,7 @@ function RatingCard({ rating, location }) {
   );
 }
 
-function RatingsTab({ items, loading, location, typeFilter, onTypeFilterChange, sort, onSortChange }) {
+function RatingsTab({ items, loading, location, typeFilter, onTypeFilterChange, sort, onSortChange, onChange }) {
   const filtered = useMemo(() => {
     const byType = typeFilter ? items.filter((r) => r.media_type === typeFilter) : items;
     const sorted = [...byType];
@@ -313,7 +341,7 @@ function RatingsTab({ items, loading, location, typeFilter, onTypeFilterChange, 
       ) : (
         <div className="st-grid">
           {filtered.map((rating) => (
-            <RatingCard key={`${rating.media_type}-${rating.media_id}`} rating={rating} location={location} />
+            <RatingCard key={`${rating.media_type}-${rating.media_id}`} rating={rating} location={location} onChange={onChange} />
           ))}
         </div>
       )}
@@ -346,7 +374,7 @@ export default function Profile() {
     const cached = getCached(cacheKey);
     if (cached) {
       setWatchlist(cached.watchlist.filter((entry) => !isRemovalPending(`watchlist:${entry.id}`)));
-      setRatings(cached.ratings);
+      setRatings(cached.ratings.filter((rating) => !isRemovalPending(ratingKey(rating))));
       setLoading(false);
     } else {
       setLoading(true);
@@ -360,7 +388,8 @@ export default function Profile() {
       if (cancelled) return;
       const nextWatchlist = (watchlistResult.status === 'fulfilled' ? watchlistResult.value : [])
         .filter((entry) => !isRemovalPending(`watchlist:${entry.id}`));
-      const nextRatings = ratingsResult.status === 'fulfilled' ? ratingsResult.value : [];
+      const nextRatings = (ratingsResult.status === 'fulfilled' ? ratingsResult.value : [])
+        .filter((rating) => !isRemovalPending(ratingKey(rating)));
       setWatchlist(nextWatchlist);
       setRatings(nextRatings);
       setLoading(false);
@@ -395,6 +424,42 @@ export default function Profile() {
         ? current
         : [...current.slice(0, Math.max(0, index)), item, ...current.slice(Math.max(0, index))])),
       onCommit: () => removeSupabaseWatchlistItem(item.id),
+    });
+  }
+
+  // Ratings & Reviews' corner control: off the tab at once, and with a status
+  // (Plan to Watch, Watching) onto My List at once too, as a placeholder whose
+  // control waits. Nothing is written until the Undo popup runs out: then the
+  // list row is saved first and the rating deleted after, so a failure leaves
+  // the rating (and Undo puts the page back).
+  function handleRatingChange(rating, nextStatus) {
+    const index = ratings.findIndex((entry) => ratingKey(entry) === ratingKey(rating));
+    const listId = `moving:${ratingKey(rating)}`;
+    const title = rating.title || 'that';
+    setRatings((current) => current.filter((entry) => ratingKey(entry) !== ratingKey(rating)));
+    if (nextStatus) {
+      setWatchlist((current) => [{ ...rating, id: listId, status: nextStatus, pendingMove: true }, ...current]);
+    }
+    removeWithUndo({
+      key: ratingKey(rating),
+      message: nextStatus
+        ? `Moved “${title}” to My List as ${STATUS_LABELS[nextStatus]}, without its rating.`
+        : `Removed your rating of “${title}”.`,
+      onUndo: () => {
+        setRatings((current) => (current.some((entry) => ratingKey(entry) === ratingKey(rating))
+          ? current
+          : [...current.slice(0, Math.max(0, index)), rating, ...current.slice(Math.max(0, index))]));
+        if (nextStatus) setWatchlist((current) => current.filter((entry) => entry.id !== listId));
+      },
+      onCommit: async () => {
+        const saved = nextStatus ? await putOnList(rating, nextStatus) : null;
+        await deleteSupabaseRating({ mediaType: rating.media_type, id: rating.id });
+        if (saved) {
+          setWatchlist((current) => current.map((entry) => (
+            entry.id === listId ? { ...entry, id: saved.id, status: saved.status || nextStatus, pendingMove: false } : entry
+          )));
+        }
+      },
     });
   }
 
@@ -556,6 +621,7 @@ export default function Profile() {
               onTypeFilterChange={setRatingsTypeFilter}
               sort={ratingsSort}
               onSortChange={setRatingsSort}
+              onChange={handleRatingChange}
             />
           )}
         </section>

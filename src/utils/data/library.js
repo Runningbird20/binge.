@@ -411,6 +411,26 @@ export async function saveSupabaseRating({ mediaType, mediaId, categories, media
   }));
 }
 
+// Takes one rating off (Profile's Ratings & Reviews: choosing its status
+// again, or moving it back to My List), by its row id, once the Undo popup
+// has run out. RLS only lets a user delete their own.
+export async function deleteSupabaseRating({ mediaType, id }) {
+  const client = requireSupabase();
+  const schema = RATING_TABLES[mediaType];
+  if (!schema) {
+    throw new Error('Invalid media type.');
+  }
+
+  const { error } = await client
+    .from(schema.table)
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    throw new Error(toFriendlyError(error, 'Unable to remove that rating.'));
+  }
+}
+
 export async function fetchSupabaseDashboardCounts() {
   if (!isSupabaseConfigured || !supabase) return { watchlist: 0, ratings: 0 };
 

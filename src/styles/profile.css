@@ -116,13 +116,8 @@
 
 .pf-card { display: flex; flex-direction: column; }
 
-.pf-card-controls { display: flex; gap: 0.4rem; margin-top: 0.5rem; align-items: center; }
-
-.pf-status-select { flex: 1; min-width: 0; }
-
+/* Holds the poster and its corner status control (.st-grid-status). */
 .pf-card-poster-wrap { position: relative; }
-
-.pf-card-controls .pf-status-select { width: 100%; }
 
 .pf-stars {
   position: absolute;
